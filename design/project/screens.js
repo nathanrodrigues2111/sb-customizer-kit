@@ -31,52 +31,74 @@
 var NAVIGATOR_SECTIONS = { version: 'Design variations', state: 'States' };
 
 var FOLDERS = [
-  { id: 'customizer', label: 'Customizer', screens: [
-    { id: 'cz-select', label: 'Select', file: 'customizer/select.html', note: 'Threads version; Facebook v5 is the version.' },
-    { id: 'cz-select-fb5', label: 'Facebook v5', file: 'customizer/select-facebook-v5.html', ver: 'cz-select' },
-    { id: 'cz-toggle', label: 'Toggle', file: 'customizer/toggle.html', note: 'Threads version; Facebook v5 is the version.' },
-    { id: 'cz-toggle-fb5', label: 'Facebook v5', file: 'customizer/toggle-facebook-v5.html', ver: 'cz-toggle' },
-    { id: 'cz-number', label: 'Number', file: 'customizer/number.html', note: 'Threads version; Facebook v5 is the version.' },
-    { id: 'cz-number-fb5', label: 'Facebook v5', file: 'customizer/number-facebook-v5.html', ver: 'cz-number' },
-    { id: 'cz-text', label: 'Text', file: 'customizer/text.html', note: 'Threads version; Facebook v5 is the version.' },
-    { id: 'cz-text-fb5', label: 'Facebook v5', file: 'customizer/text-facebook-v5.html', ver: 'cz-text' },
-    { id: 'cz-color', label: 'Color', file: 'customizer/color.html', note: 'Threads version; Facebook v5 is the version.' },
-    { id: 'cz-color-fb5', label: 'Facebook v5', file: 'customizer/color-facebook-v5.html', ver: 'cz-color' },
-    { id: 'cz-multiselect', label: 'Multiselect', file: 'customizer/multiselect.html', note: 'Threads version; Facebook v5 is the version.' },
-    { id: 'cz-multiselect-fb5', label: 'Facebook v5', file: 'customizer/multiselect-facebook-v5.html', ver: 'cz-multiselect' },
-    { id: 'cz-range', label: 'Range (Threads only)', file: 'customizer/range.html' },
-    { id: 'cz-radio-cards', label: 'Radio cards', file: 'customizer/radio-cards.html', note: 'Threads version; Facebook v5 is the version.' },
-    { id: 'cz-radio-cards-fb5', label: 'Facebook v5', file: 'customizer/radio-cards-facebook-v5.html', ver: 'cz-radio-cards' },
-    { id: 'cz-segmented', label: 'Segmented (Facebook v5 only)', file: 'customizer/segmented-facebook-v5.html' },
-    { id: 'cz-checklist', label: 'Checklist (Facebook v5 only)', file: 'customizer/checklist-facebook-v5.html' },
-    { id: 'cz-accent', label: 'Accent (Facebook v5 only)', file: 'customizer/accent-facebook-v5.html' },
-    { id: 'cz-device-pair', label: 'Device pair (Facebook v5 only)', file: 'customizer/device-pair-facebook-v5.html' },
-    { id: 'cz-sidebar-control-row', label: 'Sidebar control row (Threads only)', file: 'customizer/sidebar-control-row.html' },
-    { id: 'cz-sidebar-panel-header', label: 'Sidebar panel header', file: 'customizer/sidebar-panel-header.html', note: 'Threads version; Facebook v5 is the version.' },
-    { id: 'cz-sidebar-panel-header-fb5', label: 'Facebook v5', file: 'customizer/sidebar-panel-header-facebook-v5.html', ver: 'cz-sidebar-panel-header' },
-    { id: 'cz-sidebar-panel-list', label: 'Sidebar panel list', file: 'customizer/sidebar-panel-list.html', note: 'Threads version; Facebook v5 is the version.' },
-    { id: 'cz-sidebar-panel-list-fb5', label: 'Facebook v5', file: 'customizer/sidebar-panel-list-facebook-v5.html', ver: 'cz-sidebar-panel-list' },
-    { id: 'cz-sidebar-sections', label: 'Sidebar sections (Threads only)', file: 'customizer/sidebar-sections.html' },
-    { id: 'cz-tabs', label: 'Tabs', file: 'customizer/tabs.html', note: 'Threads version; Facebook v5 is the version.' },
-    { id: 'cz-tabs-fb5', label: 'Facebook v5', file: 'customizer/tabs-facebook-v5.html', ver: 'cz-tabs' },
-    { id: 'cz-topbar', label: 'Topbar', file: 'customizer/topbar.html', note: 'Threads version; Facebook v5 is the version.' },
-    { id: 'cz-topbar-fb5', label: 'Facebook v5', file: 'customizer/topbar-facebook-v5.html', ver: 'cz-topbar' },
-    { id: 'cz-toast', label: 'Toast', file: 'customizer/toast.html', note: 'Threads version; Facebook v5 is the version.' },
-    { id: 'cz-toast-fb5', label: 'Facebook v5', file: 'customizer/toast-facebook-v5.html', ver: 'cz-toast' },
-    { id: 'cz-preview-toolbar', label: 'Preview toolbar', file: 'customizer/preview-toolbar.html', note: 'Threads version; Facebook v5 is the version.' },
-    { id: 'cz-preview-toolbar-fb5', label: 'Facebook v5', file: 'customizer/preview-toolbar-facebook-v5.html', ver: 'cz-preview-toolbar' },
-    { id: 'cz-locked', label: 'Locked', file: 'customizer/locked.html', note: 'Threads version; Facebook v5 is the version.' },
-    { id: 'cz-locked-fb5', label: 'Facebook v5', file: 'customizer/locked-facebook-v5.html', ver: 'cz-locked' },
-    { id: 'cz-pro-banner', label: 'Pro banner (Threads only)', file: 'customizer/pro-banner.html' },
-    { id: 'cz-embed-modal', label: 'Embed modal', file: 'customizer/embed-modal.html', note: 'Threads version; Facebook v5 is the version.' },
-    { id: 'cz-embed-modal-fb5', label: 'Facebook v5', file: 'customizer/embed-modal-facebook-v5.html', ver: 'cz-embed-modal' },
-    { id: 'cz-template-picker', label: 'Template picker (Facebook v5 only)', file: 'customizer/template-picker-facebook-v5.html' },
-    { id: 'cz-feed-type-modal', label: 'Feed type modal (Facebook v5 only)', file: 'customizer/feed-type-modal-facebook-v5.html' },
-    { id: 'cz-sources', label: 'Sources (Facebook v5 only)', file: 'customizer/sources-facebook-v5.html' },
-    { id: 'cz-word-filter', label: 'Word filter (Facebook v5 only)', file: 'customizer/word-filter-facebook-v5.html' },
-    { id: 'cz-date-range', label: 'Date range (Facebook v5 only)', file: 'customizer/date-range-facebook-v5.html' },
-    { id: 'cz-post-limit', label: 'Post limit (Facebook v5 only)', file: 'customizer/post-limit-facebook-v5.html' },
-    { id: 'cz-editor-error', label: 'Editor error (Threads only)', file: 'customizer/editor-error.html' }
+  { id: 'customizer', label: 'Customizer', folders: [
+    { id: 'threads', label: 'Threads', folders: [
+      { id: 'threads-controls', label: 'Controls', screens: [
+        { id: 'cz-select', label: 'Select', file: 'customizer/select.html' },
+        { id: 'cz-toggle', label: 'Toggle', file: 'customizer/toggle.html' },
+        { id: 'cz-number', label: 'Number', file: 'customizer/number.html' },
+        { id: 'cz-text', label: 'Text', file: 'customizer/text.html' },
+        { id: 'cz-color', label: 'Color', file: 'customizer/color.html' },
+        { id: 'cz-multiselect', label: 'Multiselect', file: 'customizer/multiselect.html' },
+        { id: 'cz-range', label: 'Range', file: 'customizer/range.html' },
+        { id: 'cz-radio-cards', label: 'Radio cards', file: 'customizer/radio-cards.html' }
+      ]},
+      { id: 'threads-sidebar', label: 'Sidebar', screens: [
+        { id: 'cz-sidebar-control-row', label: 'Sidebar control row', file: 'customizer/sidebar-control-row.html' },
+        { id: 'cz-sidebar-panel-header', label: 'Sidebar panel header', file: 'customizer/sidebar-panel-header.html' },
+        { id: 'cz-sidebar-panel-list', label: 'Sidebar panel list', file: 'customizer/sidebar-panel-list.html' },
+        { id: 'cz-sidebar-sections', label: 'Sidebar sections', file: 'customizer/sidebar-sections.html' },
+        { id: 'cz-tabs', label: 'Tabs', file: 'customizer/tabs.html' }
+      ]},
+      { id: 'threads-modals', label: 'Modals', screens: [
+        { id: 'cz-embed-modal', label: 'Embed modal', file: 'customizer/embed-modal.html' }
+      ]},
+      { id: 'threads-editor', label: 'Editor chrome', screens: [
+        { id: 'cz-topbar', label: 'Topbar', file: 'customizer/topbar.html' },
+        { id: 'cz-preview-toolbar', label: 'Preview toolbar', file: 'customizer/preview-toolbar.html' },
+        { id: 'cz-toast', label: 'Toast', file: 'customizer/toast.html' },
+        { id: 'cz-locked', label: 'Locked', file: 'customizer/locked.html' },
+        { id: 'cz-pro-banner', label: 'Pro banner', file: 'customizer/pro-banner.html' },
+        { id: 'cz-editor-error', label: 'Editor error', file: 'customizer/editor-error.html' }
+      ]}
+    ]},
+    { id: 'facebook', label: 'Facebook v5', folders: [
+      { id: 'facebook-controls', label: 'Controls', screens: [
+        { id: 'cz-select-fb5', label: 'Select', file: 'customizer/select-facebook-v5.html' },
+        { id: 'cz-toggle-fb5', label: 'Toggle', file: 'customizer/toggle-facebook-v5.html' },
+        { id: 'cz-number-fb5', label: 'Number', file: 'customizer/number-facebook-v5.html' },
+        { id: 'cz-text-fb5', label: 'Text', file: 'customizer/text-facebook-v5.html' },
+        { id: 'cz-color-fb5', label: 'Color', file: 'customizer/color-facebook-v5.html' },
+        { id: 'cz-multiselect-fb5', label: 'Multiselect', file: 'customizer/multiselect-facebook-v5.html' },
+        { id: 'cz-radio-cards-fb5', label: 'Radio cards', file: 'customizer/radio-cards-facebook-v5.html' },
+        { id: 'cz-segmented', label: 'Segmented', file: 'customizer/segmented-facebook-v5.html' },
+        { id: 'cz-checklist', label: 'Checklist', file: 'customizer/checklist-facebook-v5.html' },
+        { id: 'cz-accent', label: 'Accent', file: 'customizer/accent-facebook-v5.html' },
+        { id: 'cz-device-pair', label: 'Device pair', file: 'customizer/device-pair-facebook-v5.html' }
+      ]},
+      { id: 'facebook-sidebar', label: 'Sidebar', screens: [
+        { id: 'cz-sidebar-panel-header-fb5', label: 'Sidebar panel header', file: 'customizer/sidebar-panel-header-facebook-v5.html' },
+        { id: 'cz-sidebar-panel-list-fb5', label: 'Sidebar panel list', file: 'customizer/sidebar-panel-list-facebook-v5.html' },
+        { id: 'cz-tabs-fb5', label: 'Tabs', file: 'customizer/tabs-facebook-v5.html' }
+      ]},
+      { id: 'facebook-feed-settings', label: 'Feed settings', screens: [
+        { id: 'cz-sources', label: 'Sources', file: 'customizer/sources-facebook-v5.html' },
+        { id: 'cz-word-filter', label: 'Word filter', file: 'customizer/word-filter-facebook-v5.html' },
+        { id: 'cz-date-range', label: 'Date range', file: 'customizer/date-range-facebook-v5.html' },
+        { id: 'cz-post-limit', label: 'Post limit', file: 'customizer/post-limit-facebook-v5.html' }
+      ]},
+      { id: 'facebook-modals', label: 'Modals', screens: [
+        { id: 'cz-embed-modal-fb5', label: 'Embed modal', file: 'customizer/embed-modal-facebook-v5.html' },
+        { id: 'cz-template-picker', label: 'Template picker', file: 'customizer/template-picker-facebook-v5.html' },
+        { id: 'cz-feed-type-modal', label: 'Feed type modal', file: 'customizer/feed-type-modal-facebook-v5.html' }
+      ]},
+      { id: 'facebook-editor', label: 'Editor chrome', screens: [
+        { id: 'cz-topbar-fb5', label: 'Topbar', file: 'customizer/topbar-facebook-v5.html' },
+        { id: 'cz-preview-toolbar-fb5', label: 'Preview toolbar', file: 'customizer/preview-toolbar-facebook-v5.html' },
+        { id: 'cz-toast-fb5', label: 'Toast', file: 'customizer/toast-facebook-v5.html' },
+        { id: 'cz-locked-fb5', label: 'Locked', file: 'customizer/locked-facebook-v5.html' }
+      ]}
+    ]}
   ]},
   { id: 'archive', label: 'Archive', folders: [
     { id: 'placeholder', label: 'Placeholder', screens: [

@@ -1,7 +1,8 @@
+import { fbCell } from "../../board/FbPanel";
 import { mount, StateCell } from "../../kit";
 import { Segmented, type SegmentOption } from "../../base/Segmented";
 
-const Cell = (p: Parameters<typeof StateCell>[0]) => <StateCell {...p}><div className="sb-skin sb-panel">{p.children}</div></StateCell>;
+const Cell = fbCell("Color Scheme");
 const scheme: SegmentOption[] = [{ id: "light", label: "Light" }, { id: "dark", label: "Dark" }, { id: "auto", label: "Auto" }];
 const s = { label: "Appearance", strong: true, options: scheme };
 

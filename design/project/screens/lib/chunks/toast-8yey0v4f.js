@@ -1,2 +1,0 @@
-import{e,t}from"./toast-pt36837f.js";import{ee,je,ta,aa,zt,la}from"./toast-ynsmaat8.js";function B({panel:n="Feed Layout",section:i="Layout",label:o,value:d,icon:l,open:s,plan:r,toggle:a,children:c}){return t(ee,{children:[e(je,{back:"Customize",title:n}),e(ta,{title:i,children:e(aa,{defaultExpandedKeys:s?["row"]:[],children:r||a?e(la,{label:o,icon:l,plan:r,borderless:!0,children:a}):e(zt,{id:"row",icon:l,label:o,value:d,borderless:!0,children:c})})})]})}
-export{B};

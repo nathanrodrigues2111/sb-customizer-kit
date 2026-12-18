@@ -1,6 +1,6 @@
 /* Facebook v5 skin: the sidebar section list and a section's header (custom-facebook-feed-pro 7c63c53d5
    customizer/Sidebar.tsx, components/Editor.css: sb-customizer-sidebar-sec-el, -header, sbfb-sidebar__back). Needs field.css. */
-[data-skin="facebook-v5"] .sb-sidebar { display: flex; flex-direction: column; width: 375px; max-width: 100%; background: #fff; box-shadow: 0 2px 5px rgba(60, 66, 87, .05), 0 1px 1px rgba(0, 0, 0, .05); }
+[data-skin="facebook-v5"] .sb-sidebar { display: flex; flex-direction: column; width: 375px; max-width: 100%; background: #fff; box-shadow: 4px 0 14px rgb(0 0 0 / 5%), 1px 0 4px rgb(0 0 0 / 10%); }
 [data-skin="facebook-v5"] .sb-panellist { display: flex; flex-direction: column; }
 [data-skin="facebook-v5"] .sb-tabrow { position: relative; display: flex; align-items: center; height: 44px; padding: 0 20px; transition: background .2s ease-in-out; }
 [data-skin="facebook-v5"] .sb-tabrow:is(:hover, [data-force=hover]), [data-force=hover] .sb-tabrow:first-child { background: #f3f4f5; }

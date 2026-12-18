@@ -1,7 +1,8 @@
+import { fbCell } from "../../board/FbPanel";
 import { mount, StateCell } from "../../kit";
 import { Checklist, type ChecklistRow } from "../../base/Checklist";
 
-const Cell = (p: Parameters<typeof StateCell>[0]) => <StateCell {...p}><div className="sb-skin sb-panel">{p.children}</div></StateCell>;
+const Cell = fbCell("Header");
 const header: ChecklistRow[] = [{ id: "headerCover", label: "Cover Photo" }, { id: "headerNameAvatar", label: "Name and Avatar" }, { id: "headerAbout", label: "About (Bio and Likes)" }];
 const POSTS = [["showAuthor","Post Author"],["showText","Post Text"],["showDate","Date"],["showMedia","Photos/Videos"],["showStats","Likes, Shares and Comments"],["showEventTitle","Event Title"],["showEventDetails","Event Details"],["showActions","Post Action Links"],["showSharedLink","Shared Link Box"]];
 const h = { heading: "Elements", label: "Elements", rows: header };

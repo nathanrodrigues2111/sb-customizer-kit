@@ -1,7 +1,8 @@
+import { fbCell } from "../../board/FbPanel";
 import { mount, StateCell } from "../../kit";
 import { DevicePair } from "../../base/DevicePair";
 
-const Cell = (p: Parameters<typeof StateCell>[0]) => <StateCell {...p}><div className="sb-skin sb-panel">{p.children}</div></StateCell>;
+const Cell = fbCell("Feed Layout");
 const n = { label: "Number of Posts", strong: true, minValue: 1, maxValue: 100 };
 const c = { label: "Columns", strong: true, select: true, minValue: 1, maxValue: 6 };
 

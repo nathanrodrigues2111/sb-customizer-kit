@@ -1,3 +1,4 @@
+import { fbCell } from "../../board/FbPanel";
 import { mount, StateCell } from "../../kit";
 import { PanelCell } from "../../board/ThreadsPanel";
 import { icons } from "../../base/icons";
@@ -5,7 +6,7 @@ import { SchemaIcon } from "../../base/lucide";
 import { RadioCards, type RadioCard } from "../../base/RadioCards";
 
 const T = document.body.dataset.skin === "threads";
-const Cell = (p: Parameters<typeof StateCell>[0]) => <StateCell {...p} className="sb-skin"><div style={{ maxWidth: 335 }}>{p.children}</div></StateCell>;
+const Cell = T ? (p: Parameters<typeof StateCell>[0]) => <StateCell {...p} className="sb-skin"><div style={{ maxWidth: 335 }}>{p.children}</div></StateCell> : fbCell("Feed Layout");
 const ti = (n: string) => <SchemaIcon name={n} size={18} />;
 const layouts: RadioCard[] = T
   ? [{ id: "list", label: "List", icon: ti("list") }, { id: "grid", label: "Grid", icon: ti("grid") },

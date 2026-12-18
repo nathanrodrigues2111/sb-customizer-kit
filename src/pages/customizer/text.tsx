@@ -1,9 +1,10 @@
+import { fbCell } from "../../board/FbPanel";
 import { mount, StateCell } from "../../kit";
 import { PanelCell } from "../../board/ThreadsPanel";
 import { Text } from "../../base/TextField";
 
 const T = document.body.dataset.skin === "threads";
-const Cell = (p: Parameters<typeof StateCell>[0]) => <StateCell {...p} className="sb-skin"><div style={{ maxWidth: 335 }}>{p.children}</div></StateCell>;
+const Cell = T ? (p: Parameters<typeof StateCell>[0]) => <StateCell {...p} className="sb-skin"><div style={{ maxWidth: 335 }}>{p.children}</div></StateCell> : fbCell("Load More Button");
 const t = T ? { label: "Show posts containing", placeholder: "summer, sale" } : { label: "Button Text", placeholder: "Load more" };
 const filled = T ? "summer, sale" : "Show more posts";
 

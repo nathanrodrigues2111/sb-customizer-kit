@@ -1,9 +1,10 @@
+import { fbCell } from "../../board/FbPanel";
 import { mount, StateCell } from "../../kit";
 import { PanelCell } from "../../board/ThreadsPanel";
 import { Multiselect } from "../../base/Multiselect";
 
 const T = document.body.dataset.skin === "threads";
-const Cell = (p: Parameters<typeof StateCell>[0]) => <StateCell {...p} className="sb-skin"><div style={{ maxWidth: 335 }}>{p.children}</div></StateCell>;
+const Cell = T ? (p: Parameters<typeof StateCell>[0]) => <StateCell {...p} className="sb-skin"><div style={{ maxWidth: 335 }}>{p.children}</div></StateCell> : fbCell("Filters", "Settings");
 const opts = T
   ? ["Author avatar", "Author name", "Date", "Post text", "Media (image, video, polls, reposts)", "Likes, comments & views", "'View on Threads' link"].map((label, i) => ({ id: String(i), label }))
   : ["Statuses", "Photos", "Videos", "Events", "Albums"].map((label) => ({ id: label.toLowerCase(), label }));

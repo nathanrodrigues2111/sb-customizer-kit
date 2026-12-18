@@ -1,10 +1,11 @@
+import { fbCell } from "../../board/FbPanel";
 import { mount, StateCell } from "../../kit";
 import { PanelCell } from "../../board/ThreadsPanel";
 import { ColorValue } from "../../base/Sidebar";
 import { Color, THREADS_PRESETS } from "../../base/Color";
 
 const T = document.body.dataset.skin === "threads";
-const Cell = (p: Parameters<typeof StateCell>[0]) => <StateCell {...p} className="sb-skin"><div style={{ maxWidth: 335 }}>{p.children}</div></StateCell>;
+const Cell = T ? (p: Parameters<typeof StateCell>[0]) => <StateCell {...p} className="sb-skin"><div style={{ maxWidth: 335 }}>{p.children}</div></StateCell> : fbCell("Load More Button");
 const c = T ? { label: "Background", presets: THREADS_PRESETS } : { label: "Button color", picker: true };
 const set = T ? "#0096cc" : "#0866ff";
 

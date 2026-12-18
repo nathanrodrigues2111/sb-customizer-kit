@@ -1,9 +1,10 @@
+import { fbCell } from "../../board/FbPanel";
 import { mount, StateCell } from "../../kit";
 import { PanelCell } from "../../board/ThreadsPanel";
 import { Number } from "../../base/TextField";
 
 const T = document.body.dataset.skin === "threads";
-const Cell = (p: Parameters<typeof StateCell>[0]) => <StateCell {...p} className="sb-skin"><div style={{ maxWidth: 335 }}>{p.children}</div></StateCell>;
+const Cell = T ? (p: Parameters<typeof StateCell>[0]) => <StateCell {...p} className="sb-skin"><div style={{ maxWidth: 335 }}>{p.children}</div></StateCell> : fbCell("Feed Layout");
 const n = T ? { label: "Number of Posts", minValue: 1, maxValue: 100, defaultValue: 12 } : { label: "Interval", strong: true, minValue: 1000, maxValue: 20000, defaultValue: 5000 };
 
 /** Threads cells: the sidebar column (375px), as the customizer shows a control. */

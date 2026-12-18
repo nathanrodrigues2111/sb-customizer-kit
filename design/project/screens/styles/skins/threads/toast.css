@@ -9,6 +9,6 @@
 [data-skin="threads"] .sb-notify__body { flex: 1; min-width: 0; }
 [data-skin="threads"] .sb-notify__title { margin: 0; font-size: 13px; line-height: 1.25; font-weight: 600; color: var(--th-ink); }
 [data-skin="threads"] .sb-notify__msg { margin: 0; /* m-0 wins over mt-0.5 in the compiled order */ font-size: 12px; line-height: 1.375; color: var(--th-gray-500); }
-[data-skin="threads"] .sb-notify__x { display: flex; flex-shrink: 0; align-items: center; justify-content: center; width: 24px; height: 24px; margin: 0 -2px 0 0; padding: 0; color: var(--th-gray-400); background: none; border: 0; border-radius: 6px; cursor: pointer; transition: color .15s, background-color .15s; }
+[data-skin="threads"] .sb-notify__x { display: flex; font: inherit; flex-shrink: 0; align-items: center; justify-content: center; width: 24px; height: 24px; margin: 0 -2px 0 0; padding: 0; color: var(--th-gray-400); background: none; border: 0; border-radius: 6px; cursor: pointer; transition: color .15s, background-color .15s; }
 [data-skin="threads"] :is(.sb-notify__x[data-hovered], [data-force=hover] .sb-notify__x) { color: var(--th-gray-600); background: var(--th-gray-100); }
 [data-skin="threads"] :is(.sb-notify__x[data-focus-visible], [data-force=focus] .sb-notify__x) { outline: auto 1px -webkit-focus-ring-color; }

@@ -9,7 +9,7 @@
   --th-brand-50: #e2f5ff; --th-brand-300: #86d0f9; --th-brand-600: #0068a0; --th-brand-700: #005b8c;
   --th-accent-500: #0096cc; --th-accent-600: #007ca8;
   --th-cta-500: #fe544f; --th-cta-600: #e13c37;
-  --th-amber-100: #fef3c6; --th-amber-200: #fee685; --th-amber-700: #bb4d00;
+  --th-amber-100: #fef3c6; --th-amber-200: #fee685; --th-amber-700: oklch(55.5% 0.163 48.998);
   --th-red-400: #ff6467; --th-red-600: #e7000b;
   --th-focus: rgb(0 150 204 / .3);
   --th-font: InterVariable, Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;

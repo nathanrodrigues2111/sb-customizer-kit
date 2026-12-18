@@ -37,9 +37,10 @@
 /* a locked or disabled control: the field dims, the label and its pill do not (controls.css:581-596) */
 [data-skin="facebook-v5"] .sb-field:is([data-locked], [data-disabled]) .sb-field__main > :not(label, .sb-field__label, .sb-field__head) { opacity: .5; }
 [data-skin="facebook-v5"] .sb-field[data-locked] :is(button, label, input) { cursor: not-allowed; }
-/* the customizer's own type: wp-admin's system stack at 13px (App.css #sbfb-admin .sbfb-editor, common.css body); the
-   accent control keeps the sb sans (App.css:16). Wrap a Facebook v5 screen in .sb-skin. */
-[data-skin="facebook-v5"] .sb-skin { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif; font-size: 13px; line-height: 1.4em; color: #3c434a; }
+/* the customizer's own type: wp-admin's system stack (App.css #sbfb-admin .sbfb-editor) at #sbfb-admin's 14px and
+   fg-default, on common.css body's 1.4em of 13px (18.2px); the accent control keeps the sb sans (App.css:16). Wrap a
+   Facebook v5 screen in .sb-skin. */
+[data-skin="facebook-v5"] .sb-skin { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif; font-size: 14px; line-height: 18.2px; color: var(--sb-color-fg-default); }
 [data-skin="facebook-v5"] .sb-skin .sb-accent { font-family: var(--sb-font-sans); }
 /* one sidebar section (Editor.css .sbfb-sidebar__section .sbf-controls): 375px wide, 20px sides; library boards draw each
    state in one */

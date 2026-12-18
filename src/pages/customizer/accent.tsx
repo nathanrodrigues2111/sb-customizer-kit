@@ -1,7 +1,8 @@
+import { fbCell } from "../../board/FbPanel";
 import { mount, StateCell } from "../../kit";
 import { Accent } from "../../base/Accent";
 
-const Cell = (p: Parameters<typeof StateCell>[0]) => <StateCell {...p}><div className="sb-skin sb-panel">{p.children}</div></StateCell>;
+const Cell = fbCell("Color Scheme");
 const a = { label: "Accent", strong: true };
 
 mount("states", <>
