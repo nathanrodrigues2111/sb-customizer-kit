@@ -4,7 +4,7 @@ import {
   ArrowLeft, Check as LCheck, ChevronDown as LChevronDown, ChevronLeft as LChevronLeft, ChevronRight as LChevronRight,
   CircleCheck, CircleHelp, CircleX, Code as LCode, Columns2, Eye as LEye, EyeOff as LEyeOff, Filter, Info as LInfo,
   LayoutDashboard, LayoutGrid, List, LoaderCircle, Lock as LLock, LockOpen, Monitor as LMonitor, Pencil as LPencil,
-  Link, Palette, RefreshCw, Settings as LSettings, Smartphone as LSmartphone, ArrowUpDown, Tablet as LTablet, TriangleAlert, X as LX,
+  EllipsisVertical, Link, Menu, Palette, RefreshCw, Settings as LSettings, Smartphone as LSmartphone, ArrowUpDown, Tablet as LTablet, TriangleAlert, X as LX,
 } from "lucide-react";
 
 const make = (C: LucideIcon, fallback: number) => ({ size = fallback, className }: { size?: number; className?: string }) =>
@@ -37,7 +37,7 @@ export const Info = make(LInfo, 16);
 /** Schema icon names (the framework registry's) to icons, for panel rows and option cards. */
 export const ICONS: Record<string, LucideIcon> = {
   list: List, grid: LayoutGrid, columns: Columns2, layout: LayoutDashboard, edit: LPencil, sort: ArrowUpDown,
-  filter: Filter, refresh: RefreshCw, settings: LSettings, palette: Palette, link: Link,
+  filter: Filter, refresh: RefreshCw, settings: LSettings, palette: Palette, link: Link, menu: Menu, more: EllipsisVertical,
 };
 export const SchemaIcon = ({ name, size }: { name: string; size: number }) => {
   const C = ICONS[name];

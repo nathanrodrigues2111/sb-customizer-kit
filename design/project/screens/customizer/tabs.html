@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tabs · SB HTML Kit</title>
+<link rel="stylesheet" href="../styles/tokens.css">
+<link rel="stylesheet" href="../styles/kit.css">
+<link rel="stylesheet" href="../styles/skins/threads/field.css">
+<link rel="stylesheet" href="../styles/skins/threads/sidebar.css">
+<link rel="stylesheet" href="../styles/skins/threads/tabs.css">
+<script type="module" src="../lib/customizer/tabs.js"></script>
+</head>
+<body class="sb-root kit" data-skin="threads">
+
+<main class="kit-page">
+<header class="kit-head"><p class="kit-eyebrow">Threads customizer</p><h1>Tabs</h1><p>Threads: the sidebar&#x27;s Customize and Settings tabs (components/Tabs underline + stretch): two 58px halves, 15px labels, gray idle, bold ink with a 3px brand-blue underline when active.</p></header>
+<section class="kit-sec" aria-labelledby="h0"><h2 id="h0"><span class="kit-num">00</span>States</h2>
+<div class="kit-board"><div class="kit-grid" id="states" style="--kit-min:415px"></div></div>
+</section>
+<section class="kit-sec" aria-labelledby="h1"><h2 id="h1"><span class="kit-num">01</span>TSX <span class="kit-desc">react-aria-components Tabs, TabList, Tab, TabPanel. Threads skin: skins/threads/field.css and tabs, inside an element with data-skin=&quot;threads&quot; and class=&quot;sb-skin&quot;.</span></h2>
+<div class="kit-stack"><details class="kit-code" open><summary>Tabs</summary><pre><code>import { Tabs } from &quot;src/base/Tabs&quot;;
+
+&lt;Tabs tabs={[{ id: &quot;customize&quot;, label: &quot;Customize&quot; }, { id: &quot;settings&quot;, label: &quot;Settings&quot; }]} selectedKey={panel} onSelectionChange={setPanel} /&gt;</code></pre></details></div>
+</section>
+</main>
+</body>
+</html>

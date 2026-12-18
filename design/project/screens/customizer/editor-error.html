@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Editor error · SB HTML Kit</title>
+<link rel="stylesheet" href="../styles/tokens.css">
+<link rel="stylesheet" href="../styles/kit.css">
+<link rel="stylesheet" href="../styles/skins/threads/field.css">
+<link rel="stylesheet" href="../styles/skins/threads/sidebar.css">
+<link rel="stylesheet" href="../styles/skins/threads/editor-error.css">
+<script type="module" src="../lib/customizer/editor-error.js"></script>
+</head>
+<body class="sb-root kit" data-skin="threads">
+
+<main class="kit-page">
+<header class="kit-head"><p class="kit-eyebrow">Threads customizer</p><h1>Editor error</h1><p>Threads: the editor&#x27;s load states (FeedEditorPage): the red error box with Back to feeds, and the 28px spinner while the feed loads.</p></header>
+<section class="kit-sec" aria-labelledby="h0"><h2 id="h0"><span class="kit-num">00</span>States</h2>
+<div class="kit-board"><div class="kit-grid" id="states" style="--kit-min:415px"></div></div>
+</section>
+<section class="kit-sec" aria-labelledby="h1"><h2 id="h1"><span class="kit-num">01</span>TSX <span class="kit-desc">react-aria-components Button. Threads skin: skins/threads/field.css and editor-error, inside an element with data-skin=&quot;threads&quot; and class=&quot;sb-skin&quot;.</span></h2>
+<div class="kit-stack"><details class="kit-code" open><summary>Editor error</summary><pre><code>import { EditorError, EditorLoading } from &quot;src/base/EditorError&quot;;
+
+{error ? &lt;EditorError message={error} onBack={() =&gt; navigate(&quot;/feeds&quot;)} /&gt; : !settings ? &lt;EditorLoading /&gt; : &lt;Editor /&gt;}</code></pre></details></div>
+</section>
+</main>
+</body>
+</html>

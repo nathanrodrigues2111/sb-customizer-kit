@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sidebar: panel list · SB HTML Kit</title>
+<link rel="stylesheet" href="../styles/tokens.css">
+<link rel="stylesheet" href="../styles/kit.css">
+<link rel="stylesheet" href="../styles/skins/threads/field.css">
+<link rel="stylesheet" href="../styles/skins/threads/sidebar.css">
+<link rel="stylesheet" href="../styles/skins/threads/sidebar.css">
+<link rel="stylesheet" href="../styles/skins/threads/tabs.css">
+<link rel="stylesheet" href="../styles/skins/threads/editor-error.css">
+<script type="module" src="../lib/customizer/sidebar-panel-list.js"></script>
+</head>
+<body class="sb-root kit" data-skin="threads">
+
+<main class="kit-page">
+<header class="kit-head"><p class="kit-eyebrow">Threads customizer</p><h1>Sidebar: panel list</h1><p>Threads: the sidebar&#x27;s top level (SchemaForm TabRow): 52px rows with a 17px icon, 14px semibold ink, a plan pill on a gated panel and a chevron that nudges right on hover. Settings pins Clear Feed Cache at the bottom.</p></header>
+<section class="kit-sec" aria-labelledby="h0"><h2 id="h0"><span class="kit-num">00</span>States</h2>
+<div class="kit-board"><div class="kit-grid" id="states" style="--kit-min:415px"></div></div>
+</section>
+<section class="kit-sec" aria-labelledby="h1"><h2 id="h1"><span class="kit-num">01</span>TSX <span class="kit-desc">react-aria-components Button per row. Threads skin: skins/threads/field.css and sidebar, tabs, editor-error, inside an element with data-skin=&quot;threads&quot; and class=&quot;sb-skin&quot;.</span></h2>
+<div class="kit-stack"><details class="kit-code" open><summary>Panel list</summary><pre><code>import { PanelList } from &quot;src/base/Sidebar&quot;;
+
+&lt;PanelList tabs={[{ id: &quot;layout&quot;, label: &quot;Feed Layout&quot;, icon: &quot;grid&quot; }, { id: &quot;posts&quot;, label: &quot;Posts&quot;, icon: &quot;edit&quot; }]} onOpen={openPanel} /&gt;</code></pre></details></div>
+</section>
+</main>
+</body>
+</html>

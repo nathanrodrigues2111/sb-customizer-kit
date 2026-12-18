@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sidebar: control row · SB HTML Kit</title>
+<link rel="stylesheet" href="../styles/tokens.css">
+<link rel="stylesheet" href="../styles/kit.css">
+<link rel="stylesheet" href="../styles/skins/threads/field.css">
+<link rel="stylesheet" href="../styles/skins/threads/sidebar.css">
+<link rel="stylesheet" href="../styles/skins/threads/sidebar.css">
+<link rel="stylesheet" href="../styles/skins/threads/radio-cards.css">
+<link rel="stylesheet" href="../styles/skins/threads/input.css">
+<link rel="stylesheet" href="../styles/skins/threads/range.css">
+<link rel="stylesheet" href="../styles/skins/threads/toggle.css">
+<script type="module" src="../lib/customizer/sidebar-control-row.js"></script>
+</head>
+<body class="sb-root kit" data-skin="threads">
+
+<main class="kit-page">
+<header class="kit-head"><p class="kit-eyebrow">Threads customizer</p><h1>Sidebar: control row</h1><p>Threads: a drilled panel as the customizer shows it (Feed Layout: Layout and Spacing): each control is a borderless row, label left, value and a small chevron right, thin dividers; open, the row lifts and shows the field. Toggles are switch rows; a gated control is a locked row.</p></header>
+<section class="kit-sec" aria-labelledby="h0"><h2 id="h0"><span class="kit-num">00</span>States</h2>
+<div class="kit-board"><div class="kit-grid" id="states" style="--kit-min:415px"></div></div>
+</section>
+<section class="kit-sec" aria-labelledby="h1"><h2 id="h1"><span class="kit-num">01</span>TSX <span class="kit-desc">react-aria-components DisclosureGroup, Disclosure, DisclosurePanel, Button. Threads skin: skins/threads/field.css and sidebar, radio-cards, input, range, toggle, inside an element with data-skin=&quot;threads&quot; and class=&quot;sb-skin&quot;.</span></h2>
+<div class="kit-stack"><details class="kit-code" open><summary>Control rows</summary><pre><code>&lt;Section title=&quot;Layout&quot;&gt;
+  &lt;Rows&gt;
+    &lt;ControlRow id=&quot;layout&quot; label=&quot;Feed Layout&quot; value=&quot;List&quot;&gt;&lt;RadioCards label=&quot;Feed Layout&quot; options={layouts} value={layout} onChange={setLayout} /&gt;&lt;/ControlRow&gt;
+    &lt;ControlRow id=&quot;num&quot; label=&quot;Number of Posts&quot; value=&quot;12&quot;&gt;&lt;Number label=&quot;Number of Posts&quot; value={n} onChange={setN} /&gt;&lt;/ControlRow&gt;
+  &lt;/Rows&gt;
+&lt;/Section&gt;</code></pre></details></div>
+</section>
+</main>
+</body>
+</html>

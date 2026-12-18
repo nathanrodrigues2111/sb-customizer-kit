@@ -17,7 +17,8 @@ export const SidebarFrame = ({ children }: { children: ReactNode }) => <aside cl
 export interface PanelTab {
   id: string;
   label: string;
-  icon?: string;
+  /** A framework registry icon name (Threads) or the icon itself (Facebook v5's own svgs). */
+  icon?: string | ReactNode;
   /** Plan pill on a gated panel. */
   plan?: string;
   /** Sections rows: the eye shows when this is set (true = shown). */
@@ -25,12 +26,14 @@ export interface PanelTab {
 }
 
 /** The drilldown's top level: an optional group label ("Sections") and one row per panel. */
-export function PanelList({ tabs, group, onOpen, onToggle, forceHoverId }: {
+export function PanelList({ tabs, group, onOpen, onToggle, forceHoverId, chevron = <ChevronRight /> }: {
   tabs: PanelTab[];
   group?: string;
   onOpen?: (id: string) => void;
   onToggle?: (id: string, shown: boolean) => void;
   forceHoverId?: string;
+  /** The row's end icon (each skin draws its own chevron). */
+  chevron?: ReactNode;
 }) {
   return (
     <div className="sb-panellist" role="tablist" aria-orientation="vertical">
@@ -45,10 +48,10 @@ export function PanelList({ tabs, group, onOpen, onToggle, forceHoverId }: {
               </ToggleButton>
             )}
             <RACButton className="sb-tabrow__open" onPress={() => onOpen?.(t.id)}>
-              {t.icon && <span className="sb-tabrow__icon"><SchemaIcon name={t.icon} size={17} /></span>}
+              {t.icon && <span className="sb-tabrow__icon" aria-hidden="true">{typeof t.icon === "string" ? <SchemaIcon name={t.icon} size={17} /> : t.icon}</span>}
               <span className="sb-tabrow__label">{t.label}</span>
               {t.plan && <PlanBadge plan={t.plan} />}
-              <span className="sb-tabrow__chev"><ChevronRight /></span>
+              <span className="sb-tabrow__chev">{chevron}</span>
             </RACButton>
           </div>
         );
@@ -58,11 +61,13 @@ export function PanelList({ tabs, group, onOpen, onToggle, forceHoverId }: {
 }
 
 /** A drilled panel's header: back to the list, the title, an optional description. */
-export function PanelHeader({ back, title, description, onBack }: { back: string; title: string; description?: string; onBack?: () => void }) {
+export function PanelHeader({ back, title, description, onBack, backIcon = <ChevronLeft />, plan }: {
+  back: string; title: string; description?: string; onBack?: () => void; backIcon?: ReactNode; /** A gated panel's pill beside the title (Facebook v5). */ plan?: string;
+}) {
   return (
     <div className="sb-panelhead">
-      <RACButton className="sb-panelhead__back" onPress={onBack}><ChevronLeft />{back}</RACButton>
-      <Heading level={3} className="sb-panelhead__title">{title}</Heading>
+      <div className="sb-panelhead__crumb"><RACButton className="sb-panelhead__back" aria-label={`Back to ${back}`} onPress={onBack}>{backIcon}{back}</RACButton></div>
+      <Heading level={3} className="sb-panelhead__title">{title}{plan && <PlanBadge plan={plan} />}</Heading>
       {description && <p className="sb-panelhead__desc">{description}</p>}
     </div>
   );

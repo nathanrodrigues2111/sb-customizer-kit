@@ -1,0 +1,2 @@
+import{o,e,t}from"./toast-t2nbzgcs.js";import{el,tl,al,ll}from"./toast-e99xtj8c.js";function Nt({tabs:s,panels:b,forceHoverId:i,...r}){return t(el,{className:"sb-th-tabset",...r,children:[e(tl,{className:"sb-th-tabs","aria-label":"Panels",items:s,children:(a)=>e(al,{id:a.id,className:"sb-th-tab",isDisabled:a.isDisabled,"data-force":a.id===i?"hover":void 0,children:({isSelected:d})=>t(o,{children:[a.label,d&&e("span",{className:"sb-th-tab__line","aria-hidden":"true"})]})})}),b&&s.map((a)=>e(ll,{id:a.id,className:"sb-th-tabpanel",children:b[a.id]},a.id))]})}
+export{Nt};

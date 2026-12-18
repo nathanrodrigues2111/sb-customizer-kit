@@ -78,3 +78,4 @@
 [data-skin="threads"] .sb-row__body .sb-field__label { display: none; }
 [data-skin="threads"] .sb-row__body .sb-range__head { justify-content: flex-end; }
 [data-skin="threads"] .sb-row__value > span { display: flex; align-items: center; }
+[data-skin="threads"] .sb-panelhead__crumb { display: flex; }
