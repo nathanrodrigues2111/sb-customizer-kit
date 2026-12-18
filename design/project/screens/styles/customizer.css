@@ -128,20 +128,23 @@
 .sb-cz-checklist__row[data-locked]:hover { background: none; }
 .sb-cz-checkbox:disabled { cursor: not-allowed; background: var(--sb-cz-border); border-color: #c1c1c1; }
 
-/* ---------- segmented and radio-cards: a radio list (sbf-segmented) ---------- */
+/* ---------- segmented and radio-cards: react-aria RadioGroup rows (sbf-segmented) ---------- */
 .sb-cz-segmented { display: flex; flex-direction: column; margin: 0; padding: 0; border: 0; min-width: 0; }
-.sb-cz-segmented__item { position: relative; display: flex; align-items: center; gap: 13px; height: 46px; padding: 0 15px; font-size: 13px; line-height: 1.4; color: var(--sb-cz-ink); background: transparent; border: 1px solid var(--sb-cz-pale); border-top-width: 0; cursor: pointer; }
+.sb-cz-segmented__item { position: relative; display: flex; align-items: center; gap: 13px; box-sizing: border-box; height: 46px; padding: 0 15px; font-size: 13px; line-height: 1.4; color: var(--sb-cz-ink); background: transparent; border: 1px solid var(--sb-cz-pale); border-top-width: 0; cursor: pointer; }
 .sb-cz-segmented__item:first-child { border-top-width: 1px; }
-.sb-cz-segmented__item input { position: absolute; opacity: 0; pointer-events: none; }
-.sb-cz-segmented__item:has(input:checked) { background: #f7fdff; border: 1px solid var(--sb-cz-accent); }
-.sb-cz-segmented__item:has(input:focus-visible), .sb-cz-segmented__item.is-focus { outline: 2px solid var(--sb-cz-accent); outline-offset: -2px; z-index: 1; }
+.sb-cz-segmented__item[data-selected] { background: #f7fdff; border: 1px solid var(--sb-cz-accent); }
+.sb-cz-segmented__item:is([data-focus-visible], [data-force=focus]) { outline: 2px solid var(--sb-cz-accent); outline-offset: -2px; z-index: 1; }
 .sb-cz-segmented__deco { flex: none; box-sizing: border-box; width: 16px; height: 16px; border: 2px solid var(--sb-cz-border); border-radius: 50%; }
-.sb-cz-segmented__item:hover .sb-cz-segmented__deco, .sb-cz-segmented__item.is-hover .sb-cz-segmented__deco { border: 4px solid var(--sb-cz-accent); background: #fff; }
-.sb-cz-segmented__item:has(input:checked) .sb-cz-segmented__deco { border: 6px solid var(--sb-cz-accent); background: #fff; }
+.sb-cz-segmented__item:is([data-hovered], [data-force=hover]) .sb-cz-segmented__deco { border: 4px solid var(--sb-cz-accent); background: #fff; }
+.sb-cz-segmented__item[data-selected] .sb-cz-segmented__deco { border: 6px solid var(--sb-cz-accent); background: #fff; }
 .sb-cz-segmented__icon { display: flex; flex: none; align-items: center; justify-content: center; width: 16px; }
 .sb-cz-segmented__icon svg { width: 16px; fill: var(--sb-cz-ink); }
-.sb-cz-segmented__dim { opacity: .5; }
-.sb-cz-control[disabled] .sb-cz-segmented__item { cursor: not-allowed; }
+/* Free's locked card (upsell.css:1010-1031): ring and glyph at half opacity, the label greyed, the PRO pill */
+.sb-cz-segmented__card-label { display: flex; align-items: center; gap: 4px; }
+.sb-cz-segmented__item:has(.sb-cz-segmented__card-label) :is(.sb-cz-segmented__deco, .sb-cz-segmented__icon svg) { opacity: .5; }
+.sb-cz-segmented__dim { color: var(--sb-cz-subtle); }
+.sb-cz-segmented__item[data-disabled] { cursor: not-allowed; }
+.sb-cz-control[data-disabled] .sb-cz-segmented { opacity: .5; }
 
 /* ---------- accent: hue slider, hex and RGB chips, presets (sbf-accent) ---------- */
 .sb-cz-accent { gap: 14px; }
