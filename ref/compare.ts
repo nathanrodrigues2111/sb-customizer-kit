@@ -83,7 +83,8 @@ const browser = await chromium.launch({ headless: true });
 const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
 const ref = await ctx.newPage(), kit = await ctx.newPage();
 await ref.goto(`file://${join(import.meta.dir, "out", plugin, `${page}.html`)}`);
-await kit.goto(`${KIT}/project/screens/${plugin}/${page}.html`);
+// KIT_PAGE: the kit page under screens/, when it is not <plugin>/<page> (customizer/<comp>-facebook-v5).
+await kit.goto(`${KIT}/project/screens/${process.env.KIT_PAGE ?? `${plugin}/${page}`}.html`);
 await Promise.all([ref.waitForSelector("[data-state]"), kit.waitForSelector("[data-state]")]);
 await ref.waitForTimeout(300); await kit.waitForTimeout(300);
 await ref.screenshot({ path: join(outDir, "ref.png"), fullPage: true });

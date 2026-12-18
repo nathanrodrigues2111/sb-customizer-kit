@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accent · SB HTML Kit</title>
+<link rel="stylesheet" href="../styles/tokens.css">
+<link rel="stylesheet" href="../styles/components.css">
+<link rel="stylesheet" href="../styles/skins/facebook-v5/field.css">
+<link rel="stylesheet" href="../styles/skins/facebook-v5/accent.css">
+<link rel="stylesheet" href="../styles/kit.css">
+<script type="module" src="../lib/customizer/accent.js"></script>
+</head>
+<body class="sb-root kit" data-skin="facebook-v5">
+
+<main class="kit-page">
+<header class="kit-head"><p class="kit-eyebrow">Facebook v5 customizer</p><h1>Accent</h1><p>x-control "accent": one hue slider (OKLCH at fixed lightness and chroma), the hex and RGB chips, seven presets, and Reset once a colour is set. On react-aria Slider, TextField and ToggleButtonGroup. Empty means the first preset.</p></header>
+<section class="kit-sec" aria-labelledby="h0"><h2 id="h0"><span class="kit-num">00</span>States</h2>
+<div class="kit-board"><div class="kit-grid" id="states" style="--kit-min:375px"></div></div>
+</section>
+<section class="kit-sec" aria-labelledby="h1"><h2 id="h1"><span class="kit-num">01</span>TSX <span class="kit-desc">react-aria-components Slider, SliderTrack, SliderThumb, TextField, ToggleButtonGroup, ToggleButton, Button. Facebook v5 skin: tokens.css, components.css, skins/facebook-v5/field.css and the component skin.</span></h2>
+<div class="kit-stack"><details class="kit-code" open><summary>Accent</summary><pre><code>import { Accent } from &quot;src/base/Accent&quot;;
+
+&lt;Accent
+  label=&quot;Accent&quot;
+  strong
+  value={accentColor}
+  onChange={setAccentColor}
+  help=&quot;Optional help line.&quot;
+  locked={!isPro}
+/&gt;</code></pre></details></div>
+</section>
+</main>
+</body>
+</html>

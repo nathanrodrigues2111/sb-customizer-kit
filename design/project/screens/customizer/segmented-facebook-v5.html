@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Segmented · SB HTML Kit</title>
+<link rel="stylesheet" href="../styles/tokens.css">
+<link rel="stylesheet" href="../styles/components.css">
+<link rel="stylesheet" href="../styles/skins/facebook-v5/field.css">
+<link rel="stylesheet" href="../styles/skins/facebook-v5/segmented.css">
+<link rel="stylesheet" href="../styles/kit.css">
+<script type="module" src="../lib/customizer/segmented.js"></script>
+</head>
+<body class="sb-root kit" data-skin="facebook-v5">
+
+<main class="kit-page">
+<header class="kit-head"><p class="kit-eyebrow">Facebook v5 customizer</p><h1>Segmented</h1><p>x-control "segmented": an enum as stacked 46px radio rows on a react-aria RadioGroup. The ring fills on hover and on the picked row; "auto" draws the half-moon in place of the ring.</p></header>
+<section class="kit-sec" aria-labelledby="h0"><h2 id="h0"><span class="kit-num">00</span>States</h2>
+<div class="kit-board"><div class="kit-grid" id="states" style="--kit-min:375px"></div></div>
+</section>
+<section class="kit-sec" aria-labelledby="h1"><h2 id="h1"><span class="kit-num">01</span>TSX <span class="kit-desc">react-aria-components RadioGroup, Radio, Label, Text. Facebook v5 skin: tokens.css, components.css, skins/facebook-v5/field.css and the component skin.</span></h2>
+<div class="kit-stack"><details class="kit-code" open><summary>Segmented</summary><pre><code>import { Segmented } from &quot;src/base/Segmented&quot;;
+
+&lt;Segmented
+  label=&quot;Appearance&quot;
+  strong
+  options={[{ id: &quot;light&quot;, label: &quot;Light&quot; }, { id: &quot;dark&quot;, label: &quot;Dark&quot; }, { id: &quot;auto&quot;, label: &quot;Auto&quot; }]}
+  value={scheme}
+  onChange={setScheme}
+  help=&quot;Optional help line.&quot;
+  locked={!isPro}
+/&gt;</code></pre></details></div>
+</section>
+</main>
+</body>
+</html>

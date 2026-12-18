@@ -1,0 +1,16 @@
+/* Facebook v5 skin: segmented and radio cards (sbf-segmented). Needs field.css first. Scoped by [data-skin="facebook-v5"]. */
+[data-skin="facebook-v5"] .sb-segmented { display: flex; flex-direction: column; margin: 0; padding: 0; border: 0; min-width: 0; }
+[data-skin="facebook-v5"] .sb-segmented__item { position: relative; display: flex; align-items: center; gap: 13px; box-sizing: border-box; height: 46px; padding: 0 15px; font-size: 13px; line-height: 1.4; color: var(--sb-cz-ink); background: transparent; border: 1px solid var(--sb-cz-pale); border-top-width: 0; cursor: pointer; }
+[data-skin="facebook-v5"] .sb-segmented__item:first-child { border-top-width: 1px; }
+[data-skin="facebook-v5"] .sb-segmented__item[data-selected] { background: #f7fdff; border: 1px solid var(--sb-cz-accent); }
+[data-skin="facebook-v5"] .sb-segmented__item:is([data-focus-visible], [data-force=focus]) { outline: 2px solid var(--sb-cz-accent); outline-offset: -2px; z-index: 1; }
+[data-skin="facebook-v5"] .sb-segmented__deco { flex: none; box-sizing: border-box; width: 16px; height: 16px; border: 2px solid var(--sb-cz-border); border-radius: 50%; }
+[data-skin="facebook-v5"] .sb-segmented__item:is([data-hovered], [data-force=hover]) .sb-segmented__deco { border: 4px solid var(--sb-cz-accent); background: #fff; }
+[data-skin="facebook-v5"] .sb-segmented__item[data-selected] .sb-segmented__deco { border: 6px solid var(--sb-cz-accent); background: #fff; }
+[data-skin="facebook-v5"] .sb-segmented__icon { display: flex; flex: none; align-items: center; justify-content: center; width: 16px; }
+[data-skin="facebook-v5"] .sb-segmented__icon svg { width: 16px; fill: var(--sb-cz-ink); }
+[data-skin="facebook-v5"] .sb-segmented__card-label { display: flex; align-items: center; gap: 4px; }
+[data-skin="facebook-v5"] .sb-segmented__item:has(.sb-segmented__card-label) :is(.sb-segmented__deco, .sb-segmented__icon svg) { opacity: .5; }
+[data-skin="facebook-v5"] .sb-segmented__dim { color: var(--sb-cz-subtle); }
+[data-skin="facebook-v5"] .sb-segmented__item[data-disabled] { cursor: not-allowed; }
+[data-skin="facebook-v5"] .sb-field[data-disabled] .sb-segmented { opacity: .5; }

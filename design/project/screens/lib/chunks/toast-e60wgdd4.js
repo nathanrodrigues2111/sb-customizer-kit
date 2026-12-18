@@ -1,2 +1,0 @@
-import{t,o}from"./toast-a9pwbjbf.js";var e=t(o(),1),W=typeof document<"u"||parseInt(e.default.version,10)>=19?e.default.useInsertionEffect??e.default.useLayoutEffect:()=>{};function v(r,i,u){let[f,C]=e.useState(r||i),c=e.useRef(f),a=e.useRef(r!==void 0),l=r!==void 0;e.useEffect(()=>{let n=a.current;a.current=l},[l]);let d=l?r:f;W(()=>{c.current=d});let[,p]=e.useReducer(()=>({}),{}),E=e.useCallback((n,...R)=>{let s=typeof n==="function"?n(c.current):n;if(!Object.is(c.current,s))c.current=s,C(s),p(),u?.(s,...R)},[u]);return[d,E]}
-export{v};

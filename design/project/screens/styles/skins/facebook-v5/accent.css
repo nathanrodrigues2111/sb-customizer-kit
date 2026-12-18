@@ -1,0 +1,28 @@
+/* Facebook v5 skin: accent (sbf-accent). Needs field.css first. Scoped by [data-skin="facebook-v5"]. */
+[data-skin="facebook-v5"] .sb-accent { gap: 14px; }
+[data-skin="facebook-v5"] .sb-accent__hd { display: flex; align-items: center; justify-content: space-between; min-height: 30px; }
+[data-skin="facebook-v5"] .sb-accent__slider { display: flex; flex-direction: column; gap: 14px; }
+[data-skin="facebook-v5"] .sb-accent__reset { display: inline-flex; align-items: center; height: 30px; padding: 0 12px; font: inherit; font-size: 12px; line-height: normal; font-weight: 600; color: var(--sb-color-fg-default); background: #fff; border: 1px solid var(--sb-color-border-subtle); border-radius: var(--sb-radius-base); box-shadow: 0 2px 5px rgb(60 66 87 / 5%), 0 1px 1px rgb(0 0 0 / 5%); cursor: pointer; }
+[data-skin="facebook-v5"] .sb-accent__reset:is([data-hovered], [data-force=hover]) { background: var(--sb-color-gray-50); }
+[data-skin="facebook-v5"] .sb-accent__hue { position: relative; display: block; width: 100%; height: 30px; border-radius: 15px; cursor: pointer; background: linear-gradient(to right in oklch longer hue, oklch(.55 .17 0), oklch(.55 .17 360)); }
+[data-skin="facebook-v5"] .sb-accent__hue-track { height: 100%; margin: 0 13px; }
+[data-skin="facebook-v5"] .sb-accent__hue-thumb { top: 50%; box-sizing: border-box; width: 26px; height: 26px; border: 3px solid #fff; border-radius: 50%; background: transparent; box-shadow: 0 0 0 1px rgba(0, 0, 0, .15), 0 2px 6px rgba(0, 0, 0, .2); transition: box-shadow .2s ease-in-out; }
+[data-skin="facebook-v5"] .sb-accent__hue-thumb[data-hovered] { box-shadow: 0 0 0 1px rgba(0, 0, 0, .15), 0 2px 8px rgba(0, 0, 0, .28); }
+[data-skin="facebook-v5"] .sb-accent__hue:has(.sb-accent__hue-thumb:is([data-focus-visible], [data-force=focus])), [data-skin="facebook-v5"] [data-force=focus] .sb-accent__hue { outline: 2px solid var(--sb-color-wp-blue-500); outline-offset: 2px; }
+[data-skin="facebook-v5"] .sb-accent__values { display: flex; gap: 8px; }
+[data-skin="facebook-v5"] .sb-accent__chip { display: flex; flex: 1; align-items: center; gap: 5px; min-width: 0; padding: 8px 10px; font-size: 13px; color: var(--sb-cz-ink); background: var(--sb-cz-field-bg); border-radius: 8px; }
+[data-skin="facebook-v5"] .sb-accent__chip em { font-size: 12px; font-style: normal; color: #8c8f9a; }
+[data-skin="facebook-v5"] .sb-accent__chip b { min-width: 0; overflow: hidden; font-weight: 500; font-variant-numeric: tabular-nums; text-overflow: ellipsis; }
+[data-skin="facebook-v5"] .sb-accent__chip--hex { flex: 1.5; }
+[data-skin="facebook-v5"] .sb-accent__chip--hex input { width: 100%; min-width: 0; min-height: 30px; margin: 0; padding: 0; font: inherit; font-weight: 500; font-variant-numeric: tabular-nums; color: inherit; text-transform: uppercase; background: transparent; border: 0; outline: none; }
+[data-skin="facebook-v5"] .sb-accent__chip--hex:focus-within { box-shadow: 0 0 0 2px var(--sb-color-wp-blue-500); }
+[data-skin="facebook-v5"] .sb-accent__chip--hex input:focus-visible { outline: none; }
+[data-skin="facebook-v5"] .sb-accent__chip--hex[data-invalid] input { color: var(--sb-color-feedback-error-fg); }
+[data-skin="facebook-v5"] .sb-accent__presets { display: flex; justify-content: space-between; gap: 6px; margin: 0; padding: 0; border: 0; }
+[data-skin="facebook-v5"] .sb-accent__preset { appearance: none; width: 30px; height: 30px; margin: 0; padding: 0; border: 0; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(20, 27, 56, .1); cursor: pointer; transition: transform .12s ease, box-shadow .12s ease; }
+[data-skin="facebook-v5"] .sb-accent__preset[data-hovered] { transform: scale(1.1); }
+[data-skin="facebook-v5"] .sb-accent__preset[data-selected] { box-shadow: inset 0 0 0 1px rgba(20, 27, 56, .1), 0 0 0 2px #fff, 0 0 0 4px currentColor; }
+[data-skin="facebook-v5"] .sb-accent__preset[data-focus-visible] { outline: 2px solid var(--sb-color-wp-blue-500); outline-offset: 2px; }
+[data-skin="facebook-v5"] .sb-field[data-disabled] :is(.sb-accent__values, .sb-accent__hue, .sb-accent__presets) { opacity: .5; }
+[data-skin="facebook-v5"] .sb-field[data-disabled] :is(.sb-accent__hue, .sb-accent__preset, .sb-accent__reset) { cursor: not-allowed; }
+@media (prefers-reduced-motion: reduce) { [data-skin="facebook-v5"] .sb-accent__preset, [data-skin="facebook-v5"] .sb-accent__hue-thumb { transition: none; } }

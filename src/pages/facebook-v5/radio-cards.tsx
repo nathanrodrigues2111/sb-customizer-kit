@@ -1,6 +1,6 @@
 import { mount, StateCell } from "../../kit";
-import { RadioCards, type SegmentOption } from "../../facebook-v5/Segmented";
-import { icons } from "../../facebook-v5/icons";
+import { RadioCards, type SegmentOption } from "../../base/Segmented";
+import { icons } from "../../base/icons";
 
 const Cell = (p: Parameters<typeof StateCell>[0]) => <StateCell {...p}><div style={{ maxWidth: 335 }}>{p.children}</div></StateCell>;
 const layouts: SegmentOption[] = [
