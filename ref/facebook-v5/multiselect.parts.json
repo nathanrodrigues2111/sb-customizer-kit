@@ -1,0 +1,1 @@
+{ "label": ":is(legend, .sb-cz-control__label)", "trigger": ":is(.sbf-check, .sb-cz-check)", "_trigger": ":is(.sbf-check, .sb-cz-check)", "value": "", "icon": "", "option": "", "popover": "", "selected": "", "text": "p" }

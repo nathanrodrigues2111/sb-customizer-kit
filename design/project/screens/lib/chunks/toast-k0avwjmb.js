@@ -1,0 +1,2 @@
+import{t,a}from"./toast-w04stds2.js";var e=t(a(),1),W=typeof document<"u"||parseInt(e.default.version,10)>=19?e.default.useInsertionEffect??e.default.useLayoutEffect:()=>{};function v(r,i,s){let[u,C]=e.useState(r||i),o=e.useRef(u),f=e.useRef(r!==void 0),c=r!==void 0;e.useEffect(()=>{let n=f.current;f.current=c},[c]);let d=c?r:u;W(()=>{o.current=d});let[,p]=e.useReducer(()=>({}),{}),E=e.useCallback((n,...R)=>{let l=typeof n==="function"?n(o.current):n;if(!Object.is(o.current,l))o.current=l,C(l),p(),s?.(l,...R)},[s]);return[d,E]}
+export{v};

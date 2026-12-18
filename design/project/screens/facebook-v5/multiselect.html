@@ -8,34 +8,26 @@
 <link rel="stylesheet" href="../styles/components.css">
 <link rel="stylesheet" href="../styles/customizer.css">
 <link rel="stylesheet" href="../styles/kit.css">
+<script type="module" src="../lib/facebook-v5/multiselect.js"></script>
 </head>
 <body class="sb-root kit">
 
 <main class="kit-page">
-<header class="kit-head"><p class="kit-eyebrow">Facebook v5 customizer</p><h1>Multiselect</h1><p>x-control "multiselect": an array of enum values as a checkbox group in a fieldset, the title as its legend.</p></header>
-<section class="kit-sec" aria-labelledby="s0"><h2 id="s0"><span class="kit-num">00</span>States</h2>
-<div class="kit-board"><div class="kit-grid" style="--kit-min:300px">
-<div class="kit-cell"><div class="kit-show kit-show--block"><div style="max-width:335px"><fieldset class="sb-cz-control sb-cz-control--group"><legend class="sb-cz-control__label">Post types</legend><label class="sb-cz-check"><input type="checkbox" name="m1" checked> Statuses</label><label class="sb-cz-check"><input type="checkbox" name="m1" checked> Photos</label><label class="sb-cz-check"><input type="checkbox" name="m1" checked> Videos</label><label class="sb-cz-check"><input type="checkbox" name="m1" checked> Events</label><label class="sb-cz-check"><input type="checkbox" name="m1" checked> Albums</label></fieldset></div></div><span class="kit-label">all on</span></div>
-<div class="kit-cell"><div class="kit-show kit-show--block"><div style="max-width:335px"><fieldset class="sb-cz-control sb-cz-control--group"><legend class="sb-cz-control__label">Post types</legend><label class="sb-cz-check"><input type="checkbox" name="m2"> Statuses</label><label class="sb-cz-check"><input type="checkbox" name="m2" checked> Photos</label><label class="sb-cz-check"><input type="checkbox" name="m2" checked> Videos</label><label class="sb-cz-check"><input type="checkbox" name="m2"> Events</label><label class="sb-cz-check"><input type="checkbox" name="m2"> Albums</label></fieldset></div></div><span class="kit-label">changed</span></div>
-<div class="kit-cell"><div class="kit-show kit-show--block"><div style="max-width:335px"><fieldset class="sb-cz-control sb-cz-control--group"><legend class="sb-cz-control__label">Post types</legend><label class="sb-cz-check"><input type="checkbox" name="m3" checked class="is-focus"> Statuses</label><label class="sb-cz-check"><input type="checkbox" name="m3" checked> Photos</label><label class="sb-cz-check"><input type="checkbox" name="m3" checked> Videos</label><label class="sb-cz-check"><input type="checkbox" name="m3" checked> Events</label><label class="sb-cz-check"><input type="checkbox" name="m3" checked> Albums</label></fieldset></div></div><span class="kit-label">focus (first box)</span></div>
-<div class="kit-cell"><div class="kit-show kit-show--block"><div style="max-width:335px"><fieldset class="sb-cz-control sb-cz-control--group" aria-describedby="m4-error" aria-invalid="true"><legend class="sb-cz-control__label">Post types</legend><label class="sb-cz-check"><input type="checkbox" name="m4"> Statuses</label><label class="sb-cz-check"><input type="checkbox" name="m4"> Photos</label><label class="sb-cz-check"><input type="checkbox" name="m4"> Videos</label><label class="sb-cz-check"><input type="checkbox" name="m4"> Events</label><label class="sb-cz-check"><input type="checkbox" name="m4"> Albums</label><p class="sb-cz-control__error" id="m4-error">Pick at least one post type.</p></fieldset></div></div><span class="kit-label">error</span></div>
-<div class="kit-cell"><div class="kit-show kit-show--block"><div style="max-width:335px"><fieldset class="sb-cz-control sb-cz-control--group" disabled aria-describedby="m5-pro"><legend class="sb-cz-control__label">Post types<span class="sb-cz-pro">PRO</span></legend><label class="sb-cz-check"><input type="checkbox" name="m5" checked> Statuses</label><label class="sb-cz-check"><input type="checkbox" name="m5" checked> Photos</label><label class="sb-cz-check"><input type="checkbox" name="m5" checked> Videos</label><label class="sb-cz-check"><input type="checkbox" name="m5" checked> Events</label><label class="sb-cz-check"><input type="checkbox" name="m5" checked> Albums</label><p class="sb-cz-control__help" id="m5-pro"><a href="#upgrade">Available in Pro</a></p></fieldset></div></div><span class="kit-label">Pro-locked (disabled)</span></div>
-</div></div>
+<header class="kit-head"><p class="kit-eyebrow">Facebook v5 customizer</p><h1>Multiselect</h1><p>x-control "multiselect": an array of enum values as checkboxes under the label, on a react-aria CheckboxGroup. The box is wp-admin's checkbox, as the customizer shows it.</p></header>
+<section class="kit-sec" aria-labelledby="h0"><h2 id="h0"><span class="kit-num">00</span>States</h2>
+<div class="kit-board"><div class="kit-grid" id="states" style="--kit-min:375px"></div></div>
 </section>
-<section class="kit-sec" aria-labelledby="s1"><h2 id="s1"><span class="kit-num">01</span>HTML <span class="kit-desc">Copy and paste. Needs tokens.css, components.css and customizer.css.</span></h2>
-<div class="kit-stack"><details class="kit-code" open><summary>Multiselect</summary><pre><code>&lt;fieldset class="sb-cz-control sb-cz-control--group"&gt;
-&lt;legend class="sb-cz-control__label"&gt;Post types&lt;/legend&gt;
-&lt;label class="sb-cz-check"&gt;
-&lt;input type="checkbox" name="postTypes"&gt; Statuses&lt;/label&gt;
-&lt;label class="sb-cz-check"&gt;
-&lt;input type="checkbox" name="postTypes" checked&gt; Photos&lt;/label&gt;
-&lt;label class="sb-cz-check"&gt;
-&lt;input type="checkbox" name="postTypes" checked&gt; Videos&lt;/label&gt;
-&lt;label class="sb-cz-check"&gt;
-&lt;input type="checkbox" name="postTypes"&gt; Events&lt;/label&gt;
-&lt;label class="sb-cz-check"&gt;
-&lt;input type="checkbox" name="postTypes"&gt; Albums&lt;/label&gt;
-&lt;/fieldset&gt;</code></pre></details></div>
+<section class="kit-sec" aria-labelledby="h1"><h2 id="h1"><span class="kit-num">01</span>TSX <span class="kit-desc">react-aria-components CheckboxGroup, Checkbox, Label, Text. Needs tokens.css, components.css and customizer.css.</span></h2>
+<div class="kit-stack"><details class="kit-code" open><summary>Multiselect</summary><pre><code>import { Multiselect } from &quot;src/facebook-v5/Multiselect&quot;;
+
+&lt;Multiselect
+  label=&quot;Post types&quot;
+  options={[{ id: &quot;statuses&quot;, label: &quot;Statuses&quot; }, { id: &quot;photos&quot;, label: &quot;Photos&quot; }]}
+  value={postTypes}
+  onChange={setPostTypes}
+  error={postTypesError}
+  locked={!isPro}
+/&gt;</code></pre></details></div>
 </section>
 </main>
 </body>

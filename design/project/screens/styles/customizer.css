@@ -107,26 +107,30 @@
 .sb-cz-colorthumb { top: 50%; box-sizing: border-box; width: 16px; height: 16px; border: 2px solid #fff; border-radius: 50%; box-shadow: 0 0 0 1px rgba(0, 0, 0, .3), inset 0 0 0 1px rgba(0, 0, 0, .3); }
 .sb-cz-colorthumb[data-focus-visible] { width: 20px; height: 20px; }
 
-/* ---------- multiselect: a group of checkboxes (sbf-check) ---------- */
-.sb-cz-check { display: flex; align-items: center; gap: var(--sb-space-2); font-size: 13px; color: var(--sb-color-gray-700); }
-.sb-cz-check input { margin: 0; accent-color: var(--sb-cz-accent); }
-.sb-cz-control--group legend { padding: 0; margin-bottom: 6px; }
+/* ---------- multiselect: react-aria CheckboxGroup rows (sbf-check); the box is wp-admin's checkbox (forms.css) ---------- */
+.sb-cz-check { display: flex; align-items: center; gap: var(--sb-space-2); font-size: 13px; color: var(--sb-color-gray-700); cursor: pointer; }
+/* the label stands in for the source's legend, which takes no gap */
+.sb-cz-control--group > .sb-cz-control__label { align-self: flex-start; margin-bottom: -6px; }
+.sb-cz-check__box { position: relative; flex: none; box-sizing: border-box; width: 16px; height: 16px; margin: 0; background: #fff; border: 1px solid #8c8f9a; border-radius: 4px; box-shadow: inset 0 1px 2px rgba(0, 0, 0, .1); }
+[data-selected] > .sb-cz-check__box::before { content: ""; position: absolute; inset: -1px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M14.83 4.89l1.34.94-5.81 8.38H9.02L5.78 9.67l1.34-1.25 2.57 2.4z' fill='%233582c4'/%3E%3C/svg%3E") center / 20px 20px no-repeat; }
+.sb-cz-check:is([data-focus-visible], [data-force=focus]) > .sb-cz-check__box { border-color: #2271b1; box-shadow: 0 0 0 1px #2271b1; }
+.sb-cz-control:is([data-locked], [data-disabled]) .sb-cz-check { opacity: .5; cursor: not-allowed; }
 
-/* ---------- checklist: one boolean per row under a heading (sbf-checklist) ---------- */
+/* ---------- checklist: one boolean per row under a heading, react-aria CheckboxGroup (sbf-checklist) ---------- */
 .sb-cz-checklist { gap: 0; }
 .sb-cz-checklist__heading { margin: 0 0 8px; font-size: 14px; line-height: 160%; font-weight: 600; color: var(--sb-cz-ink); }
 .sb-cz-checklist__row { display: flex; align-items: center; height: 40px; cursor: pointer; }
-.sb-cz-checklist__row:hover, .sb-cz-checklist__row.is-hover { background: var(--sb-cz-hover); }
+.sb-cz-checklist__row:is([data-hovered], [data-force=hover]) { background: var(--sb-cz-hover); }
 .sb-cz-checklist__label { display: inline-flex; align-items: center; gap: 4px; font-size: 14px; color: var(--sb-cz-muted); }
-.sb-cz-checkbox:checked + .sb-cz-checklist__label { color: var(--sb-cz-ink); }
-.sb-cz-checklist--muted .sb-cz-checkbox:checked + .sb-cz-checklist__label { color: var(--sb-cz-muted); }
-.sb-cz-checkbox { appearance: none; position: relative; flex: none; width: 20px; height: 20px; margin: 0 12px 0 0; background: #fff; border: 2px solid var(--sb-cz-border); border-radius: 2px; cursor: pointer; }
-.sb-cz-checkbox:checked { background: var(--sb-cz-accent); border-color: var(--sb-cz-accent); }
-.sb-cz-checkbox:checked::before { content: ""; position: absolute; inset: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256' fill='%23fff'%3E%3Cpath d='M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z'/%3E%3C/svg%3E") center / 15px 15px no-repeat; }
-.sb-root .sb-cz-checkbox:focus-visible, .sb-cz-checkbox.is-focus { outline: 2px solid var(--sb-cz-accent); outline-offset: 2px; }
-.sb-cz-checklist__row[data-locked] { cursor: not-allowed; opacity: .5; }
-.sb-cz-checklist__row[data-locked]:hover { background: none; }
-.sb-cz-checkbox:disabled { cursor: not-allowed; background: var(--sb-cz-border); border-color: #c1c1c1; }
+.sb-cz-checklist__row[data-selected] .sb-cz-checklist__label { color: var(--sb-cz-ink); }
+.sb-cz-checklist--muted .sb-cz-checklist__row[data-selected] .sb-cz-checklist__label { color: var(--sb-cz-muted); }
+.sb-cz-checkbox { position: relative; flex: none; box-sizing: border-box; width: 20px; height: 20px; margin: 0 12px 0 0; background: #fff; border: 2px solid var(--sb-cz-border); border-radius: 2px; }
+[data-selected] > .sb-cz-checkbox { background: var(--sb-cz-accent); border-color: var(--sb-cz-accent); }
+[data-selected] > .sb-cz-checkbox::before { content: ""; position: absolute; inset: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256' fill='%23fff'%3E%3Cpath d='M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z'/%3E%3C/svg%3E") center / 15px 15px no-repeat; }
+:is([data-focus-visible], [data-force=focus]) > .sb-cz-checkbox { outline: 2px solid var(--sb-cz-accent); outline-offset: 2px; }
+.sb-cz-checklist__row[data-disabled] { cursor: not-allowed; opacity: .5; }
+.sb-cz-checklist__row[data-disabled][data-hovered] { background: none; }
+[data-disabled] > .sb-cz-checkbox { background: var(--sb-cz-border); border-color: #c1c1c1; }
 
 /* ---------- segmented and radio-cards: react-aria RadioGroup rows (sbf-segmented) ---------- */
 .sb-cz-segmented { display: flex; flex-direction: column; margin: 0; padding: 0; border: 0; min-width: 0; }
