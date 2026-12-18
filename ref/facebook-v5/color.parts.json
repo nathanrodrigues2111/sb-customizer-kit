@@ -1,1 +1,0 @@
-{"trigger": "input[type=text], input:not([type])", "_trigger": "input", "swatch": ":is(.sbf-color, .sb-color__swatch)", "value": "", "icon": "", "label": "label", "text": "p"}

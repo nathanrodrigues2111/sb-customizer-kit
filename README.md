@@ -3,7 +3,7 @@
 **Scope: the customizer UI only.** Top bar, sidebar panels and controls, customizer modals, and the preview pane
 chrome (device switch, skeleton, frame). Out of scope: frontend feed output (post cards, poll, carousel, lightbox,
 frontend load-more, header, credit, error card), connect flows and Settings pages. The posts inside the preview are
-not part of the kit. The trimmed list of what is still missing: `docs/missing-components.md`.
+not part of the kit.
 
 Smash Balloon customizer components: the CSS, and React components on `react-aria-components` (RAC) that use it.
 Pages being ported still show plain HTML (see "React components" below).
@@ -14,15 +14,14 @@ Only feed customizer components, in two sets. Every page shows each state in one
 forced with `.is-hover` and `.is-focus`; real pages never need those classes), then the HTML to copy.
 
 - **Threads** (`design/project/screens/threads/`, `threads.css`, classes `.sb-th-*`): the Threads Feed customizer,
-  ported from sb-threads-feed master 563b196 and the JSX kit it imports (`@smashballoon/feed-framework-ui`,
-  sb-framework main 4eab05e). Select, number, text and textarea, toggle, range, color, radio cards, multiselect,
+  ported from the Threads Feed customizer and the shared feed framework UI kit. Select, number, text and textarea, toggle, range, color, radio cards, multiselect,
   control rows ("Feed Layout  List v"), the panel list, Sections rows with the eye toggle, panel header, Customize and
   Settings tabs, top bar with Save states and toasts, preview toolbar with the device switch, plan-locked controls
   (Basic, Plus, Elite), the post card, the embed modal and the upgrade modal. Needs `threads.css` only, inside an
   element with `class="sb-th"`.
 - **Facebook v5** (`design/project/screens/facebook-v5/`, `customizer.css`, classes `.sb-cz-*`): the Facebook Feed v5
-  customizer, ported from custom-facebook-feed-pro feature/SMASH-3097-cff-v5-lab-5.0.0-beta.13 (7c63c53d5) and
-  sb-framework feature/SMASH-2340-fw-v1 (f0e5cc4). The eleven x-control kinds (toggle, select, number, text, color,
+  customizer, ported from the Facebook Feed v5 customizer
+  and the shared feed framework. The eleven x-control kinds (toggle, select, number, text, color,
   multiselect, segmented, radio cards, accent, checklist, device pair), plus top bar, sidebar, preview toolbar,
   template picker, embed modal and Pro upsell. Needs `tokens.css`, `components.css`, then `customizer.css`.
 
@@ -97,26 +96,6 @@ Hover and focus cannot be, so the cell gets `<StateCell force="hover">` / `force
   `<body>`. Use `<StateCell flow>` for a pinned-open overlay: it sits in the cell's flow and the cell grows.
 - `.kit-board` stays `overflow: clip`. Check: opening and picking must leave `scrollY` and the board's `scrollTop` as
   they were.
-
-### Pixel fidelity: the reference harness (`ref/`)
-
-Each port is matched to the REAL source component rendered in isolation, not to the old static page.
-
-    bun ref/build.ts threads select        # writes ref/out/threads/select.html (gitignored)
-    bun ref/compare.ts threads select      # needs the server on :4321; headless, 1440 wide
-
-- `ref/build.ts` extracts the pinned source with `git archive` (never touches the clone's working tree) into
-  `ref/.src/<commit>/`: Threads from `~/sb-framework` main `4eab05e` (`ui/src`, Tailwind `prefix(sbf)` compiled
-  with its `admin.css`), Facebook v5 from `~/sb-framework` fw-v1 `f0e5cc4` (the TS kernel controls and their CSS,
-  with the kit's `tokens.css` for the sb tokens). It bundles `ref/<folder>/<page>.tsx`, which renders the source
-  component in the same states, each wrapped in `<div data-state="<kit label word>">`.
-- `ref/compare.ts` pairs every reference `data-state` with the kit cell of the same label (`StateCell` sets
-  `data-state`), and prints each part's computed styles that differ: label, trigger, value, icon, help or error
-  text, popover, options (size, font, colours, padding, border, radius, shadow, outline, offset in the cell).
-  Hover and focus are done for real on the reference's `default` cell and compared with the kit's forced cells; `open`
-  is opened for real, last. It writes `ref.png`, `ref-open.png` and `kit.png` next to the reference.
-- Done when only known, written-down differences remain (list them on the page's report). For a new component add
-  `ref/<folder>/<page>.tsx`, and extend `PARTS` in `ref/compare.ts` if it has other parts.
 
 ## Rename the prefix
 

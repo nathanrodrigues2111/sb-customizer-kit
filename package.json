@@ -4,8 +4,7 @@
   "type": "module",
   "scripts": {
     "build": "bun build.ts",
-    "typecheck": "tsc --noEmit",
-    "ref": "bun ref/build.ts"
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "react": "19",

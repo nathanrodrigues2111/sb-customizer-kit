@@ -1,1 +1,0 @@
-{"label": ":is(.sbf-control__label, .sb-toggle__label)", "trigger": ":is(.sbf-switch, .sb-toggle__track)", "_trigger": ":is(.sbf-switch, .sb-toggle)", "value": "", "icon": "", "tip": ":is(.sbf-infotip__icon, .sb-tip__icon)", "text": "p"}

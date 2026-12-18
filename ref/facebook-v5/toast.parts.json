@@ -1,1 +1,0 @@
-{ "label": "", "trigger": ".sb-notification-ctn, .sb-notify", "_trigger": ".sb-notification-ctn, .sb-notify", "icon": ".sb-notification-icon, .sb-notify__icon", "svg": ".sb-notification-icon svg, .sb-notify__icon svg", "title": ".sb-notification-text, .sb-notify__title", "value": "", "text": "", "option": "", "popover": "", "selected": "" }

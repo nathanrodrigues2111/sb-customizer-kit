@@ -1,1 +1,0 @@
-{"label": "", "trigger": "", "value": "", "icon": "", "text": "", "tablist": "[role=tablist]", "tab": "[role=tab]", "active": "[role=tab][aria-selected=true]", "under": "[role=tab][aria-selected=true] > span", "_trigger": "[role=tab]:nth-child(2)", "_focus": "[role=tab][aria-selected=true]"}

@@ -70,6 +70,12 @@ var FOLDERS = [
     { id: 'cz-pro-banner', label: 'Pro banner (Threads only)', file: 'customizer/pro-banner.html' },
     { id: 'cz-embed-modal', label: 'Embed modal', file: 'customizer/embed-modal.html', note: 'Threads version; Facebook v5 is the version.' },
     { id: 'cz-embed-modal-fb5', label: 'Facebook v5', file: 'customizer/embed-modal-facebook-v5.html', ver: 'cz-embed-modal' },
+    { id: 'cz-template-picker', label: 'Template picker (Facebook v5 only)', file: 'customizer/template-picker-facebook-v5.html' },
+    { id: 'cz-feed-type-modal', label: 'Feed type modal (Facebook v5 only)', file: 'customizer/feed-type-modal-facebook-v5.html' },
+    { id: 'cz-sources', label: 'Sources (Facebook v5 only)', file: 'customizer/sources-facebook-v5.html' },
+    { id: 'cz-word-filter', label: 'Word filter (Facebook v5 only)', file: 'customizer/word-filter-facebook-v5.html' },
+    { id: 'cz-date-range', label: 'Date range (Facebook v5 only)', file: 'customizer/date-range-facebook-v5.html' },
+    { id: 'cz-post-limit', label: 'Post limit (Facebook v5 only)', file: 'customizer/post-limit-facebook-v5.html' },
     { id: 'cz-editor-error', label: 'Editor error (Threads only)', file: 'customizer/editor-error.html' }
   ]},
   { id: 'archive', label: 'Archive', folders: [
