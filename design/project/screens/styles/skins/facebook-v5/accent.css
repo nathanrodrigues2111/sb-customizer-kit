@@ -26,3 +26,6 @@
 [data-skin="facebook-v5"] .sb-field[data-disabled] :is(.sb-accent__values, .sb-accent__hue, .sb-accent__presets) { opacity: .5; }
 [data-skin="facebook-v5"] .sb-field[data-disabled] :is(.sb-accent__hue, .sb-accent__preset, .sb-accent__reset) { cursor: not-allowed; }
 @media (prefers-reduced-motion: reduce) { [data-skin="facebook-v5"] .sb-accent__preset, [data-skin="facebook-v5"] .sb-accent__hue-thumb { transition: none; } }
+/* locked (a disabled range in a disabled fieldset): wp-admin forms.css clears a disabled range's background, so the
+   hue gradient is gone and only the thumb shows, as the customizer draws it */
+[data-skin="facebook-v5"] .sb-field[data-disabled] .sb-accent__hue { background: transparent; }

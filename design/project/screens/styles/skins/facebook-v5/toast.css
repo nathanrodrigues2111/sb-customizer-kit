@@ -1,6 +1,6 @@
 /* Facebook v5 skin: toast (custom-facebook-feed-pro 7c63c53d5 components/Editor.css .sb-notification-ctn). In the editor
    the region is fixed at bottom 50px, left 200px; the states board shows it in flow. */
-[data-skin="facebook-v5"] .sb-notify-region { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; outline: 0; }
+[data-skin="facebook-v5"] .sb-notify-region { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; outline: 0; }
 [data-skin="facebook-v5"] .sb-notify { width: max-content; display: flex; align-items: center; justify-content: center; padding: 10px 20px 10px 0; line-height: 1em; background: #fff; border-left: 3px solid var(--sb-cz-success); border-radius: 4px; box-shadow: 0 26.7377px 77.2886px rgba(0, 0, 0, .107828), 0 14.2952px 41.3222px rgba(0, 0, 0, .0894161), 0 8.01379px 23.1649px rgba(0, 0, 0, .075), 0 4.25607px 12.3027px rgba(0, 0, 0, .0605839), 0 1.77104px 5.11942px rgba(0, 0, 0, .0421718); outline: 0; }
 [data-skin="facebook-v5"] .sb-notify:is([data-type="error"], [data-type="warning"]) { border-color: var(--sb-cz-error); }
 [data-skin="facebook-v5"] .sb-notify__icon { display: flex; align-items: center; justify-content: center; width: 25px; height: 25px; margin-right: 15px; margin-left: 10px; color: var(--sb-cz-success); }

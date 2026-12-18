@@ -25,8 +25,9 @@ const extra = join(import.meta.dir, plugin, `${page}.parts.json`);
 if (existsSync(extra)) for (const [k, v] of Object.entries(JSON.parse(readFileSync(extra, "utf8")) as Record<string, string>)) {
   if (v) PARTS[k] = v; else delete PARTS[k];
 }
-const TRIGGER = PARTS._trigger ?? PARTS.trigger ?? "button", FOCUS = PARTS._focus ?? TRIGGER;
-delete PARTS._trigger; delete PARTS._focus;
+// "_cell": the reference cell that hover and focus are done in (default "default"), e.g. an open row.
+const TRIGGER = PARTS._trigger ?? PARTS.trigger ?? "button", FOCUS = PARTS._focus ?? TRIGGER, HCELL = PARTS._cell ?? "default";
+delete PARTS._trigger; delete PARTS._focus; delete PARTS._cell;
 const PROPS = ["width", "height", "font-family", "font-size", "font-weight", "line-height", "color", "background-color",
   "background-image", "padding-top", "padding-right", "padding-bottom", "padding-left", "border-top-width",
   "border-top-style", "border-top-color", "border-radius", "box-shadow", "outline-style", "outline-width", "outline-color", "opacity", "y"];
@@ -91,12 +92,12 @@ await ref.screenshot({ path: join(outDir, "ref.png"), fullPage: true });
 await kit.screenshot({ path: join(outDir, "kit.png"), fullPage: true });
 
 const states = await ref.$$eval("[data-state]", (els) => els.map((e) => e.getAttribute("data-state")!));
-for (const s of states) if (s !== "open") diff(s, await measure(ref, s), await measure(kit, s));
-const trig = `[data-state="default"] ${TRIGGER}`;
+for (const s of states) if (s !== "open" && s !== HCELL) diff(s, await measure(ref, s), await measure(kit, s));
+const trig = `[data-state="${HCELL}"] ${TRIGGER}`;
 await ref.hover(trig); await ref.waitForTimeout(250);
-diff("hover", await measure(ref, "default"), await measure(kit, "hover"));
-await ref.mouse.move(0, 0); await ref.keyboard.press("Tab"); await ref.focus(`[data-state="default"] ${FOCUS}`); await ref.waitForTimeout(250);
-diff("focus", await measure(ref, "default"), await measure(kit, "focus"));
+diff("hover", await measure(ref, HCELL), await measure(kit, "hover"));
+await ref.mouse.move(0, 0); await ref.keyboard.press("Tab"); await ref.focus(`[data-state="${HCELL}"] ${FOCUS}`); await ref.waitForTimeout(250);
+diff("focus", await measure(ref, HCELL), await measure(kit, "focus"));
 // Open last: the reference opens for real (a modal popover would block the hovers above).
 if (states.includes("open")) {
   await ref.mouse.move(0, 0); await ref.click(`[data-state="open"] ${TRIGGER}`); await ref.waitForTimeout(400);

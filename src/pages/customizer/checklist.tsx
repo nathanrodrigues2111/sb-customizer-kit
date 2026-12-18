@@ -1,7 +1,7 @@
 import { mount, StateCell } from "../../kit";
 import { Checklist, type ChecklistRow } from "../../base/Checklist";
 
-const Cell = (p: Parameters<typeof StateCell>[0]) => <StateCell {...p}><div style={{ maxWidth: 335 }}>{p.children}</div></StateCell>;
+const Cell = (p: Parameters<typeof StateCell>[0]) => <StateCell {...p}><div className="sb-skin sb-panel">{p.children}</div></StateCell>;
 const header: ChecklistRow[] = [{ id: "headerNameAvatar", label: "Name and Avatar" }, { id: "headerCover", label: "Cover Photo" }, { id: "headerAbout", label: "About (Bio and Likes)" }];
 const h = { heading: "Elements", label: "Elements", rows: header };
 const all = ["headerNameAvatar", "headerCover", "headerAbout"];

@@ -1,7 +1,7 @@
 import { mount, StateCell } from "../../kit";
 import { Accent } from "../../base/Accent";
 
-const Cell = (p: Parameters<typeof StateCell>[0]) => <StateCell {...p}><div style={{ maxWidth: 335 }}>{p.children}</div></StateCell>;
+const Cell = (p: Parameters<typeof StateCell>[0]) => <StateCell {...p}><div className="sb-skin sb-panel">{p.children}</div></StateCell>;
 const a = { label: "Accent", strong: true };
 
 mount("states", <>
