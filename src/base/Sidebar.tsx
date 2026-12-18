@@ -41,7 +41,7 @@ export function PanelList({ tabs, group, onOpen, onToggle, forceHoverId, chevron
       {tabs.map((t) => {
         const shown = t.shown !== false;
         return (
-          <div key={t.id} className={`sb-tabrow${shown ? "" : " is-hidden"}`} data-force={t.id === forceHoverId ? "hover" : undefined}>
+          <div key={t.id} className={`sb-tabrow${shown ? "" : " is-hidden"}`} data-tab={t.id} data-force={t.id === forceHoverId ? "hover" : undefined}>
             {t.shown !== undefined && (
               <ToggleButton className="sb-eye" isSelected={shown} onChange={(v) => onToggle?.(t.id, v)} aria-label={`${shown ? "Hide" : "Show"} ${t.label}`}>
                 {shown ? <Eye /> : <EyeOff />}

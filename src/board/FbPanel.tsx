@@ -7,12 +7,15 @@ import { PanelHeader, SidebarFrame } from "../base/Sidebar";
 
 export const FB_BACK = <svg width="6" height="8" viewBox="0 0 6 8" aria-hidden="true" focusable="false"><path d="M5.27203 0.94L4.33203 0L0.332031 4L4.33203 8L5.27203 7.06L2.2187 4L5.27203 0.94Z" fill="#434960" /></svg>;
 
+/** The sections that open on their Enable switch: no line under the title (Sidebar.tsx ENABLE, data-separator="none"). */
+const ENABLE = ["Header", "Like Box", "Load More Button", "Lightbox"];
+
 export function FbPanel({ title, back = "Customize", children }: { title: string; back?: string; children: ReactNode }) {
   return (
     <div className="sb-skin">
       <SidebarFrame>
-        <div data-kit-frame=""><PanelHeader back={back} title={title} backIcon={FB_BACK} /></div>
-        <div className="sb-panel">{children}</div>
+        <div data-kit-frame="" data-separator={ENABLE.includes(title) ? "none" : undefined}><PanelHeader back={back} title={title} backIcon={FB_BACK} /></div>
+        <div className="sb-panel" data-sbfb-tab={back === "Settings" ? "settings" : "customize"}>{children}</div>
       </SidebarFrame>
     </div>
   );

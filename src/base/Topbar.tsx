@@ -41,11 +41,13 @@ export interface TopbarProps {
   onOptionsChange?: (open: boolean) => void;
   /** Start in the rename field (a states board). */
   defaultEditing?: boolean;
+  /** The rename field's size attribute (default: the name's length + 2); Threads leaves the input at its bare 20. */
+  inputSize?: number;
   /** Library only: forced looks on one button ("save", "help", "back", "embed", "edit"). */
   forced?: [string, "hover" | "focus"];
 }
 
-function FeedName({ name, error, onRename, icons, defaultEditing, f }: { name: string; error?: string; onRename?: (n: string) => void; icons: TopbarIcons; defaultEditing?: boolean; f: (p: string) => object }) {
+function FeedName({ name, error, onRename, icons, defaultEditing, inputSize, f }: { name: string; error?: string; onRename?: (n: string) => void; icons: TopbarIcons; defaultEditing?: boolean; inputSize?: number; f: (p: string) => object }) {
   const [draft, setDraft] = useState<string | null>(defaultEditing ? name : null);
   const [refused, setRefused] = useState(false);
   const editing = draft !== null;
@@ -62,7 +64,7 @@ function FeedName({ name, error, onRename, icons, defaultEditing, f }: { name: s
       {editing ? (
         <TextField aria-label="Feed name" value={draft} onChange={(v) => { setDraft(v); setRefused(false); }} onBlur={commit} maxLength={200} isInvalid={!!message}
           onKeyDown={(e) => { if (e.key === "Enter") commit(); if (e.key === "Escape") { setDraft(null); setRefused(false); } }}>
-          <Input className="sb-topbar__input" size={Math.max(draft.length + 2, 10)} />
+          <Input className="sb-topbar__input" size={inputSize ?? Math.max(draft.length + 2, 10)} />
         </TextField>
       ) : <h1 className="sb-topbar__title">{name}</h1>}
       {onRename && (!editing || icons.confirm) && (
@@ -75,7 +77,7 @@ function FeedName({ name, error, onRename, icons, defaultEditing, f }: { name: s
 }
 
 export function Topbar({ name, nameError, onRename, backLabel = "All Feeds", backHref = "#feeds", onBack, helpUrl = "#help", onEmbed, onSave, saving, blocked,
-  icons = FB_TOPBAR_ICONS, phone, optionsOpen = true, onOptionsChange, defaultEditing, forced }: TopbarProps) {
+  icons = FB_TOPBAR_ICONS, phone, optionsOpen = true, onOptionsChange, defaultEditing, inputSize, forced }: TopbarProps) {
   const rid = useId();
   const f = (part: string) => (forced?.[0] === part ? { "data-force": forced[1] } : {});
   const text = (t: string) => <span className={phone ? "sb-topbar__label sb-sr" : "sb-topbar__label"}>{t}</span>;
@@ -87,7 +89,7 @@ export function Topbar({ name, nameError, onRename, backLabel = "All Feeds", bac
             onPress={() => onOptionsChange?.(!optionsOpen)}>{icons.options}</Button>}
           <Link className="sb-topbar__btn sb-topbar__btn--back" href={backHref} onPress={onBack} {...f("back")}>{icons.back}{text(backLabel)}</Link>
         </div>
-        <FeedName name={name} error={nameError} onRename={onRename} icons={icons} defaultEditing={defaultEditing} f={f} />
+        <FeedName name={name} error={nameError} onRename={onRename} icons={icons} defaultEditing={defaultEditing} inputSize={inputSize} f={f} />
         <div className="sb-topbar__end">
           <Link className="sb-topbar__btn sb-topbar__btn--help" href={helpUrl} target="_blank" rel="noopener noreferrer" {...f("help")}>{icons.help}{text("Help")}</Link>
           <Button className="sb-topbar__btn sb-topbar__btn--embed" onPress={onEmbed} {...f("embed")}>{icons.embed}{text("Embed")}</Button>

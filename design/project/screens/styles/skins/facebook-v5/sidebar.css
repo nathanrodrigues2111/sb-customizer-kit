@@ -17,3 +17,7 @@
 [data-skin="facebook-v5"] .sb-panelhead__back[data-focus-visible], [data-force=focus] .sb-panelhead__back { outline: var(--sb-ring-width-2) solid var(--sb-color-focus-ring); outline-offset: 2px; }
 [data-skin="facebook-v5"] .sb-panelhead__title { margin: 0 0 14px; font-size: 24px; font-weight: 600; line-height: 1.2; color: #3c434a; }
 [data-skin="facebook-v5"] .sb-panelhead__desc { margin: -10px 0 0; font-size: 13px; line-height: 1.5; color: #434960; }
+/* Header, Like Box, Load More and Lightbox open on their Enable switch: no line under the title (Editor.css:798-801) */
+[data-skin="facebook-v5"] [data-separator="none"] > .sb-panelhead { padding-bottom: 0; border-bottom: 0; }
+/* the Template row's icon is 24px wide (Editor.css:756-758) */
+[data-skin="facebook-v5"] .sb-tabrow[data-tab="template"] .sb-tabrow__icon svg { width: 24px; }

@@ -2,7 +2,7 @@
 // 4eab05e components/Toast (a white card, tinted icon chip, title, message, Dismiss). Facebook v5: custom-facebook-feed-pro
 // 7c63c53d5 customizer/Notification.tsx (a coloured left edge, the icon and one line, no Dismiss: `dismissable={false}`).
 // The type icons differ per plugin, so they come in as `icons` (Facebook's by default).
-import type { ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import {
   Button, Text, UNSTABLE_Toast as RACToast, UNSTABLE_ToastContent as ToastContent, UNSTABLE_ToastQueue as ToastQueue,
   UNSTABLE_ToastRegion as ToastRegion,
@@ -30,16 +30,26 @@ export interface ToasterProps {
   dismissable?: boolean;
   closeIcon?: ReactNode;
   className?: string;
+  /** Facebook v5's slide (Notification.tsx): each toast gets data-active="shown" (slides up), then after `hideAfter` ms
+   * data-active="hidden" (slides down) and closes when that animation ends. 0 keeps it shown. */
+  slide?: boolean;
+  hideAfter?: number;
+}
+
+function Slide({ toastKey, queue, hideAfter, children }: { toastKey: string; queue: ToastQueue<ToastData>; hideAfter: number; children: (active: string, end: () => void) => ReactNode }) {
+  const [shown, setShown] = useState(true);
+  useEffect(() => { if (!hideAfter) return; const t = window.setTimeout(() => setShown(false), hideAfter); return () => window.clearTimeout(t); }, [hideAfter]);
+  return <>{children(shown ? "shown" : "hidden", () => { if (!shown) queue.close(toastKey); })}</>;
 }
 
 /** The viewport that shows the queue's toasts (bottom left in the editor). */
-export function Toaster({ queue, icons = FB_TOAST_ICONS, dismissable = true, closeIcon = "×", className = "sb-notify-region" }: ToasterProps) {
+export function Toaster({ queue, icons = FB_TOAST_ICONS, dismissable = true, closeIcon = "×", className = "sb-notify-region", slide = false, hideAfter = 0 }: ToasterProps) {
   return (
     <ToastRegion queue={queue} className={className}>
       {({ toast }) => {
         const type = toast.content.type ?? "info";
-        return (
-          <RACToast toast={toast} className="sb-notify" data-type={type}>
+        const card = (active?: string, end?: () => void) => (
+          <RACToast toast={toast} className="sb-notify" data-type={type} data-active={active} onAnimationEnd={end}>
             <span className="sb-notify__icon">{icons[type]}</span>
             <ToastContent className="sb-notify__body">
               {toast.content.title && <Text slot="title" elementType="p" className="sb-notify__title">{toast.content.title}</Text>}
@@ -48,6 +58,7 @@ export function Toaster({ queue, icons = FB_TOAST_ICONS, dismissable = true, clo
             {dismissable && <Button slot="close" className="sb-notify__x" aria-label="Dismiss">{closeIcon}</Button>}
           </RACToast>
         );
+        return slide ? <Slide toastKey={toast.key} queue={queue} hideAfter={hideAfter}>{card}</Slide> : card();
       }}
     </ToastRegion>
   );

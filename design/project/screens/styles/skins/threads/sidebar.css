@@ -84,3 +84,18 @@
 [data-skin="threads"] .sb-row__body { transition: opacity .25s cubic-bezier(.4, 0, .2, 1), scale .25s cubic-bezier(.4, 0, .2, 1), filter .25s cubic-bezier(.4, 0, .2, 1); }
 [data-skin="threads"] .sb-row:not([data-expanded]) .sb-row__body { opacity: 0; scale: .95; filter: blur(4px); }
 @media (prefers-reduced-motion: reduce) { [data-skin="threads"] .sb-row__body, [data-skin="threads"] .sb-row__panel { transition: none; } }
+/* 782px and under the options panel spans the screen (theme.css .sbf-editor-sidebar width: auto): fill the cell */
+@media screen and (max-width: 782px) { [data-skin="threads"] .sb-sidebar { width: 100%; } }
+/* Drilldown slide (SchemaForm.jsx drillVariants): in from 100% at opacity .5 on a spring (bounce .15 over .5s, sampled
+   as linear(), started a frame late like motion), out to -100% at opacity .5 over .35s easeInOut. Back mirrors it. */
+[data-skin="threads"] .sb-drill { display: grid; overflow: hidden; background: #fff; }
+[data-skin="threads"] .sb-drill__pane { grid-area: 1 / 1; min-width: 0; background: #fff; }
+[data-skin="threads"] .sb-drill__pane.is-in-fwd { animation: sb-th-drill-in-fwd .5s linear(0, .0496, .1629, .3013, .441, .5689, .6786, .7684, .8391, .8928, .9322, .9601, .9792, .9916, .9993, 1.0036, 1.0056, 1.0063, 1.0061, 1.0054, 1.0045, 1.0036, 1.0028, 1.0021, 1.0015, 1) 16ms both; }
+[data-skin="threads"] .sb-drill__pane.is-in-back { animation: sb-th-drill-in-back .5s linear(0, .0496, .1629, .3013, .441, .5689, .6786, .7684, .8391, .8928, .9322, .9601, .9792, .9916, .9993, 1.0036, 1.0056, 1.0063, 1.0061, 1.0054, 1.0045, 1.0036, 1.0028, 1.0021, 1.0015, 1) 16ms both; }
+[data-skin="threads"] .sb-drill__pane.is-out-fwd { animation: sb-th-drill-out-fwd .35s cubic-bezier(.42, 0, .58, 1) 16ms both; }
+[data-skin="threads"] .sb-drill__pane.is-out-back { animation: sb-th-drill-out-back .35s cubic-bezier(.42, 0, .58, 1) 16ms both; }
+@keyframes sb-th-drill-in-fwd { from { translate: 100% 0; opacity: .5; } }
+@keyframes sb-th-drill-in-back { from { translate: -100% 0; opacity: .5; } }
+@keyframes sb-th-drill-out-fwd { to { translate: -100% 0; opacity: .5; } }
+@keyframes sb-th-drill-out-back { to { translate: 100% 0; opacity: .5; } }
+@media (prefers-reduced-motion: reduce) { [data-skin="threads"] .sb-drill__pane { animation-duration: 1ms !important; } }

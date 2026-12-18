@@ -18,5 +18,5 @@ mount("states", <>
   <Cell label="locked options">{T
     ? <RadioCards label="Feed Layout" defaultValue="list" onLockedPick={noop} options={[{ id: "list", label: "List" }, { id: "grid", label: "Grid" }, { id: "masonry", label: "Masonry", plan: "Basic" }]} />
     : <RadioCards label="Layout" strong defaultValue="list" onLockedPick={noop} options={[{ id: "list", label: "List" }, { id: "carousel", label: "Carousel", plan: "PRO" }]} />}</Cell>
-  {T && <Cell label="locked select option" flow><Select label="Display posts by" defaultSelectedKey="newest" isOpen onOpenChange={noop} options={[{ id: "newest", label: "Newest first" }, { id: "likes", label: "Most liked", plan: "Plus" }]} /></Cell>}
+  {T && <Cell label="locked select option" flow><Select label="Display posts by" defaultSelectedKey="newest" isOpen onOpenChange={noop} options={[{ id: "newest", label: "Newest first" }, { id: "likes", label: "Most liked", plan: "Basic" }]} /></Cell>}
 </>);

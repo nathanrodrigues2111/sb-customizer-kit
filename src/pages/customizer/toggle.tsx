@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { fbCell } from "../../board/FbPanel";
 import { mount, StateCell } from "../../kit";
 import { PanelCell } from "../../board/ThreadsPanel";
@@ -18,21 +19,21 @@ if (T) mount("states", <>
   <PCell label="locked"><P label="Show replies" plan="Basic" /></PCell>
   <PCell label="field, with help"><div style={{ maxWidth: 335 }}><Toggle label="Show replies" help="Visitors can open the replies under each post." defaultSelected /></div></PCell>
 </>);
-else mount("states", <>
-  <Cell label="default"><Toggle label={l} /></Cell>
-  {!T && <Cell label="hover" force="hover"><Toggle label={l} /></Cell>}
-  <Cell label="focus" force="focus"><Toggle label={l} /></Cell>
-  <Cell label="changed"><Toggle label={l} defaultSelected /></Cell>
-  <Cell label="disabled"><Toggle label={l} defaultSelected={!T} isDisabled /></Cell>
-  {!T && <Cell label="error"><Toggle label={l} defaultSelected error="Could not save this setting." /></Cell>}
-  <Cell label="locked">{T ? <Toggle label={l} locked plan="Basic" /> : <Toggle label="Enable" strong defaultSelected locked />}</Cell>
-  {T ? <>
-    <Cell label="with help"><Toggle label={l} help="Visitors can open the replies under each post." defaultSelected /></Cell>
-    <Cell label="no label"><Toggle aria-label="Open media in a lightbox" defaultSelected /></Cell>
-  </> : <>
-    <Cell label="strong label"><Toggle label="Enable" strong defaultSelected /></Cell>
-    <Cell label="with help"><Toggle label="Swipe View for Reels" defaultSelected help="Swipe up and down between reels in the lightbox." /></Cell>
-    <Cell label="pagination dots"><Toggle label="Pagination dots" strong defaultSelected /></Cell>
-    <Cell label="info tip open"><div style={{ minHeight: 76 }}><Toggle label="Autoplay" tip="Moves to the next slide on its own." tipOpen /></div></Cell>
-  </>}
-</>);
+else {
+  // Each cell is the real option it shows (overlay.json, Editor.css per-option rules keyed by data-sbf-control).
+  const K = ({ k, children }: { k: string; children: ReactNode }) => <div data-sbf-control={k}>{children}</div>;
+  const Layout = fbCell("Feed Layout");
+  const sc = (p: Partial<Parameters<typeof Toggle>[0]> = {}) => <K k="lightboxComments"><Toggle label="Show Comments" strong {...p} /></K>;
+  mount("states", <>
+    <Cell label="default">{sc()}</Cell>
+    <Cell label="hover" force="hover">{sc()}</Cell>
+    <Cell label="focus" force="focus">{sc()}</Cell>
+    <Cell label="changed">{sc({ defaultSelected: true })}</Cell>
+    <Cell label="disabled">{sc({ defaultSelected: true, isDisabled: true })}</Cell>
+    <Cell label="error">{sc({ defaultSelected: true, error: "Could not save this setting." })}</Cell>
+    <Cell label="locked"><K k="lightbox"><Toggle label="Enable" defaultSelected locked /></K></Cell>
+    <Cell label="enable"><K k="lightbox"><Toggle label="Enable" defaultSelected /></K></Cell>
+    <Cell label="with help"><K k="swipeView"><Toggle label="Swipe View for Reels" defaultSelected help="Reels open in a full-screen vertical viewer." /></K></Cell>
+    <Layout label="pagination dots"><K k="carouselDots"><Toggle label="Pagination dots" strong defaultSelected /></K></Layout>
+  </>);
+}

@@ -12,7 +12,7 @@ const filled = T ? "summer, sale" : "Show more posts";
 const PCell = (p: Parameters<typeof StateCell>[0]) => <StateCell {...p} className="sb-skin">{p.children}</StateCell>;
 const noop = () => {};
 const X = (p: Partial<Parameters<typeof Text>[0]>) => <Text label="Show posts containing" placeholder="summer, sale" {...p} />;
-const P = (p: Partial<Parameters<typeof PanelCell>[0]>) => <PanelCell panel="Filters" section="Filter Posts" label="Show posts containing" value="Not set" {...p} />;
+const P = (p: Partial<Parameters<typeof PanelCell>[0]>) => <PanelCell panel="Filters" back="Settings" section="Filter Posts" label="Show posts containing" value="Not set" {...p} />;
 if (T) mount("states", <>
   <PCell label="default"><P><X /></P></PCell>
   <PCell label="hover" force="hover"><P open><X /></P></PCell>
@@ -23,7 +23,7 @@ if (T) mount("states", <>
   <PCell label="error"><P open value="summer sale"><X defaultValue="summer sale" error="Separate words with commas." /></P></PCell>
   <PCell label="locked"><P plan="Plus" /></PCell>
   <PCell label="with help"><P open><X help="Separate words with commas." /></P></PCell>
-  <PCell label="textarea"><PanelCell panel="Filters" section="Moderation" label="Hidden posts" open><Text label="Hidden posts" rows={4} placeholder="One post ID or link per line" help="These posts never show in this feed." /></PanelCell></PCell>
+  <PCell label="textarea"><PanelCell panel="Filters" back="Settings" section="Moderation" label="Hidden posts" open><Text label="Hidden posts" rows={4} placeholder="One post ID or link per line" help="These posts never show in this feed." /></PanelCell></PCell>
 </>);
 else mount("states", <>
   <Cell label="default"><Text {...t} /></Cell>

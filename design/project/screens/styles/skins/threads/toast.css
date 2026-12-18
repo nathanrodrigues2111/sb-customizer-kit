@@ -13,11 +13,11 @@
 [data-skin="threads"] :is(.sb-notify__x[data-hovered], [data-force=hover] .sb-notify__x) { color: var(--th-gray-600); background: var(--th-gray-100); }
 [data-skin="threads"] :is(.sb-notify__x[data-focus-visible], [data-force=focus] .sb-notify__x) { outline: auto 1px -webkit-focus-ring-color; }
 /* Enter: Toast.jsx Toaster motion.div from opacity 0, y 12px, scale .97, spring bounce .25 over .45s (motion's spring
-   sampled as linear()). Exit (opacity 0, scale .95, .18s easeIn) runs as a view transition from the page's queue. */
+   sampled as linear()). Exit (opacity 0, scale .95, .18s easeIn) plays on a copy the page's queue leaves in place. */
 [data-skin="threads"] .sb-notify { animation: sb-th-toast-in .45s linear(0, .0703, .2263, .4082, .581, .7268, .8396, .9204, .9737, 1.0056, 1.022, 1.028, 1.0276, 1.0239, 1.0188, 1.0138, 1.0093, 1.0057, 1.0031, 1.0013, 1.0001, .9995, .9992, 1) both; }
 @keyframes sb-th-toast-in { from { opacity: 0; translate: 0 12px; scale: .97; } }
-::view-transition-old(.sb-th-toast) { animation: sb-th-toast-out .18s cubic-bezier(.42, 0, 1, 1) both; }
-::view-transition-new(.sb-th-toast) { animation: none; }
+[data-skin="threads"] .sb-notify.is-leaving { pointer-events: none; animation: sb-th-toast-out .18s cubic-bezier(.42, 0, 1, 1) both; }
 @keyframes sb-th-toast-out { to { opacity: 0; scale: .95; } }
 @media (prefers-reduced-motion: reduce) { [data-skin="threads"] .sb-notify { animation: none; } }
-[data-skin="threads"] .sb-notify { view-transition-name: match-element; view-transition-class: sb-th-toast; }
+/* The region portals to <body>, outside .sb-skin: it takes the skin font itself, as the real Toaster sits in .sbf-app */
+[data-skin="threads"] .sb-notify-region { font-family: var(--th-font); }

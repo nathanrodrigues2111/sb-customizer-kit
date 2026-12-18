@@ -6,7 +6,7 @@ import { Button, ButtonContext, Label, Text, Tooltip, TooltipTrigger } from "rea
 
 export interface FieldProps {
   label: string;
-  help?: string;
+  help?: ReactNode;
   error?: string;
   /** The label at weight 600 (Facebook x-labelStrong). */
   strong?: boolean;
@@ -28,7 +28,7 @@ export const labelClass = (strong?: boolean) => strong ? "sb-field__label sb-fie
 export const Pill = ({ plan = "PRO" }: { plan?: string }) => <span className="sb-pill">{plan}</span>;
 
 /** The info icon and its tooltip. */
-export function Tip({ text, label, isOpen }: { text: string; label: string; isOpen?: boolean }) {
+export function Tip({ text, label, isOpen }: { text: ReactNode; label: string; isOpen?: boolean }) {
   return (
     <span className="sb-infotip">
       {/* inside a Select or a field, the tip is its own button, not the field's trigger */}
@@ -36,7 +36,8 @@ export function Tip({ text, label, isOpen }: { text: string; label: string; isOp
         <Button className="sb-infotip__icon" aria-label={`About ${label}`}>
           <svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M6.33 5h1.34V3.67H6.33V5ZM7 12.33A5.34 5.34 0 0 1 1.67 7 5.34 5.34 0 0 1 7 1.67 5.34 5.34 0 0 1 12.33 7 5.34 5.34 0 0 1 7 12.33ZM7 .33a6.67 6.67 0 1 0 0 13.34A6.67 6.67 0 0 0 7 .33Zm-.67 10h1.34v-4H6.33v4Z" /></svg>
         </Button>
-        <Tooltip className="sb-infotip__bubble" placement="bottom" offset={10}>{text}</Tooltip>
+        {/* Facebook v5's tip (controls.css .sbf-infotip__tip) is absolute under the icon and never flips */}
+        <Tooltip className="sb-infotip__bubble" placement="bottom" offset={10} shouldFlip={document.body.dataset.skin !== "facebook-v5"}>{text}</Tooltip>
       </TooltipTrigger></ButtonContext.Provider>
     </span>
   );

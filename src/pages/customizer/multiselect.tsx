@@ -25,7 +25,7 @@ if (T) mount("states", <>
   <PCell label="locked"><P plan="Plus" /></PCell>
   <PCell label="open, changed"><P open value="4 selected"><M defaultValue={["0", "1", "3", "4"]} /></P></PCell>
   <PCell label="none selected"><P value="None" /></PCell>
-  <PCell label="nothing to choose"><PanelCell panel="Sources" section="Accounts" label="Show posts from" value="None" open><Multiselect label="Show posts from" options={[]} /></PanelCell></PCell>
+  <PCell label="nothing to choose"><PanelCell panel="Sources" back="Settings" description="Choose which connected Threads accounts this feed shows posts from." section="Connected sources" label="Show posts from" value="None" open><Multiselect label="Show posts from" options={[]} /></PanelCell></PCell>
 </>);
 else mount("states", <>
   <Cell label="default"><Multiselect {...m} defaultValue={all} /></Cell>

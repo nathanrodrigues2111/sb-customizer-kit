@@ -8,3 +8,11 @@
 [data-skin="facebook-v5"] .sb-notify__icon svg { width: 22px; height: 22px; fill: currentColor; }
 [data-skin="facebook-v5"] .sb-notify__title, [data-skin="facebook-v5"] .sb-notify__msg { margin: 0; font-size: 14px; font-weight: 500; color: var(--sb-cz-ink); }
 [data-skin="facebook-v5"] .sb-notify[data-focus-visible] { outline: 2px solid var(--sb-color-focus-ring); outline-offset: 2px; }
+/* The slide (Editor.css cff-notification-show / -hide, 0.5s linear forwards): the real one moves `bottom` of the fixed
+   box from -100px to 50px; in flow the same keyframes run on `bottom` relative to the box's place (each minus 50px). */
+[data-skin="facebook-v5"] .sb-notify[data-active] { position: relative; }
+[data-skin="facebook-v5"] .sb-notify[data-active="shown"] { animation: sb-notify-show .5s forwards linear; }
+[data-skin="facebook-v5"] .sb-notify[data-active="hidden"] { animation: sb-notify-hide .5s forwards linear; }
+@keyframes sb-notify-show { 0% { bottom: -150px; } 50% { bottom: 20px; } 70% { bottom: 10px; } 85% { bottom: 15px; } to { bottom: 0; } }
+@keyframes sb-notify-hide { 0% { bottom: 0; } 55% { bottom: 15px; } 70% { bottom: 10px; } 85% { bottom: 20px; } to { bottom: -150px; } }
+@media (prefers-reduced-motion: reduce) { [data-skin="facebook-v5"] .sb-notify[data-active] { animation-duration: .01s; } }

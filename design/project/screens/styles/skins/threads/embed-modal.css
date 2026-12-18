@@ -98,3 +98,6 @@
 /* the board's open state: the field focused and the first result highlighted, as typing leaves them */
 [data-skin="threads"] .sb-modal-ctn--inline .sb-embed-combo:has(.sb-embed-results) .sb-embed-field { border-color: var(--sb-color-wp-light-blue-500); box-shadow: 0 0 0 var(--sb-ring-width-2) var(--sb-color-wp-blue-50); }
 [data-skin="threads"] .sb-modal-ctn--inline .sb-embed-results section:first-child .sb-embed-opt:first-of-type { background: var(--sb-embed-field); }
+/* embed.css's stack starts with InterVariable, which wp-admin never loads: the real modal falls through to a locally
+   installed Inter, else the system font. Skip the kit's InterVariable webfont the same way (see field.css --th-font). */
+[data-skin="threads"] .sb-modal-ctn { --sb-font-sans: Inter, ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"; }

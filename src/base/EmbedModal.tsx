@@ -41,6 +41,8 @@ export interface EmbedModalProps {
   defaultQuery?: string;
   /** Library: forced looks on the CTA. */
   forced?: "hover" | "focus";
+  /** The create row with an empty search too (Facebook v5's picker). */
+  createAlways?: boolean;
 }
 
 const Section = ({ icon, title, description, action, children }: { icon: keyof typeof ICONS; title: string; description?: string; action?: ReactNode; children?: ReactNode }) => (
@@ -54,7 +56,7 @@ const Section = ({ icon, title, description, action, children }: { icon: keyof t
   </section>
 );
 
-function Picker({ targets, picked, onPick, defaultQuery = "" }: { targets: EmbedTarget[]; picked: EmbedTarget | null; onPick: (t: EmbedTarget | null) => void; defaultQuery?: string }) {
+function Picker({ targets, picked, onPick, defaultQuery = "", createAlways = false }: { targets: EmbedTarget[]; picked: EmbedTarget | null; onPick: (t: EmbedTarget | null) => void; defaultQuery?: string; createAlways?: boolean }) {
   const [query, setQuery] = useState(defaultQuery);
   const [open, setOpen] = useState(defaultQuery !== "");
   const { contains } = useFilter({ sensitivity: "base" });
@@ -88,11 +90,10 @@ function Picker({ targets, picked, onPick, defaultQuery = "" }: { targets: Embed
                 ))}
               </ListBoxSection>
             ))}
-            {query.trim() !== "" && (
-              <ListBoxItem id="__create" className="sb-embed-create" textValue={`Create page ${query}`}>
-                {ICONS.add}<span className="lb">Create page <b>{query.trim()}</b></span>
-              </ListBoxItem>
-            )}
+            {/* EmbedTargetPicker.jsx (fw f0e5cc4): with `createAlways` the row is there with an empty search too, "Create a new page" */}
+            {(createAlways || query.trim() !== "") && <ListBoxItem id="__create" className="sb-embed-create" textValue={query.trim() ? `Create page ${query}` : "Create a new page"}>
+              {ICONS.add}<span className="lb">{query.trim() ? <>Create page <b>{query.trim()}</b></> : "Create a new page"}</span>
+            </ListBoxItem>}
           </ListBox>
         )}
       </Autocomplete>
@@ -100,14 +101,14 @@ function Picker({ targets, picked, onPick, defaultQuery = "" }: { targets: Embed
   );
 }
 
-function Body({ shortcode, saved = true, targets = [], blockTitle, siteEditorURL, widgetsURL, onClose, onCopy, defaultQuery, forced, heading }: EmbedModalProps & { heading: ReactNode }) {
+function Body({ shortcode, saved = true, targets = [], blockTitle, siteEditorURL, widgetsURL, onClose, onCopy, defaultQuery, forced, createAlways, heading }: EmbedModalProps & { heading: ReactNode }) {
   const [target, setTarget] = useState<EmbedTarget | null>(null);
   return <>
     {heading}
     <Button className="sb-cls-ctn" aria-label="Close" onPress={onClose} />
     {!saved && <p className="sb-embed-notice">{ICONS.info}<span>Save first. The shortcode and links become available once this exists on the site.</span></p>}
     <Section icon="page" title="Post or a Page" description="We will redirect you to Gutenberg editor">
-      <Picker targets={targets} picked={target} onPick={setTarget} defaultQuery={defaultQuery} />
+      <Picker targets={targets} picked={target} onPick={setTarget} defaultQuery={defaultQuery} createAlways={createAlways} />
       <Button className="sb-embed-cta" isDisabled={!saved || !target} data-force={forced}><span className="lb">Add and Go to Page</span>{ICONS.arrow}</Button>
       {target?.status === "draft" && <p className="sb-embed-help">Saved as a <b>draft</b>, so nothing is public until you publish it.</p>}
     </Section>

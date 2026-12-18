@@ -12,7 +12,10 @@
   --th-amber-100: #fef3c6; --th-amber-200: #fee685; --th-amber-700: oklch(55.5% 0.163 48.998);
   --th-red-400: #ff6467; --th-red-600: #e7000b;
   --th-focus: rgb(0 150 204 / .3);
-  --th-font: InterVariable, Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  /* The framework's stack starts with InterVariable, which wp-admin never loads: the real customizer falls through to a
+     locally installed Inter, else the system UI font. The kit's own InterVariable webfont (kit.css) is skipped so the
+     skin resolves the same way the plugin does on the same machine. */
+  --th-font: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --th-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 }
 [data-skin="threads"] .sb-skin, [data-skin="threads"].sb-skin { font-family: var(--th-font); font-size: 14px; line-height: 1.5; color: var(--th-gray-900); -webkit-font-smoothing: antialiased; }

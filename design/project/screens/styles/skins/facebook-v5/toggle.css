@@ -10,3 +10,10 @@
 [data-skin="facebook-v5"] .sb-toggle[data-disabled] { cursor: not-allowed; }
 [data-skin="facebook-v5"] .sb-field[data-locked] .sb-toggle__track { opacity: .5; }
 [data-skin="facebook-v5"] .sb-toggle[data-focus-visible] > .sb-toggle__track, [data-skin="facebook-v5"] [data-force=focus] .sb-toggle__track { outline: 2px solid var(--sb-cz-accent); outline-offset: 2px; }
+/* Per-option rules of the real sidebar (Editor.css:896-930), keyed by data-sbf-control as there: a strong switch label in
+   Customize is 13px/1.4; each Enable switch label is 13px/1.4; Show Comments and the date range switch are 14px/160% with
+   a 15px gap. */
+[data-skin="facebook-v5"] [data-sbfb-tab="customize"] .sb-toggle .sb-field__label--strong { font-size: 13px; line-height: 1.4; }
+[data-skin="facebook-v5"] :is([data-sbf-control="showHeader"], [data-sbf-control="showLikeBox"], [data-sbf-control="loadMore"], [data-sbf-control="lightbox"]) .sb-field__label { font-size: 13px; line-height: 1.4; }
+[data-skin="facebook-v5"] :is([data-sbf-control="lightboxComments"], [data-sbf-control="dateRange"]) .sb-toggle { gap: 15px; }
+[data-skin="facebook-v5"] :is([data-sbf-control="lightboxComments"], [data-sbf-control="dateRange"]) .sb-toggle .sb-field__label--strong { font-size: 14px; line-height: 160%; }

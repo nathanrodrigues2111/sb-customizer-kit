@@ -5,7 +5,7 @@ import { Number } from "../../base/TextField";
 
 const T = document.body.dataset.skin === "threads";
 const Cell = T ? (p: Parameters<typeof StateCell>[0]) => <StateCell {...p} className="sb-skin"><div style={{ maxWidth: 335 }}>{p.children}</div></StateCell> : fbCell("Feed Layout");
-const n = T ? { label: "Number of Posts", minValue: 1, maxValue: 100, defaultValue: 12 } : { label: "Interval", strong: true, minValue: 1000, maxValue: 20000, defaultValue: 5000 };
+const n = T ? { label: "Number of Posts", minValue: 1, maxValue: 100, defaultValue: 12 } : { label: "Interval", strong: true, minValue: 1000, maxValue: 20000, defaultValue: 5000, compact: true };
 
 /** Threads cells: the sidebar column (375px), as the customizer shows a control. */
 const PCell = (p: Parameters<typeof StateCell>[0]) => <StateCell {...p} className="sb-skin">{p.children}</StateCell>;
@@ -31,6 +31,6 @@ else mount("states", <>
   <Cell label="disabled"><Number {...n} isDisabled /></Cell>
   <Cell label="error"><Number {...n} defaultValue={T ? 0 : 50} minValue={undefined} error={T ? "Enter a number from 1 to 100." : "Enter a number from 1000 to 20000."} /></Cell>
   <Cell label="locked"><Number {...n} locked plan={T ? "Plus" : undefined} /></Cell>
-  {!T && <Cell label="compact"><Number label="Mobile" minValue={1} maxValue={6} defaultValue={2} compact /></Cell>}
+  {!T && <Cell label="full width"><Number label="Mobile" minValue={1} maxValue={6} defaultValue={1} /></Cell>}
   <Cell label="with help"><Number {...n} help={T ? "How many posts load at first." : "Milliseconds between slides."} /></Cell>
 </>);
