@@ -4,7 +4,9 @@
    settings/SchemaForm, components/*, embed/embed.css, styles/theme.css). The kit's Tailwind utilities (sbf:*) became
    plain rules; the prefixes sbf-, sbsf-, sbtf- and sb-embed- all map to sb-th-. Colours are the kit's tokens
    (Tailwind v4 grays plus the theme's brand, accent, cta and ink).
-   Static state classes (.is-hover, .is-focus, .is-open) only exist so a style guide can show a state without interaction. */
+   Static state classes (.is-hover, .is-focus, .is-open) only exist so a style guide can show a state without interaction.
+   The react-aria components (src/threads/) key the same looks off its data attributes ([data-hovered], [data-focus-visible],
+   [data-invalid], ...); [data-force=hover|focus] on a wrapper forces hover or focus, for the style guide only. */
 
 .sb-th {
   --th-ink: #141b38;
@@ -43,21 +45,25 @@
 .sb-th-select { display: flex; align-items: center; gap: 8px; width: 100%; height: 40px; padding: 0 8px 0 12px; margin: 0; font: inherit; font-size: 14px; line-height: 20px; text-align: start; color: var(--th-gray-900); background: #fff; border: 0; border-radius: 2px; box-shadow: inset 0 0 0 1px var(--th-gray-300); cursor: pointer; outline: 0; transition: box-shadow .15s, outline .15s; }
 .sb-th-select > span:first-child { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .sb-th-select > .sb-th-ico { color: var(--th-gray-400); }
-.sb-th-select:hover, .sb-th-select.is-hover { box-shadow: inset 0 0 0 1px var(--th-gray-400); }
-.sb-th-select:focus-visible, .sb-th-select.is-focus { box-shadow: inset 0 0 0 1px var(--th-accent-500), var(--th-ring); }
+.sb-th-select:hover, .sb-th-select.is-hover, .sb-th-select[data-hovered], [data-force=hover] .sb-th-select { box-shadow: inset 0 0 0 1px var(--th-gray-400); }
+.sb-th-select:focus-visible, .sb-th-select.is-focus, .sb-th-select[data-focus-visible], [data-force=focus] .sb-th-select { box-shadow: inset 0 0 0 1px var(--th-accent-500); outline: 4px solid rgb(0 150 204 / .3); }
 .sb-th-select[aria-expanded="true"] { box-shadow: inset 0 0 0 1px var(--th-accent-500); }
-.sb-th-select[aria-invalid="true"] { box-shadow: inset 0 0 0 1px var(--th-red-400); }
-.sb-th-select:disabled { cursor: not-allowed; color: var(--th-gray-400); background: var(--th-gray-50); }
-.sb-th-select:disabled:hover { box-shadow: inset 0 0 0 1px var(--th-gray-300); }
-.sb-th-placeholder { color: var(--th-gray-400); }
+.sb-th-select[aria-invalid="true"], [data-invalid] > .sb-th-select { box-shadow: inset 0 0 0 1px var(--th-red-400); }
+.sb-th-select:disabled, .sb-th-select[data-disabled] { cursor: not-allowed; color: var(--th-gray-400); background: var(--th-gray-50); }
+.sb-th-select:disabled:hover, [data-force=hover] .sb-th-select:disabled { box-shadow: inset 0 0 0 1px var(--th-gray-300); }
+.sb-th-placeholder, .sb-th-select > [data-placeholder] { color: var(--th-gray-400); }
 .sb-th-popover { margin-top: 6px; color: var(--th-gray-700); background: #fff; background-clip: padding-box; border: 1px solid var(--th-gray-200); border-radius: 6px; box-shadow: 0 10px 15px -3px rgb(0 0 0 / .1), 0 4px 6px -4px rgb(0 0 0 / .1), 0 0 0 1px rgb(0 0 0 / .05); }
 .sb-th-listbox { max-height: 300px; overflow: auto; padding: 4px; margin: 0; list-style: none; }
 .sb-th-option { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px; font-size: 14px; line-height: 20px; color: var(--th-gray-900); border-radius: 6px; cursor: pointer; user-select: none; }
 .sb-th-option > span:first-child { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.sb-th-option:hover, .sb-th-option.is-hover { background: var(--th-gray-100); }
+.sb-th-option:hover, .sb-th-option.is-hover, .sb-th-option[data-focused], .sb-th-option[data-force=hover] { background: var(--th-gray-100); }
 .sb-th-option[aria-selected="true"] { font-weight: 600; }
 .sb-th-option[aria-selected="true"] > .sb-th-ico { color: var(--th-accent-600); }
-.sb-th-option[aria-disabled="true"] { color: var(--th-gray-300); cursor: default; }
+.sb-th-option[aria-disabled="true"], .sb-th-option[data-disabled] { color: var(--th-gray-300); cursor: default; }
+/* react-aria: the popover floats at the trigger width; the 6px gap is its margin, on the side it opens. */
+.sb-th-popover[data-trigger] { width: var(--trigger-width); outline: 0; }
+.sb-th-popover[data-placement="top"] { margin: 0 0 6px; }
+.sb-th-listbox, .sb-th-option { outline: 0; }
 
 /* ---------- Text, number, textarea (components/TextInput) ---------- */
 .sb-th-input { display: block; width: 100%; height: 40px; min-height: 0; margin: 0; padding: 8px 12px; font: inherit; font-size: 14px; line-height: 20px; color: var(--th-gray-900); background: #fff; border: 0; border-radius: 2px; box-shadow: inset 0 0 0 1px var(--th-gray-300); outline: 0; transition: box-shadow .15s; }
@@ -147,7 +153,7 @@ textarea.sb-th-input { height: auto; resize: vertical; }
 .sb-th-lock { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; font-size: 12px; line-height: 16px; font-weight: 600; color: var(--th-amber-700); background: var(--th-amber-100); border-radius: 9999px; white-space: nowrap; }
 button.sb-th-lock, .sb-th-locked__hit .sb-th-lock { cursor: pointer; }
 button.sb-th-lock { border: 0; font: inherit; font-size: 12px; font-weight: 600; }
-button.sb-th-lock:hover, .sb-th-lock.is-hover, .sb-th-locked__hit:hover .sb-th-lock { background: var(--th-amber-200); }
+button.sb-th-lock:hover, .sb-th-lock.is-hover, .sb-th-locked__hit:hover .sb-th-lock, .sb-th-locked__hit[data-hovered] .sb-th-lock, [data-force=hover] .sb-th-locked__hit .sb-th-lock { background: var(--th-amber-200); }
 .sb-th-locked { position: relative; }
 .sb-th-locked__body { opacity: .6; filter: blur(.5px); pointer-events: none; user-select: none; }
 .sb-th-locked__hit { position: absolute; inset: 0; display: flex; align-items: flex-start; justify-content: flex-end; padding: 0; background: rgb(255 255 255 / .4); border: 0; border-radius: 6px; cursor: pointer; }

@@ -4,7 +4,9 @@
    customizer/upsell.css, customizer/cards.css; the embed modal from sb-framework ui/src/embed/embed.css).
    Source prefixes map to sb-cz- (sbf-, sbfb-, cff-fb-, cff-csz-, sb-customizer-sidebar-); the embed modal keeps the
    framework's own sb-embed- names. The design's hex values sit in --sb-cz-* properties, so a theme changes them once.
-   Static state classes (.is-hover, .is-focus) only exist so a style guide can show a state without interaction. */
+   Static state classes (.is-hover, .is-focus) only exist so a style guide can show a state without interaction.
+   The react-aria components (src/facebook-v5/) key the same looks off its data attributes ([data-hovered], [data-focus-visible],
+   [data-invalid], ...); [data-force=hover|focus] on a wrapper forces hover or focus, for the style guide only. */
 
 :root {
   --sb-cz-accent: var(--sb-color-wp-light-blue-500); /* #0096cc, the customizer blue */
@@ -39,9 +41,9 @@
 .sb-cz-control__head { display: inline-flex; align-items: center; }
 .sb-cz-control__help { margin: 4px 0 0; font-size: 13px; line-height: 16px; color: var(--sb-cz-muted); }
 .sb-cz-control__error { margin: 0; font-size: 12px; line-height: 16px; color: var(--sb-color-feedback-error-fg); }
-.sb-cz-control[disabled] .sb-cz-control__main > :not(label, .sb-cz-control__label, .sb-cz-control__head), .sb-cz-control[disabled] .sb-cz-check { opacity: .5; }
-.sb-cz-control[disabled] .sb-cz-control__help a { color: var(--sb-color-wp-blue-500); }
-.sb-cz-control[disabled] :is(input, select, label) { cursor: not-allowed; }
+.sb-cz-control:is([disabled], [data-locked]) .sb-cz-control__main > :not(label, .sb-cz-control__label, .sb-cz-control__head), .sb-cz-control[disabled] .sb-cz-check { opacity: .5; }
+.sb-cz-control:is([disabled], [data-locked]) .sb-cz-control__help a { color: var(--sb-color-wp-blue-500); }
+.sb-cz-control[disabled] :is(input, select, label), .sb-cz-control[data-locked] :is(button, label) { cursor: not-allowed; }
 
 /* the PRO pill beside a locked control's label (sb-breadcrumb-pro-label) */
 .sb-cz-pro { position: relative; top: -1px; display: inline-flex; flex: none; align-items: center; height: 16px; margin: 0 0 0 6px; padding: 0 5px; font-size: 10px; font-weight: 700; line-height: 1; letter-spacing: .06em; vertical-align: middle; color: #fff; background: var(--sb-cz-red); border-radius: 3px; text-transform: uppercase; }
@@ -63,11 +65,24 @@
 
 /* ---------- number, text, select (sbf-input, sbf-select) ---------- */
 .sb-cz-input, .sb-cz-select { box-sizing: border-box; width: 100%; height: var(--sb-cz-input-h); margin: 0; padding: 0 10px; font: inherit; font-size: 14px; line-height: 28px; color: #2c3338; background-color: #fff; border: 1px solid var(--sb-cz-border); border-radius: var(--sb-cz-input-radius); outline: none; box-shadow: none; }
-.sb-root .sb-cz-input:focus-visible, .sb-root .sb-cz-select:focus-visible, .sb-cz-input.is-focus, .sb-cz-select.is-focus { border-color: #8c8f9a; outline: none; box-shadow: none; }
-.sb-cz-input:disabled, .sb-cz-select:disabled { background-color: var(--sb-cz-field-bg); border-color: var(--sb-cz-pale); }
-.sb-cz-input[aria-invalid="true"], .sb-cz-select[aria-invalid="true"] { border-color: var(--sb-color-feedback-error-fg); }
+.sb-root .sb-cz-input:focus-visible, .sb-root .sb-cz-select:focus-visible, .sb-cz-input.is-focus, .sb-cz-select.is-focus, .sb-cz-select[data-focused], [data-force=focus] .sb-cz-select { border-color: #8c8f9a; outline: none; box-shadow: none; }
+.sb-cz-input:disabled, .sb-cz-select:disabled, .sb-cz-select[data-disabled] { background-color: var(--sb-cz-field-bg); border-color: var(--sb-cz-pale); }
+.sb-cz-input[aria-invalid="true"], .sb-cz-select[aria-invalid="true"], [data-invalid] .sb-cz-select { border-color: var(--sb-color-feedback-error-fg); }
 .sb-cz-input--compact { --sb-cz-input-h: 36px; --sb-cz-input-radius: 1px 0 0 1px; }
 .sb-cz-select { appearance: none; padding-inline-end: 20px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; border-radius: 0; cursor: pointer; background: #fff url("data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23434960' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 10px center / 10px 6px; }
+/* react-aria Select: the trigger is a button drawn as the native select (hover keeps the border, only the text colour
+   holds: builder.css:3058-3060). The list has no design source (the kernel draws a native select, whose list the
+   browser paints): a plain WordPress-style list at the trigger width. */
+.sb-cz-select:is(button) { display: block; text-align: start; }
+.sb-cz-select:is(:hover, [data-hovered]), [data-force=hover] .sb-cz-select { color: inherit; }
+.sb-cz-popover { width: var(--trigger-width); margin-top: -1px; background: #fff; border: 1px solid #8c8f9a; box-shadow: 0 2px 6px rgb(0 0 0 / .12); outline: 0; }
+.sb-cz-popover[data-placement="top"] { margin: 0 0 -1px; }
+.sb-cz-listbox { max-height: 300px; overflow: auto; padding: 4px 0; margin: 0; outline: 0; }
+.sb-cz-option { padding: 6px 10px; font-size: 14px; line-height: 20px; color: #2c3338; cursor: pointer; outline: 0; user-select: none; }
+.sb-cz-option:is(:hover, [data-focused], [data-force=hover]) { background: var(--sb-cz-field-bg); }
+.sb-cz-option[aria-selected="true"] { font-weight: 600; color: var(--sb-cz-ink); }
+.sb-cz-option[data-disabled] { color: #a7aaad; cursor: default; }
+.sb-root :is(.sb-cz-popover, .sb-cz-listbox, .sb-cz-option):focus-visible { outline: 0; }
 
 /* ---------- color: hex field with a swatch picker (sbf-color-field) ---------- */
 .sb-cz-color { position: relative; display: block; }

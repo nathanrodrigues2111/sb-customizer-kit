@@ -1,0 +1,29 @@
+{
+  "name": "sb-html-kit",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "bun build.ts",
+    "typecheck": "tsc --noEmit",
+    "ref": "bun ref/build.ts"
+  },
+  "dependencies": {
+    "react": "19",
+    "react-aria": "3.54.0",
+    "react-aria-components": "^1.23.0",
+    "react-dom": "19"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@wordpress/i18n": "^7.4.1",
+    "clsx": "^2.1.1",
+    "lucide-react": "^1.94.0",
+    "playwright": "^1.66.1",
+    "tailwind-merge": "^3.7.3",
+    "tailwind-variants": "^3.2.2",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.1.2"
+  }
+}

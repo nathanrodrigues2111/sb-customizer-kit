@@ -25,3 +25,10 @@ body.kit { margin: 0; font: var(--sb-font-size-sm)/var(--sb-line-height-normal) 
 
 @media (max-width: 600px) { .kit-page { padding: var(--sb-space-6) var(--sb-space-4) var(--sb-space-10); gap: var(--sb-space-8); } .kit-cell { padding: var(--sb-space-4); } }
 .kit-sec > *, .kit-stack > * { min-width: 0; }
+
+/* The twin page in the other plugin's set. */
+.kit-head .kit-twin { margin-top: var(--sb-space-3); font-size: var(--sb-font-size-2xs); }
+.kit-twin a { color: var(--sb-color-fg-default); }
+/* react-aria overlays portal into their cell (src/kit StateCell). A pinned-open one (flow) sits in the cell's flow, so the
+   cell grows as the static version did; RAC's inline position is overridden. */
+.kit-portal--flow [data-trigger] { position: relative !important; inset: auto !important; max-height: none !important; }

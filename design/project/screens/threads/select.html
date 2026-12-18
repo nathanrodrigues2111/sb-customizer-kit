@@ -7,72 +7,31 @@
 <link rel="stylesheet" href="../styles/tokens.css">
 <link rel="stylesheet" href="../styles/kit.css">
 <link rel="stylesheet" href="../styles/threads.css">
+<script type="module" src="../lib/threads/select.js"></script>
 </head>
 <body class="sb-root kit">
 
 <main class="kit-page">
-<header class="kit-head"><p class="kit-eyebrow">Threads customizer</p><h1>Select</h1><p>Schema type select (Sort, Media type, Moderation mode, Feed Refresh): the kit's react-aria Select. 40px trigger, 2px corners, inset 1px gray ring, accent ring on focus; the list pops below with a check on the chosen option and a plan badge on locked ones. In a panel the row shows the value and the label moves to the row.</p></header>
+<header class="kit-head"><p class="kit-eyebrow">Threads customizer</p><h1>Select</h1><p>Schema type select (Sort, Media type, Moderation mode, Feed Refresh): the kit's react-aria Select. 40px trigger, 2px corners, inset 1px gray ring, accent ring on focus; the list pops below with a check on the chosen option and a plan badge on locked ones. In a panel the row shows the value and the label moves to the row.</p><p class="kit-twin">Same as in Facebook v5: <a href="../facebook-v5/select.html">select.html</a></p></header>
 <section class="kit-sec" aria-labelledby="h0"><h2 id="h0"><span class="kit-num">00</span>States</h2>
-<div class="kit-board"><div class="kit-grid" style="--kit-min:300px">
-<div class="kit-cell"><div class="kit-show kit-show--block sb-th"><div style="max-width:335px"><div class="sb-th-field"><label class="sb-th-label" id="t1-l" for="t1">Display posts by</label><button type="button" id="t1" class="sb-th-select" aria-haspopup="listbox" aria-expanded="false"><span>Newest first</span><svg class="sb-th-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button></div></div></div><span class="kit-label">default</span></div>
-<div class="kit-cell"><div class="kit-show kit-show--block sb-th"><div style="max-width:335px"><div class="sb-th-field"><label class="sb-th-label" id="t2-l" for="t2">Display posts by</label><button type="button" id="t2" class="sb-th-select is-hover" aria-haspopup="listbox" aria-expanded="false"><span>Newest first</span><svg class="sb-th-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button></div></div></div><span class="kit-label">hover</span></div>
-<div class="kit-cell"><div class="kit-show kit-show--block sb-th"><div style="max-width:335px"><div class="sb-th-field"><label class="sb-th-label" id="t3-l" for="t3">Display posts by</label><button type="button" id="t3" class="sb-th-select is-focus" aria-haspopup="listbox" aria-expanded="false"><span>Newest first</span><svg class="sb-th-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button></div></div></div><span class="kit-label">focus</span></div>
-<div class="kit-cell"><div class="kit-show kit-show--block sb-th"><div style="max-width:335px"><div class="sb-th-field"><label class="sb-th-label" id="t4-l" for="t4">Display posts by</label><button type="button" id="t4" class="sb-th-select" aria-haspopup="listbox" aria-expanded="false"><span>Oldest first</span><svg class="sb-th-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button></div></div></div><span class="kit-label">changed</span></div>
-<div class="kit-cell"><div class="kit-show kit-show--block sb-th"><div style="max-width:335px"><div class="sb-th-field"><label class="sb-th-label" id="t5-l" for="t5">Media type</label><button type="button" id="t5" class="sb-th-select" aria-haspopup="listbox" aria-expanded="false"><span class="sb-th-placeholder">Select…</span><svg class="sb-th-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button></div></div></div><span class="kit-label">placeholder (no value)</span></div>
-<div class="kit-cell"><div class="kit-show kit-show--block sb-th"><div style="max-width:335px"><div class="sb-th-field"><label class="sb-th-label" id="t6-l" for="t6">Moderation mode</label><button type="button" id="t6" class="sb-th-select" aria-haspopup="listbox" aria-describedby="t6-d" aria-expanded="false"><span>Off</span><svg class="sb-th-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button><p class="sb-th-hint" id="t6-d">Hide posts you do not want, or show only the ones you pick.</p></div></div></div><span class="kit-label">with help</span></div>
-<div class="kit-cell"><div class="kit-show kit-show--block sb-th"><div style="max-width:335px"><div class="sb-th-field"><label class="sb-th-label" id="t7-l" for="t7">Check for new posts</label><button type="button" id="t7" class="sb-th-select" aria-haspopup="listbox" aria-invalid="true" aria-describedby="t7-d" aria-expanded="false"><span>Every 24 hours</span><svg class="sb-th-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button><p class="sb-th-error" id="t7-d">Pick how often the feed checks for new posts.</p></div></div></div><span class="kit-label">error</span></div>
-<div class="kit-cell"><div class="kit-show kit-show--block sb-th"><div style="max-width:335px"><div class="sb-th-field"><label class="sb-th-label" id="t8-l" for="t8">Media type</label><button type="button" id="t8" class="sb-th-select" aria-haspopup="listbox" disabled aria-expanded="false"><span>All posts</span><svg class="sb-th-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button></div></div></div><span class="kit-label">disabled</span></div>
-<div class="kit-cell"><div class="kit-show kit-show--block sb-th"><div style="max-width:335px"><div class="sb-th-field"><label class="sb-th-label" id="t9-l" for="t9">Display posts by</label><button type="button" id="t9" class="sb-th-select" aria-haspopup="listbox" aria-expanded="true"><span>Newest first</span><svg class="sb-th-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button><div class="sb-th-popover"><ul class="sb-th-listbox" role="listbox"><li class="sb-th-option" role="option" aria-selected="true"><span>Newest first</span><svg class="sb-th-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg></li><li class="sb-th-option" role="option" aria-selected="false"><span>Oldest first</span></li><li class="sb-th-option" role="option" aria-selected="false" aria-label="Most liked (Plus plan)"><span>Most liked</span><span class="sb-th-lock"><svg class="sb-th-ico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Plus</span></li><li class="sb-th-option" role="option" aria-selected="false" aria-label="Random (Plus plan)"><span>Random</span><span class="sb-th-lock"><svg class="sb-th-ico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Plus</span></li></ul></div></div></div></div><span class="kit-label">open, locked options (Sort)</span></div>
-<div class="kit-cell"><div class="kit-show kit-show--block sb-th"><div style="max-width:335px"><div class="sb-th-field"><label class="sb-th-label" id="t10-l" for="t10">Check for new posts</label><button type="button" id="t10" class="sb-th-select" aria-haspopup="listbox" aria-expanded="true"><span>Every 24 hours</span><svg class="sb-th-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button><div class="sb-th-popover"><ul class="sb-th-listbox" role="listbox"><li class="sb-th-option" role="option" aria-selected="false" aria-label="Every hour (Elite plan)"><span>Every hour</span><span class="sb-th-lock"><svg class="sb-th-ico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Elite</span></li><li class="sb-th-option" role="option" aria-selected="false" aria-label="Every 80 minutes (Plus plan)"><span>Every 80 minutes</span><span class="sb-th-lock"><svg class="sb-th-ico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Plus</span></li><li class="sb-th-option" role="option" aria-selected="false" aria-label="Every 2 hours (Basic plan)"><span>Every 2 hours</span><span class="sb-th-lock"><svg class="sb-th-ico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Basic</span></li><li class="sb-th-option is-hover" role="option" aria-selected="false"><span>Every 12 hours</span></li><li class="sb-th-option" role="option" aria-selected="true"><span>Every 24 hours</span><svg class="sb-th-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg></li></ul></div></div></div></div><span class="kit-label">open, hover row (Feed Refresh)</span></div>
-<div class="kit-cell"><div class="kit-show kit-show--block sb-th"><div style="max-width:335px"><div class="sb-th-locked"><div class="sb-th-locked__body" aria-hidden="true" inert><div class="sb-th-field"><label class="sb-th-label" id="t11-l" for="t11">Media type</label><button type="button" id="t11" class="sb-th-select" aria-haspopup="listbox" disabled aria-expanded="false"><span>All posts</span><svg class="sb-th-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button></div></div><button type="button" class="sb-th-locked__hit" aria-label="Media type (Plus plan)"><span class="sb-th-lock"><svg class="sb-th-ico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Plus</span></button></div></div></div><span class="kit-label">Plus-locked control (Media type)</span></div>
-</div></div>
+<div class="kit-board"><div class="kit-grid" id="states" style="--kit-min:300px"></div></div>
 </section>
-<section class="kit-sec" aria-labelledby="h1"><h2 id="h1"><span class="kit-num">01</span>HTML <span class="kit-desc">Copy and paste inside an element with class="sb-th". Needs threads.css only.</span></h2>
-<div class="kit-stack"><details class="kit-code" open><summary>Select</summary><pre><code>&lt;div class="sb-th-field"&gt;
-&lt;label class="sb-th-label" id="t12-l" for="t12"&gt;Display posts by&lt;/label&gt;
-&lt;button type="button" id="t12" class="sb-th-select" aria-haspopup="listbox" aria-expanded="false"&gt;
-&lt;span&gt;Newest first&lt;/span&gt;
-&lt;svg class="sb-th-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"&gt;
-&lt;path d="m6 9 6 6 6-6"/&gt;
-&lt;/svg&gt;
-&lt;/button&gt;
-&lt;/div&gt;</code></pre></details><details class="kit-code" open><summary>Open list with a locked option</summary><pre><code>&lt;div class="sb-th-field"&gt;
-&lt;label class="sb-th-label" id="t13-l" for="t13"&gt;Display posts by&lt;/label&gt;
-&lt;button type="button" id="t13" class="sb-th-select" aria-haspopup="listbox" aria-expanded="true"&gt;
-&lt;span&gt;Newest first&lt;/span&gt;
-&lt;svg class="sb-th-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"&gt;
-&lt;path d="m6 9 6 6 6-6"/&gt;
-&lt;/svg&gt;
-&lt;/button&gt;
-&lt;div class="sb-th-popover"&gt;
-&lt;ul class="sb-th-listbox" role="listbox"&gt;
-&lt;li class="sb-th-option" role="option" aria-selected="true"&gt;
-&lt;span&gt;Newest first&lt;/span&gt;
-&lt;svg class="sb-th-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"&gt;
-&lt;path d="M20 6 9 17l-5-5"/&gt;
-&lt;/svg&gt;
-&lt;/li&gt;
-&lt;li class="sb-th-option" role="option" aria-selected="false"&gt;
-&lt;span&gt;Oldest first&lt;/span&gt;
-&lt;/li&gt;
-&lt;li class="sb-th-option" role="option" aria-selected="false" aria-label="Most liked (Plus plan)"&gt;
-&lt;span&gt;Most liked&lt;/span&gt;
-&lt;span class="sb-th-lock"&gt;
-&lt;svg class="sb-th-ico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"&gt;
-&lt;rect width="18" height="11" x="3" y="11" rx="2" ry="2"/&gt;
-&lt;path d="M7 11V7a5 5 0 0 1 10 0v4"/&gt;
-&lt;/svg&gt;Plus&lt;/span&gt;
-&lt;/li&gt;
-&lt;li class="sb-th-option" role="option" aria-selected="false" aria-label="Random (Plus plan)"&gt;
-&lt;span&gt;Random&lt;/span&gt;
-&lt;span class="sb-th-lock"&gt;
-&lt;svg class="sb-th-ico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"&gt;
-&lt;rect width="18" height="11" x="3" y="11" rx="2" ry="2"/&gt;
-&lt;path d="M7 11V7a5 5 0 0 1 10 0v4"/&gt;
-&lt;/svg&gt;Plus&lt;/span&gt;
-&lt;/li&gt;
-&lt;/ul&gt;
-&lt;/div&gt;
+<section class="kit-sec" aria-labelledby="h1"><h2 id="h1"><span class="kit-num">01</span>TSX <span class="kit-desc">react-aria-components Select. Needs threads.css, inside an element with class="sb-th".</span></h2>
+<div class="kit-stack"><details class="kit-code" open><summary>Select</summary><pre><code>import { Select } from "src/threads/Select";
+
+&lt;div className="sb-th"&gt;
+  &lt;Select
+    label="Display posts by"
+    options={[
+      { id: "newest", label: "Newest first" },
+      { id: "oldest", label: "Oldest first" },
+      { id: "likes", label: "Most liked", plan: "Plus" },
+    ]}
+    selectedKey={sort}
+    onSelectionChange={setSort}
+    hint="Optional help line."
+    error={sortError}
+  /&gt;
 &lt;/div&gt;</code></pre></details></div>
 </section>
 </main>
