@@ -1,0 +1,199 @@
+/* The screen library (index.html, drawn by library.js): folder groups and live screen previews.
+   Loaded after styles/tokens.css and shell/shell.css (the segmented controls and the secondary button look
+   are there). The folder tree sits on the warm grey frame beside a lifted page card; the theme switch is at the foot
+   of the tree and the card size slider in the page's header. Each scrolls under its own header. */
+
+/* the two modes: html.lib-on shows the library, otherwise the bar and the screen */
+html.lib-on body { display: block; }
+html.lib-on .sb, html.lib-on .work { display: none; }
+html:not(.lib-on) .lib { display: none; }
+
+/* ---------- the sidebar ---------- */
+.lib { display: grid; grid-template: minmax(0, 1fr) / 248px minmax(0, 1fr); height: 100vh; height: 100dvh; background: linear-gradient(155deg, var(--frame), color-mix(in srgb, var(--frame) 60%, var(--bg))); }
+.lib-side { display: flex; flex-direction: column; min-height: 0; padding: calc(var(--spacing) * 2) calc(var(--spacing) * 2.5) 0; }
+.lh-t { display: flex; flex: none; align-items: center; gap: calc(var(--spacing) * 2); min-height: 54px; margin-inline: calc(var(--spacing) * 1.5); border-radius: var(--radius-md); color: inherit; text-decoration: none; }   /* a link: every live area */
+.lh-t:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+/* the mark: two screens joined by a flow line, drawn in the text colour (index.html) */
+.lh-mark { display: block; flex: none; width: 20px; height: 20px; color: var(--fg); }
+.lh-t h1 { margin: 0; font-size: var(--text-base); font-weight: var(--font-weight-semibold); letter-spacing: var(--tracking-snug); line-height: var(--leading-snug); }
+/* the search: the dashboard's small field (white, a hairline ring, the 2px focus ring) */
+.lh-q { position: relative; flex: none; display: flex; margin: 0 calc(var(--spacing) * 1.5) calc(var(--spacing) * 4); }
+.lh-q svg { position: absolute; top: 50%; left: calc(var(--spacing) * 2); transform: translateY(-50%); width: 16px; height: 16px; color: var(--muted); pointer-events: none; }
+.lh-q input { width: 100%; height: 28px; padding: 0 40px 0 calc(var(--spacing) * 7.5); border: 0; border-radius: var(--radius-md); background: var(--bg); color: var(--fg); font: var(--font-weight-normal) var(--text-sm) var(--inter); font-feature-settings: var(--ff); outline: 0; box-shadow: 0 0 0 1px color-mix(in srgb, var(--fg) 14%, transparent); -webkit-appearance: none; appearance: none; transition: box-shadow .15s; }
+.lh-q input::placeholder { color: var(--faint); opacity: 1; }
+.lh-q input:hover { box-shadow: 0 0 0 1px color-mix(in srgb, var(--fg) 28%, transparent); }
+.lh-q input:focus { box-shadow: 0 0 0 2px var(--focus); }
+.lh-q input::-webkit-search-cancel-button { display: none; }
+.lh-q kbd { position: absolute; right: 9px; top: 50%; transform: translateY(-50%); color: var(--faint); font: var(--text-2xs) var(--inter); pointer-events: none; }
+.lx { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; padding-bottom: calc(var(--spacing) * 10); scrollbar-width: none; }
+.lx::-webkit-scrollbar { display: none; }
+/* Enso's 220ms folder spring, sampled through settling. The tray, contents and chevron move together. */
+.lx { --folder-motion: .22s var(--ease); }
+@supports (transition-timing-function: linear(0, 1)) {
+  .lx { --folder-motion: .306s linear(0, .075, .233, .41, .572, .706, .809, .883, .934, .967, .987, .998, 1.004, 1.006, 1.006, 1.006, 1.004, 1.003, 1.002, 1.002, 1); }
+}
+/* Only top-level folders get a tray. Nested rows indent inside it, including their hover and selection fills. */
+.lx .xf { margin-top: var(--spacing); }
+.lx > .xf:first-child { margin-top: 0; }
+.lx > .xf { border-radius: var(--radius-lg); transition: background-color var(--folder-motion), padding-bottom var(--folder-motion); }
+@media (width > 900px) {
+  .lx > .xf.open { padding-bottom: calc(var(--spacing) * 1.5); background: color-mix(in srgb, var(--fg) 4%, transparent); }
+  .lx .xf.open > .xr { --folder-open: 1; font-weight: var(--font-weight-medium); }
+}
+.lx .xr { display: flex; align-items: center; border-radius: var(--radius-lg); color: var(--muted); transition: color .15s, background-color .15s, transform .12s var(--ease); }
+.lx .xr:active { transform: scale(.98); }
+.lx .xr:hover { color: var(--fg); background: var(--ring); }
+.lx .xr.on { color: var(--fg); background: light-dark(rgb(0 0 0 / 7%), rgb(255 255 255 / 10%)); font-weight: var(--font-weight-medium); }
+.lx .xt { flex: none; display: grid; place-items: center; width: 24px; height: 28px; margin: 0; padding: 0; border: 0; border-radius: var(--radius-lg); background: none; color: var(--faint); cursor: pointer; }
+.lx .xt:hover { color: var(--fg); }
+.lx .xt:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+.lx .xc { display: block; width: 14px; height: 14px; transition: transform var(--folder-motion), opacity .12s; }
+.lx .xt[aria-expanded="true"] .xc { transform: rotate(90deg); }
+@media (hover: hover) and (pointer: fine) {
+  .lib .lx .xr:not(:hover):not(:focus-within) .xc { opacity: 0; }
+}
+.lx .xa { flex: 1; display: flex; align-items: center; gap: calc(var(--spacing) * 2); min-width: 0; min-height: 28px; padding: 0 var(--spacing) 0 calc(var(--spacing) * 2.5); border-radius: var(--radius-lg); color: inherit; font-size: var(--text-sm); text-decoration: none; white-space: nowrap; }
+.lx .xa span { min-width: 0; overflow: hidden; text-overflow: ellipsis; color: var(--fg); }
+.lx .xi, .lx .xi-archive { display: block; flex: none; width: 16px; height: 16px; }
+/* A folder with no children opens directly into its page. */
+.lx .xr.on:only-child { --folder-open: 1; }
+.lx .xi path { transition: opacity .12s, transform var(--folder-motion); }
+.lx .xi path:first-child { opacity: calc(1 - var(--folder-open, 0)); }
+.lx .xi path:last-child { opacity: var(--folder-open, 0); transform-origin: center bottom; transform: skewX(calc(10deg - var(--folder-open, 0) * 10deg)); }
+.lx .xa:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+/* a folder's folders: open and close by animating the row height (0fr to 1fr) with a fade; closed ones are inert */
+.lx .xk { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows var(--folder-motion), opacity var(--folder-motion); }
+.lx .xf.open > .xk { grid-template-rows: 1fr; opacity: 1; }
+.lx .xk-in { min-height: 0; overflow: hidden; padding: 0 calc(var(--spacing) * 1.5) 0 calc(var(--spacing) * 2.5); }
+@media (prefers-reduced-motion: reduce) {
+  .lx > .xf, .lx .xr, .lx .xk, .lx .xc, .lx .xi path { transition: none; }
+  .lx .xr:active { transform: none; }
+}
+/* the live folders, then the Archive, set apart by space */
+.lx .xf.arc { margin-top: calc(var(--spacing) * 4); }
+.lx [hidden] { display: none; }
+
+/* ---------- the page ---------- */
+.lb {
+  display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); min-width: 0; min-height: 0; margin: calc(var(--spacing) * 2) calc(var(--spacing) * 2) calc(var(--spacing) * 2) 0; overflow: hidden; border-radius: var(--radius-xl); background: var(--bg);
+  /* Lift the page card off the frame a little. Its edge is a ring in the shadow, outside the card,
+     so the line is black at one opacity over the frame and not a grey mixed into the card's own fill. */
+  box-shadow:
+    0 0 0 1px light-dark(rgb(0 0 0 / 5%), rgb(255 255 255 / 10%)),
+    0 1px 2px light-dark(rgb(0 0 0 / 5%), rgb(0 0 0 / 30%)),
+    0 2px 6px -2px light-dark(rgb(0 0 0 / 9%), rgb(0 0 0 / 45%));
+}
+.lh { display: flex; align-items: center; justify-content: space-between; gap: calc(var(--spacing) * 4); min-height: 54px; padding: calc(var(--spacing) * 2) var(--gutter); border-bottom: 1px solid var(--line-soft); }
+.lh-theme {
+  flex: none; display: flex; gap: calc(var(--spacing) * .5); align-self: flex-start; margin: auto 0 0;
+  padding: calc(var(--spacing) * 2) 0 calc(var(--spacing) * 3) calc(var(--spacing) * 1.5);
+}
+.lh-theme button { display: grid; place-items: center; width: 30px; height: 30px; padding: 0; border: 0; border-radius: var(--radius-lg); background: none; color: var(--muted); cursor: pointer; }
+.lh-theme svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.lh-theme button:hover { background: var(--ring); color: var(--fg); }
+.lh-theme button[aria-pressed="true"] { background: light-dark(rgb(0 0 0 / 9%), rgb(255 255 255 / 13%)); color: var(--fg); }
+/* Card size: a seven-step slider between a small grid and a large one (library.js sets --card-columns). */
+.lh-scale:not([hidden]) {
+  display: flex; align-items: center; flex: none; gap: 6px; margin-left: auto; color: var(--faint);
+}
+.lh-scale svg { flex: none; width: 16px; height: 16px; fill: currentColor; }
+.lh-scale input {
+  --track: light-dark(rgb(0 0 0 / 12%), rgb(255 255 255 / 16%));
+  --thumb: light-dark(#fff, #d9d9d5);
+  --thumb-shadow: 0 0 0 .5px rgb(0 0 0 / 18%), 0 1px 3px rgb(0 0 0 / 28%);
+  appearance: none; width: 88px; height: 20px; margin: 0; background: none; cursor: pointer;
+}
+.lh-scale input::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: var(--track); }
+.lh-scale input::-moz-range-track { height: 4px; border-radius: 2px; background: var(--track); }
+.lh-scale input::-webkit-slider-thumb {
+  appearance: none; width: 14px; height: 14px; margin-top: -5px; border: 0; border-radius: 50%;
+  background: var(--thumb); box-shadow: var(--thumb-shadow); transition: transform .12s var(--ease);
+}
+.lh-scale input::-moz-range-thumb {
+  width: 14px; height: 14px; border: 0; border-radius: 50%;
+  background: var(--thumb); box-shadow: var(--thumb-shadow);
+}
+.lh-scale input:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: var(--radius-md); }
+.lh-scale input:hover::-webkit-slider-thumb { transform: scale(1.1); }
+.lh-scale input:active::-webkit-slider-thumb { transform: scale(.94); }
+.lm { --card-gap: 16px; min-width: 0; overflow-y: auto; padding: calc(var(--spacing) * 6) var(--gutter) calc(var(--spacing) * 12); }
+.fd[hidden], .c[hidden] { display: none; }
+.fd-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px; font-size: var(--text-base); overflow-wrap: anywhere; }
+.searching .fd-h { margin-bottom: calc(var(--spacing) * 4); }
+.fd-h h2 { margin: 0; font-size: inherit; font-weight: var(--font-weight-semibold); line-height: 22px; }
+.fd-h h2:focus { outline: 0; }
+/* The path: a chevron between the steps, and a grey fill under the pointer. */
+.fd-h a { padding: 2px 6px; border-radius: var(--radius-md); color: var(--muted); text-decoration: none; transition: color .15s, background-color .15s; }
+.fd-h a:first-child { margin-left: -6px; }
+.fd-h a:hover { background: var(--line-soft); color: var(--fg); }
+.fd-h i {
+  align-self: center; flex: none; width: 16px; height: 16px; font-size: 0; color: var(--faint); background: currentColor;
+  mask: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6.25 4 4 4-4 4"/></svg>') center / contain no-repeat;
+}
+.fd-h i + h2 { margin-left: 4px; }
+.fd.arc > p { margin: 0 0 calc(var(--spacing) * 4); color: var(--muted); font-size: var(--text-sm); }
+.uncat { margin: calc(var(--spacing) * 7) 0 calc(var(--spacing) * 2.5); color: var(--fg-2); font-size: var(--text-sm); font-weight: var(--font-weight-medium); }
+
+/* the columns follow the card size slider (--card-columns on .lm, 4 by default) */
+.grid { display: grid; grid-template-columns: repeat(var(--card-columns, 4), minmax(0, 1fr)); gap: calc(var(--spacing) * 6) var(--card-gap); }
+.c { display: block; min-width: 0; color: inherit; text-decoration: none; }
+
+/* Folder groups, an Uncategorized heading and search sections are set apart by a hairline. */
+.folder-group { container-type: inline-size; }
+.folder-group + .folder-group, .folder-group + .uncat, .fd:not([hidden]) ~ .fd:not([hidden]) {
+  margin-top: calc(var(--spacing) * 6);
+  border-top: 1px solid var(--line-soft);
+  padding-top: calc(var(--spacing) * 5);
+}
+.folder-group header { display: flex; align-items: center; gap: calc(var(--spacing) * 2); min-height: 28px; margin-bottom: calc(var(--spacing) * 3); }
+.folder-group h3 { margin: 0; font-size: var(--text-base); font-weight: var(--font-weight-semibold); overflow-wrap: anywhere; }
+.folder-group h3 a { text-decoration: none; }
+.folder-group h3 a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.folder-group button { display: flex; flex: none; align-items: center; gap: var(--spacing); height: 28px; margin-left: auto; padding: 0 calc(var(--spacing) * 2); border: 0; border-radius: var(--radius-md); background: none; color: var(--fg-2); font-size: var(--text-xs); font-weight: var(--font-weight-medium); cursor: pointer; }
+.folder-group button:hover { background: var(--line-soft); }
+.folder-group .xc { width: 14px; height: 14px; transform: rotate(90deg); }
+.folder-group [aria-expanded="true"] .xc { transform: rotate(-90deg); }
+.folder-group .grid { row-gap: calc(var(--spacing) * 4); }
+@container (width < 360px) {
+  .folder-group header { flex-wrap: wrap; }
+}
+
+/* a card: the preview in a 1px ring (library.js scales the screen to the width inside it), 8px corners, a tight lift */
+.c-th { position: relative; display: block; overflow: hidden; border: 1px solid color-mix(in srgb, var(--fg) 10%, transparent); border-radius: var(--radius-lg); background: var(--frame); box-shadow: 0 1px 1px rgba(0,0,0,.03), 0 2px 6px -2px rgba(0,0,0,.06); transition: border-color .15s, box-shadow .2s var(--ease); }
+.c:hover .c-th { border-color: color-mix(in srgb, var(--fg) 24%, transparent); box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 8px 20px -10px rgba(0,0,0,.2); }
+.c:focus-visible { outline: 0; }
+.c:focus-visible .c-th { outline: 2px solid var(--focus); outline-offset: 2px; }
+.c-pv { position: relative; display: block; aspect-ratio: 1440 / 900; overflow: hidden; }
+.c-pv::after { content: attr(data-f); position: absolute; left: 10px; bottom: 8px; color: var(--faint); font: var(--text-2xs) var(--inter); }
+.c.ready .c-pv::after { content: none; }
+.c-pv iframe { position: absolute; top: 0; left: 0; width: 1440px; height: 900px; border: 0; transform: scale(var(--s, .18)); transform-origin: 0 0; pointer-events: none; opacity: 0; transition: opacity .25s; }
+.ready .c-pv iframe { opacity: 1; }
+.c-cap { display: flex; align-items: center; gap: calc(var(--spacing) * 2); min-height: 20px; padding: calc(var(--spacing) * 2) 1px 0; }
+.c-label { display: flex; flex-wrap: wrap; align-items: baseline; min-width: 0; gap: calc(var(--spacing) * .5) calc(var(--spacing) * 2); }
+.c-l { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--text-xs); font-weight: var(--font-weight-normal); }
+.c-meta { color: var(--muted); font-size: var(--text-2xs); }
+/* archived: grey until pointed at, so they never pass for live screens */
+.fd.arc .c-pv iframe { filter: grayscale(1); }
+.fd.arc .ready .c-pv iframe { opacity: .7; }
+.fd.arc .ready:hover .c-pv iframe { filter: none; opacity: 1; }
+
+.none { padding: 60px 0; color: var(--muted); }
+.none b { color: var(--fg); font-weight: var(--font-weight-medium); }
+.none button { height: 28px; margin-left: calc(var(--spacing) * 2.5); padding: 0 calc(var(--spacing) * 2.5); border: 0; border-radius: var(--radius-md); background: var(--sec-bg); color: var(--fg); font-weight: var(--font-weight-medium); box-shadow: var(--shadow-sm); cursor: pointer; }
+.none button:hover { box-shadow: var(--shadow-sm-hover); }
+
+/* ---------- narrower ---------- */
+@media (max-width: 900px) {
+  .lib { grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); }
+  .lib-side { max-height: 40dvh; overflow-y: auto; padding-top: 0; }
+  .lh-q { margin-bottom: 0; }
+  .lh-q input { height: 36px; font-size: 16px; }
+  .lb { --gutter: calc(var(--spacing) * 4); margin: 0 calc(var(--spacing) * 2) calc(var(--spacing) * 2); }
+  .lh { flex-wrap: wrap; gap: calc(var(--spacing) * 2) calc(var(--spacing) * 3); min-height: 50px; }
+  .lib .lx { flex: none; display: flex; flex-wrap: wrap; gap: 2px; padding: calc(var(--spacing) * 2.5) var(--spacing); }
+  .lib .lx .xk, .lib .lx .xt { display: none; }   /* narrow: the top folders only, as chips */
+  .lib .lx .xf.arc, .lib .lx .xf { margin: 0; }
+  .lib .lx .xr.on { --folder-open: 1; }
+  .lib .lx .xa { padding: 0 calc(var(--spacing) * 2.5); }
+  .lm { padding-top: calc(var(--spacing) * 5); }
+}

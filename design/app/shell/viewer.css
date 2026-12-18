@@ -1,0 +1,240 @@
+/* The viewer (shell/viewer.js): the inspector on the right with the Variants list (nav.sn, which carries
+   .sn-variant and .sn-outline) and Comments, the browser-style toolbar over the screen on a dotted canvas, and full
+   screen. The bar and the list's base rows are in shell/navigator.css. */
+.sn-variant {
+  font-family: -apple-system, BlinkMacSystemFont, var(--inter);
+  letter-spacing: var(--tracking-snug);
+}
+.sn-variant .lx { padding: var(--edge) var(--inspector-gutter); --folder-motion: .16s var(--ease); }
+.sn-variant .xf + .xf { margin-top: var(--section-gap); }
+.sn-variant .xk-in { padding: 0; }
+/* Make the list itself the nearest scroll container when moving by keyboard. */
+.sn-variant .sn-list .xk-in { overflow: clip; }
+.sn-variant .lx .xr:active { transform: none; }
+.sn-variant .lx .xa { min-height: var(--row); }
+.sn-variant .xa span { color: inherit; }
+.sn-variant .lx a.xa { color: var(--fg-2); }
+.sn-variant .xr.on a.xa, .sn-variant .xr:hover a.xa { color: var(--fg); }
+.sn-variant .xr.on .xa::after { margin-right: 0; }
+.sn-variant .sn-list .xi { display: none; }
+.sn-variant .lx button.xr .xa { padding-right: 0; font-weight: var(--font-weight-semibold); }
+.sn-variant .lx .xc { flex: none; stroke-width: 2; }
+.sn-variant .num { font-weight: var(--font-weight-medium); }
+.sn-variant .sn-foot button.xr .xa { font-weight: var(--font-weight-medium); }
+.sn-variant .xf:not(.open):has([aria-current]) button { background: var(--line-soft); color: var(--fg); }
+
+/* The inspector: one panel to the right of the preview, Variants and Comments as tabs. */
+.sn-inspector {
+  --inspector-gutter: calc(var(--spacing) * 3);
+  display: flex; flex-direction: column; flex: none; width: 340px; min-height: 0;
+  background: var(--hover); box-shadow: var(--inset-rule-left);
+}
+/* Keep the toolbar above the preview and let the inspector span both rows. */
+@media (width > 760px) {
+  html:not(.lib-on) body:has(> .sn-fixed) {
+    display: grid;
+    grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) auto;
+  }
+  html:not(.lib-on) .work.sn-fixed { display: contents; }
+  .sn-inspector { grid-column: 2; grid-row: 1 / -1; }
+}
+.sn-inspector [role="tabpanel"]:not([hidden]) { display: flex; flex: 1; min-height: 0; }
+.sn-inspector .cm { width: 100%; background: transparent; box-shadow: none; }
+.sn-inspector .cm-h:has(.cm-local[hidden]):has(.cm-sw[hidden]) { display: none; }
+.sn-outline {
+  --edge: calc(var(--spacing) * 1.5);
+  --row: 30px;
+  --section-gap: 6px;
+  display: grid; grid-template-columns: 100% 100%; grid-template-rows: minmax(0, 1fr);
+  width: 100%; overflow: clip;
+}
+.sn-tabs {
+  display: flex; align-items: center; flex: none; min-height: 44px;
+  padding-inline: var(--inspector-gutter);
+}
+.sn-tabs .seg { width: 100%; box-shadow: none; }
+.sn-tabs button { flex: 1; color: var(--fg-2); font-size: var(--text-sm); }
+.sn-tabs button[aria-selected="true"] {
+  background: light-dark(rgb(255 255 255 / 96%), rgb(255 255 255 / 20%)); color: var(--fg);
+  box-shadow: 0 1px 3px light-dark(rgb(0 0 0 / 12%), rgb(0 0 0 / 32%));
+}
+.sn-tabs .num:not(:empty) { margin-left: var(--spacing); color: var(--muted); font-size: var(--text-xs); }
+.sn-page { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.sn-in-archive .sn-page { transform: translateX(-100%); }
+@media (prefers-reduced-motion: no-preference) {
+  .sn-page { transition: transform .24s cubic-bezier(.32, .72, 0, 1); }
+}
+.sn-page p { margin: calc(var(--spacing) * 4) 0; color: var(--fg-2); text-align: center; }
+/* the Archive page's header: one Back button that names the page */
+.sn-back-row {
+  flex: none; display: flex; align-items: center;
+  min-height: 38px; padding-inline: var(--inspector-gutter);
+}
+.sn-back-row strong { font-weight: var(--font-weight-semibold); }
+.sn-back {
+  display: inline-flex; align-items: center; gap: 6px;
+  height: 28px; padding-inline: 4px 8px;
+  border: 0; border-radius: var(--radius-sm); color: var(--fg); background: transparent;
+  font-size: var(--text-sm); cursor: pointer;
+}
+.sn-back .xc { width: 14px; height: 14px; transform: rotate(180deg); }
+.sn-back:hover { background: var(--line-soft); }
+.sn-outline .sn-foot .sn-archive .xc { order: 1; }
+.sn-outline .sn-foot .sn-archive .xa { min-height: 32px; }
+.sn-outline .sn-archive.on .xa::after { display: none; }
+.sn-outline .sn-archive:active { background: var(--line-soft); }
+.sn-outline .sn-list { padding-block: var(--section-gap); }
+@media (prefers-reduced-motion: no-preference) {
+  .sn-outline .sn-list .xf.open { --folder-motion: .21s var(--ease); }
+  .sn-outline .sn-list .xk { transition: grid-template-rows var(--folder-motion), opacity .15s ease-out; }
+}
+/* each section of variants is a soft tray while open */
+.sn-outline .sn-list > .xf { padding: 3px 4px; border-radius: 10px; }
+.sn-outline .sn-list > .xf.open { background: light-dark(rgb(0 0 0 / 4%), rgb(255 255 255 / 6%)); }
+.sn-outline .lx .xr, .sn-outline .lx .xa { border-radius: var(--radius-sm); }
+.sn-outline .sn-list .xr { border-radius: 7px; }
+/* the Archive button at the foot */
+.sn-outline .lx > button.xr .xa { gap: calc(var(--spacing) * 1.5); padding-left: calc(var(--spacing) * 1.5); }
+.sn-outline .lx button.xr { padding-left: var(--spacing); color: var(--fg); }
+.sn-outline .lx button.xr .xa { padding-left: var(--spacing); }
+/* a section's heading: its name, the count at the end, the chevron first */
+.sn-outline .sn-list button.xr { padding-inline: 4px; }
+.sn-outline .sn-list button.xr .xa { flex: 0 1 auto; padding: 0; }
+.sn-outline .xc { order: -1; color: var(--muted); }
+.sn-outline .sn-list button.xr .xc { order: 0; }
+.sn-outline .sn-list button.xr .num { order: 1; margin-left: auto; }
+/* a screen's row: its kind's icon (variantIcon in assets/icons/outline.js) and name, indented inside a section */
+.sn-outline .lx a.xa { gap: 8px; padding-inline: 8px; }
+.sn-outline .xk-in a.xa { padding-inline: 16px 4px; }
+.sn-outline .vr-i { flex: none; width: 16px; height: 16px; color: light-dark(#535966, #d3d8e3); }
+/* the one on show; the Archive button too, when an archived screen is on show (with button: to stay ahead of the
+   button rows' hover fill in shell/navigator.css) */
+.sn-outline .lx .xr.on, .sn-outline .lx button.xr.on {
+  font-weight: var(--font-weight-semibold);
+  background: light-dark(rgb(0 0 0 / 9%), rgb(255 255 255 / 13%));
+}
+
+/* On narrow screens the inspector sits below the preview instead of covering it. */
+@media (max-width: 760px) {
+  html:not(.lib-on) .work.sn-fixed {
+    display: grid; grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(320px, 3fr) minmax(320px, 2fr); overflow-y: auto;
+  }
+  .sn-inspector { width: 100%; box-shadow: var(--inset-rule-top); }
+  .sn-inspector .cm { position: static; max-height: none; border-radius: 0; }
+  .sn-inspector .cm::before { display: none; }
+}
+
+/* The canvas separates the reviewed page from the inspector: a dotted grey, the page in a lifted browser window. */
+.sn-canvas {
+  padding: clamp(8px, 1.5vw, 24px);
+  background-color: light-dark(var(--gray-150), var(--frame));
+  background-image: radial-gradient(circle, light-dark(rgb(0 0 0 / 16%), rgb(255 255 255 / 15%)) .8px, transparent 1px);
+  background-size: 16px 16px;
+}
+.sn-browser {
+  display: flex; flex-direction: column; width: 100%; min-width: 0; overflow: hidden;
+  border-radius: var(--radius-xl); background: var(--bg);
+  box-shadow:
+    0 0 0 1px var(--line-soft),
+    0 2px 5px light-dark(rgb(0 0 0 / 8%), rgb(0 0 0 / 25%)),
+    0 6px 20px 2px light-dark(rgb(0 0 0 / 13%), rgb(0 0 0 / 40%));
+}
+.sn-canvas.phone .sn-browser { max-width: 390px; }
+.sn-canvas .sn-browser .frame-box { flex: 1; min-height: 0; width: 100%; height: auto; }
+.sn-browser-tools {
+  display: grid; grid-template-columns: 1fr minmax(0, clamp(240px, 46%, 480px)) 1fr; align-items: center; container-type: inline-size;
+  column-gap: calc(var(--spacing) * 2); min-height: 38px; padding: 0 calc(var(--spacing) * 2);
+  color: var(--muted); background: var(--surface); box-shadow: var(--inset-rule-bottom);
+}
+.sn-browser-start { display: flex; align-items: center; gap: calc(var(--spacing) * 3); }
+.sn-devices { box-shadow: none; }
+.sn-devices button { display: grid; place-items: center; width: 30px; padding: 0; }
+@container (max-width: 440px) {
+  .sn-lights { display: none; }
+}
+.sn-lights {
+  width: 9px; height: 9px; border-radius: 50%; margin-inline: 20px;
+  background: var(--line); box-shadow: -14px 0 var(--line), 14px 0 var(--line);
+}
+.sn-browser-tools svg {
+  flex: none; width: 14px; height: 14px; fill: none; stroke: currentColor;
+  stroke-width: 1.35; stroke-linejoin: round; stroke-linecap: round;
+}
+.sn-address {
+  display: flex; align-items: center; justify-content: center; gap: calc(var(--spacing) * 1.5);
+  height: 24px; min-width: 0; padding-inline: calc(var(--spacing) * 2);
+  border-radius: var(--radius-md); background: var(--bg); box-shadow: var(--inset-ring);
+  font: var(--text-xs) -apple-system, BlinkMacSystemFont, var(--inter);
+}
+.sn-address svg { width: 12px; height: 12px; }
+.sn-address span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sn-actions { display: flex; justify-self: end; gap: var(--spacing); }
+.sn-actions button {
+  display: inline-flex; align-items: center; justify-content: center; min-width: 28px; height: 28px; border: 0; padding: 0;
+  border-radius: var(--radius-md); color: inherit; background: transparent; box-shadow: none; cursor: pointer;
+}
+.sn-actions button:hover { color: var(--fg); background: var(--line-soft); }
+.sn-expand span, .sn-expand kbd { display: none; }
+@container (min-width: 740px) {
+  .sn-actions .sn-expand { gap: calc(var(--spacing) * 1.5); padding-inline: calc(var(--spacing) * 2); font-size: var(--text-xs); white-space: nowrap; }
+  .sn-expand span { display: inline; }
+  /* The shortcut, as a small keycap after the label. Touch screens have no F to press. */
+  @media (hover: hover) and (pointer: fine) {
+    .sn-actions .sn-expand { padding-right: calc(var(--spacing) * 1.25); }
+    .sn-expand kbd {
+      display: grid; place-items: center; min-width: 18px; height: 18px; margin-left: calc(var(--spacing) * .5);
+      border-radius: var(--radius-sm); background: color-mix(in srgb, currentColor 9%, transparent);
+      box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 14%, transparent);
+      color: var(--muted); font: var(--font-weight-medium) var(--text-2xs) var(--inter);
+    }
+  }
+}
+/* Leave the chrome in place behind the preview so it can fade out as the
+   live page grows, and the return target always follows the current layout. */
+body:is(.sn-presenting, :has(#frame.sn-full-host)) :is(#sb, .sn-inspector, #cm, #cmLayer, .sn-browser-tools) {
+  visibility: hidden; opacity: 0;
+}
+.sn-browser:has(.sn-zooming) { overflow: visible; }
+body:has(.sn-zooming) { overflow: clip; }
+.stage .sn-zooming { position: relative; z-index: 40; transform-origin: top left; }
+.sn-presenting .sn-browser .frame-box, .stage iframe.sn-full-host {
+  position: fixed; inset: 0; width: 100%; height: 100%; z-index: 40; overflow: clip; background: var(--bg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  body:is(.sn-presenting, :has(#frame.sn-full-host)) :is(#sb, .sn-inspector, #cm, #cmLayer, .sn-browser-tools) {
+    transition: opacity .16s ease-out, visibility 0s .16s;
+    pointer-events: none;
+  }
+}
+.sn-exit, .sn-exit span:last-child { display: none; }
+.sn-presenting .sn-exit {
+  --lift: calc(var(--spacing) * 8 + env(safe-area-inset-bottom, 0px));
+  --offscreen: calc(100% + var(--lift));
+  display: block; position: absolute; bottom: var(--lift); left: 50%; z-index: 2;
+  transform: translateX(-50%); padding: calc(var(--spacing) * 3) calc(var(--spacing) * 5);
+  border: 0; border-radius: var(--radius-xl); background: var(--inv-bg); color: var(--inv-fg);
+  font-size: var(--text-lg); font-weight: var(--font-weight-medium); white-space: nowrap; box-shadow: var(--shadow-lg); cursor: pointer;
+  --arrival: sn-arrive .28s cubic-bezier(.16, 1, .3, 1) .22s backwards;
+  animation: var(--arrival);
+}
+.sn-exit kbd {
+  display: inline-block; margin-inline: var(--spacing); padding: var(--spacing) calc(var(--spacing) * 2);
+  font: inherit; font-size: var(--text-base); border-radius: var(--radius-md);
+  background: color-mix(in srgb, currentColor 12%, transparent); border: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+}
+.sn-exit:hover { background: var(--inv-bg-hi); }
+@media (hover: hover) and (pointer: fine) {
+  .sn-presenting .sn-exit:not(:hover, :focus-visible) {
+    animation: var(--arrival), sn-dismiss .2s ease-in 3s forwards;
+  }
+}
+@keyframes sn-arrive { from { opacity: 0; transform: translate(-50%, var(--offscreen)); } }
+@keyframes sn-dismiss { to { opacity: 0; transform: translate(-50%, var(--offscreen)); pointer-events: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .sn-presenting .sn-exit { --offscreen: 0px; --arrival: none; }
+}
+@media (hover: none), (pointer: coarse) {
+  .sn-exit span:first-child { display: none; }
+  .sn-exit span:last-child { display: inline; }
+}

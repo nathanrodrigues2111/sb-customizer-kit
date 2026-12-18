@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Button · SB HTML Kit</title>
+<link rel="stylesheet" href="../styles/tokens.css">
+<link rel="stylesheet" href="../styles/components.css">
+<link rel="stylesheet" href="../styles/kit.css">
+</head>
+<body class="sb-root kit">
+
+<main class="kit-page">
+<header class="kit-head"><p class="kit-eyebrow">Component</p><h1>Button</h1><p>Primary for the one main action on a screen, secondary for the rest, ghost for low emphasis, danger for destructive actions.</p></header>
+<section class="kit-sec" aria-labelledby="s0"><h2 id="s0"><span class="kit-num">01</span>Variants x states <span class="kit-desc">hover and focus are forced with .is-hover and .is-focus.</span></h2>
+<div class="kit-board"><table class="kit-matrix"><thead><tr><th scope="col"><span class="sb-sr-only">Variant</span></th><th scope="col">default</th><th scope="col">hover</th><th scope="col">focus</th><th scope="col">disabled</th><th scope="col">loading</th></tr></thead><tbody>
+<tr><th scope="row">primary</th><td><button type="button" class="sb-btn sb-btn--primary">Save changes</button></td><td><button type="button" class="sb-btn sb-btn--primary is-hover">Save changes</button></td><td><button type="button" class="sb-btn sb-btn--primary is-focus">Save changes</button></td><td><button type="button" class="sb-btn sb-btn--primary" disabled>Save changes</button></td><td><button type="button" class="sb-btn sb-btn--primary" aria-busy="true">Saving</button></td></tr>
+<tr><th scope="row">secondary</th><td><button type="button" class="sb-btn">Save changes</button></td><td><button type="button" class="sb-btn is-hover">Save changes</button></td><td><button type="button" class="sb-btn is-focus">Save changes</button></td><td><button type="button" class="sb-btn" disabled>Save changes</button></td><td><button type="button" class="sb-btn" aria-busy="true">Saving</button></td></tr>
+<tr><th scope="row">ghost</th><td><button type="button" class="sb-btn sb-btn--ghost">Save changes</button></td><td><button type="button" class="sb-btn sb-btn--ghost is-hover">Save changes</button></td><td><button type="button" class="sb-btn sb-btn--ghost is-focus">Save changes</button></td><td><button type="button" class="sb-btn sb-btn--ghost" disabled>Save changes</button></td><td><button type="button" class="sb-btn sb-btn--ghost" aria-busy="true">Saving</button></td></tr>
+<tr><th scope="row">danger</th><td><button type="button" class="sb-btn sb-btn--danger">Save changes</button></td><td><button type="button" class="sb-btn sb-btn--danger is-hover">Save changes</button></td><td><button type="button" class="sb-btn sb-btn--danger is-focus">Save changes</button></td><td><button type="button" class="sb-btn sb-btn--danger" disabled>Save changes</button></td><td><button type="button" class="sb-btn sb-btn--danger" aria-busy="true">Saving</button></td></tr>
+</tbody></table></div>
+</section>
+<section class="kit-sec" aria-labelledby="s1"><h2 id="s1"><span class="kit-num">02</span>Sizes</h2>
+<div class="kit-board"><table class="kit-matrix"><thead><tr><th scope="col"><span class="sb-sr-only">Variant</span></th><th scope="col">sm (28px)</th><th scope="col">md (36px)</th><th scope="col">lg (44px)</th></tr></thead><tbody>
+<tr><th scope="row">primary</th><td><button type="button" class="sb-btn sb-btn--primary sb-btn--sm">Button</button></td><td><button type="button" class="sb-btn sb-btn--primary">Button</button></td><td><button type="button" class="sb-btn sb-btn--primary sb-btn--lg">Button</button></td></tr>
+<tr><th scope="row">secondary</th><td><button type="button" class="sb-btn sb-btn--sm">Button</button></td><td><button type="button" class="sb-btn">Button</button></td><td><button type="button" class="sb-btn sb-btn--lg">Button</button></td></tr>
+<tr><th scope="row">ghost</th><td><button type="button" class="sb-btn sb-btn--ghost sb-btn--sm">Button</button></td><td><button type="button" class="sb-btn sb-btn--ghost">Button</button></td><td><button type="button" class="sb-btn sb-btn--ghost sb-btn--lg">Button</button></td></tr>
+<tr><th scope="row">danger</th><td><button type="button" class="sb-btn sb-btn--danger sb-btn--sm">Button</button></td><td><button type="button" class="sb-btn sb-btn--danger">Button</button></td><td><button type="button" class="sb-btn sb-btn--danger sb-btn--lg">Button</button></td></tr>
+</tbody></table></div>
+</section>
+<section class="kit-sec" aria-labelledby="s2"><h2 id="s2"><span class="kit-num">03</span>With icon</h2>
+<div class="kit-board"><div class="kit-grid" style="--kit-min:200px">
+<div class="kit-cell"><div class="kit-show"><button type="button" class="sb-btn sb-btn--primary"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 2v10M2 7h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Add New</button></div><span class="kit-label">icon + label</span></div>
+<div class="kit-cell"><div class="kit-show"><button type="button" class="sb-btn sb-btn--icon" aria-label="More actions"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="3" cy="8" r="1.4" fill="currentColor"/><circle cx="8" cy="8" r="1.4" fill="currentColor"/><circle cx="13" cy="8" r="1.4" fill="currentColor"/></svg></button></div><span class="kit-label">icon only</span></div>
+<div class="kit-cell"><div class="kit-show"><a class="sb-btn" href="#">View docs</a></div><span class="kit-label">link as button</span></div>
+</div></div>
+</section>
+<section class="kit-sec" aria-labelledby="s3"><h2 id="s3"><span class="kit-num">04</span>HTML <span class="kit-desc">Copy and paste. Needs tokens.css and components.css.</span></h2>
+<div class="kit-stack"><details class="kit-code" open><summary>Buttons</summary><pre><code>&lt;button type="button" class="sb-btn sb-btn--primary"&gt;Save changes&lt;/button&gt;
+&lt;button type="button" class="sb-btn"&gt;Cancel&lt;/button&gt;
+&lt;button type="button" class="sb-btn sb-btn--ghost"&gt;Learn more&lt;/button&gt;
+&lt;button type="button" class="sb-btn sb-btn--danger"&gt;Delete feed&lt;/button&gt;</code></pre></details>
+<details class="kit-code"><summary>Sizes, disabled, loading</summary><pre><code>&lt;button type="button" class="sb-btn sb-btn--primary sb-btn--sm"&gt;Small&lt;/button&gt;
+&lt;button type="button" class="sb-btn sb-btn--primary sb-btn--lg"&gt;Large&lt;/button&gt;
+&lt;button type="button" class="sb-btn sb-btn--primary" disabled&gt;Disabled&lt;/button&gt;
+&lt;button type="button" class="sb-btn sb-btn--primary" aria-busy="true"&gt;Saving&lt;/button&gt;</code></pre></details></div>
+</section>
+</main>
+</body>
+</html>

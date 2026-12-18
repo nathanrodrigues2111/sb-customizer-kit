@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modal · SB HTML Kit</title>
+<link rel="stylesheet" href="../styles/tokens.css">
+<link rel="stylesheet" href="../styles/components.css">
+<link rel="stylesheet" href="../styles/kit.css">
+</head>
+<body class="sb-root kit">
+
+<main class="kit-page">
+<header class="kit-head"><p class="kit-eyebrow">Component</p><h1>Modal</h1><p>A dialog with the popover attribute, opened and closed by popovertarget buttons. Esc and a click outside close it. Shown here inline (open, .is-static) so every look is visible.</p></header>
+<section class="kit-sec" aria-labelledby="s0"><h2 id="s0"><span class="kit-num">01</span>Variants</h2>
+<div class="kit-board"><div class="kit-grid" style="--kit-min:340px">
+<div class="kit-cell"><div class="kit-show kit-show--block"><dialog class="sb-modal is-static" open aria-labelledby="Deletethisfeed"><div class="sb-modal__header"><h2 class="sb-modal__title" id="Deletethisfeed">Delete this feed?</h2><button type="button" class="sb-close" aria-label="Close">&times;</button></div><div class="sb-modal__body"><p>The feed and its cached posts are removed. Shortcodes that use it stop showing.</p></div><div class="sb-modal__footer"><button type="button" class="sb-btn">Cancel</button><button type="button" class="sb-btn sb-btn--danger">Delete feed</button></div></dialog></div><span class="kit-label">confirm</span></div>
+<div class="kit-cell"><div class="kit-show kit-show--block"><dialog class="sb-modal is-static" open aria-labelledby="Renamefeed"><div class="sb-modal__header"><h2 class="sb-modal__title" id="Renamefeed">Rename feed</h2><button type="button" class="sb-close" aria-label="Close">&times;</button></div><div class="sb-modal__body"><div class="sb-field"><label class="sb-label" for="mr">Feed name</label><input id="mr" class="sb-input" value="Homepage feed"></div></div><div class="sb-modal__footer"><button type="button" class="sb-btn">Cancel</button><button type="button" class="sb-btn sb-btn--primary">Save</button></div></dialog></div><span class="kit-label">form</span></div>
+<div class="kit-cell"><div class="kit-show kit-show--block"><dialog class="sb-modal is-static" open aria-labelledby="Connectanaccount"><div class="sb-modal__header"><h2 class="sb-modal__title" id="Connectanaccount">Connect an account</h2><button type="button" class="sb-close" aria-label="Close">&times;</button></div><div class="sb-modal__body"><p>Sign in with Instagram to pick which account this feed shows.</p></div><div class="sb-modal__footer"><button type="button" class="sb-btn">Cancel</button><button type="button" class="sb-btn sb-btn--primary">Connect</button></div></dialog></div><span class="kit-label">info</span></div>
+</div></div>
+</section>
+<section class="kit-sec" aria-labelledby="s1"><h2 id="s1"><span class="kit-num">02</span>Live <span class="kit-desc">a real popover, try it with mouse and keyboard.</span></h2>
+<div class="kit-board"><div class="kit-cell"><div class="kit-show"><button type="button" class="sb-btn sb-btn--danger" popovertarget="demo-modal">Delete feed</button></div><span class="kit-label">popovertarget</span></div></div>
+<dialog class="sb-modal" id="demo-modal" popover aria-labelledby="demo-modal-t"><div class="sb-modal__header"><h2 class="sb-modal__title" id="demo-modal-t">Delete this feed?</h2><button type="button" class="sb-close" popovertarget="demo-modal" popovertargetaction="hide" aria-label="Close">&times;</button></div><div class="sb-modal__body"><p>The feed and its cached posts are removed.</p></div><div class="sb-modal__footer"><button type="button" class="sb-btn" popovertarget="demo-modal" popovertargetaction="hide">Cancel</button><button type="button" class="sb-btn sb-btn--danger" popovertarget="demo-modal" popovertargetaction="hide">Delete feed</button></div></dialog>
+</section>
+<section class="kit-sec" aria-labelledby="s2"><h2 id="s2"><span class="kit-num">03</span>HTML <span class="kit-desc">Copy and paste. Needs tokens.css and components.css.</span></h2>
+<div class="kit-stack"><details class="kit-code" open><summary>Modal</summary><pre><code>&lt;button type="button" class="sb-btn sb-btn--danger" popovertarget="delete-feed"&gt;Delete feed&lt;/button&gt;
+
+&lt;dialog class="sb-modal" id="delete-feed" popover aria-labelledby="delete-feed-title"&gt;
+  &lt;div class="sb-modal__header"&gt;
+    &lt;h2 class="sb-modal__title" id="delete-feed-title"&gt;Delete this feed?&lt;/h2&gt;
+    &lt;button type="button" class="sb-close" popovertarget="delete-feed" popovertargetaction="hide" aria-label="Close"&gt;&amp;times;&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class="sb-modal__body"&gt;&lt;p&gt;The feed and its cached posts are removed.&lt;/p&gt;&lt;/div&gt;
+  &lt;div class="sb-modal__footer"&gt;
+    &lt;button type="button" class="sb-btn" popovertarget="delete-feed" popovertargetaction="hide"&gt;Cancel&lt;/button&gt;
+    &lt;!-- In a plugin, put the real action in a &lt;form method="post"&gt; --&gt;
+    &lt;button type="submit" class="sb-btn sb-btn--danger"&gt;Delete feed&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/dialog&gt;</code></pre></details></div>
+</section>
+</main>
+</body>
+</html>

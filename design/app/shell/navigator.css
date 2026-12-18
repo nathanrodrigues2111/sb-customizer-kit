@@ -1,0 +1,30 @@
+/* The bar over an open screen, and the Variants list (shell/navigator.js), which reuses the library's .lx folder rows,
+   trays, focus rings and motion. shell/viewer.css styles the inspector around it. */
+.sn[hidden] { display: none; }
+.sn-bar { column-gap: calc(var(--spacing) * 2); }
+.sn-bar .sb-where { margin-left: var(--spacing); overflow: hidden; }
+.sn-bar .sb-name { flex-shrink: 1; min-width: 0; }
+.sn-bar .sb-crumb { flex-shrink: 4; }
+.sn-bar .sb-crumb a:focus-visible { outline-offset: -1px; }
+.sn-bar + .work .frame-box { min-width: 0; }
+.sn { flex: none; min-height: 0; }
+.sn .sn-head, .sn .sn-foot { flex: none; }
+.sn .lx button.xr {
+  width: 100%; padding: 0 calc(var(--spacing) * 2) 0 0; gap: var(--spacing);
+  border: 0; background-color: transparent; cursor: pointer; text-align: left;
+}
+.sn .lx button.xr:hover { background: var(--ring); }
+.sn button:focus-visible { outline-offset: -2px; }
+.sn .xr[aria-expanded="true"] .xc { transform: rotate(90deg); }
+.sn .num { color: var(--muted); font-size: var(--text-xs); }
+.sn .xr.on .xa::after {
+  content: ''; flex: none; width: 9px; height: 5px; margin: 0 calc(var(--spacing) * 2) var(--spacing) auto;
+  border: solid currentColor; border-width: 0 0 1.5px 1.5px; transform: rotate(-45deg);
+}
+
+@media (max-width: 900px) {
+  .sn .xf.open > .xr { --folder-open: 1; font-weight: var(--font-weight-medium); }
+}
+@media (max-width: 520px) {
+  .sn-bar .sb-where { margin-left: 0; }
+}

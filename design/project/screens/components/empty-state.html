@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Empty state · SB HTML Kit</title>
+<link rel="stylesheet" href="../styles/tokens.css">
+<link rel="stylesheet" href="../styles/components.css">
+<link rel="stylesheet" href="../styles/kit.css">
+</head>
+<body class="sb-root kit">
+
+<main class="kit-page">
+<header class="kit-head"><p class="kit-eyebrow">Component</p><h1>Empty state</h1><p>What to show when there is nothing yet. One line of why, one action.</p></header>
+<section class="kit-sec" aria-labelledby="s0"><h2 id="s0"><span class="kit-num">01</span>Variants</h2>
+<div class="kit-board"><div class="kit-grid" style="--kit-min:300px">
+<div class="kit-cell"><div class="kit-show kit-show--block"><div class="sb-card"><div class="sb-empty"><div class="sb-empty__icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 2v10M2 7h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div><h3 class="sb-empty__title">No feeds yet</h3><p class="sb-empty__text">Create your first feed to show posts on your site.</p><button type="button" class="sb-btn sb-btn--primary"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 2v10M2 7h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Add New</button></div></div></div><span class="kit-label">first use</span></div>
+<div class="kit-cell"><div class="kit-show kit-show--block"><div class="sb-card"><div class="sb-empty"><div class="sb-empty__icon" aria-hidden="true">?</div><h3 class="sb-empty__title">No feeds match "summer"</h3><p class="sb-empty__text">Try another name or clear the search.</p><button type="button" class="sb-btn">Clear search</button></div></div></div><span class="kit-label">no results</span></div>
+<div class="kit-cell"><div class="kit-show kit-show--block"><div class="sb-card"><div class="sb-empty"><div class="sb-empty__icon" aria-hidden="true" style="background:var(--sb-color-feedback-error-bg);color:var(--sb-color-feedback-error-fg)">!</div><h3 class="sb-empty__title">Could not load feeds</h3><p class="sb-empty__text">The connection timed out.</p><button type="button" class="sb-btn sb-btn--primary">Try again</button></div></div></div><span class="kit-label">error</span></div>
+</div></div>
+</section>
+<section class="kit-sec" aria-labelledby="s1"><h2 id="s1"><span class="kit-num">02</span>HTML <span class="kit-desc">Copy and paste. Needs tokens.css and components.css.</span></h2>
+<div class="kit-stack"><details class="kit-code" open><summary>Empty state</summary><pre><code>&lt;div class="sb-empty"&gt;
+  &lt;div class="sb-empty__icon" aria-hidden="true"&gt;+&lt;/div&gt;
+  &lt;h3 class="sb-empty__title"&gt;No feeds yet&lt;/h3&gt;
+  &lt;p class="sb-empty__text"&gt;Create your first feed to show posts on your site.&lt;/p&gt;
+  &lt;a class="sb-btn sb-btn--primary" href="#"&gt;Add New&lt;/a&gt;
+&lt;/div&gt;</code></pre></details></div>
+</section>
+</main>
+</body>
+</html>

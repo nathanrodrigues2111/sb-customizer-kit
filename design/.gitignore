@@ -1,0 +1,3 @@
+# Local comments (bun tools/serve.ts writes them here)
+/data/
+.DS_Store

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Text input · SB HTML Kit</title>
+<link rel="stylesheet" href="../styles/tokens.css">
+<link rel="stylesheet" href="../styles/components.css">
+<link rel="stylesheet" href="../styles/kit.css">
+</head>
+<body class="sb-root kit">
+
+<main class="kit-page">
+<header class="kit-head"><p class="kit-eyebrow">Component</p><h1>Text input</h1><p>Single line text. Always paired with a visible label. Error state uses aria-invalid plus a message tied with aria-describedby.</p></header>
+<section class="kit-sec" aria-labelledby="s0"><h2 id="s0"><span class="kit-num">01</span>States</h2>
+<div class="kit-board"><div class="kit-grid" style="--kit-min:220px">
+<div class="kit-cell"><div class="kit-show kit-show--block"><div class="sb-field" style="width:100%"><label class="sb-label" for="in1">Feed name</label><input id="in1" class="sb-input " type="text" placeholder="My Instagram feed"></div></div><span class="kit-label">empty</span></div>
+<div class="kit-cell"><div class="kit-show kit-show--block"><div class="sb-field" style="width:100%"><label class="sb-label" for="in2">Feed name</label><input id="in2" class="sb-input " type="text" placeholder="My Instagram feed" value="Homepage feed"></div></div><span class="kit-label">filled</span></div>
+<div class="kit-cell"><div class="kit-show kit-show--block"><div class="sb-field" style="width:100%"><label class="sb-label" for="in3">Feed name</label><input id="in3" class="sb-input is-hover" type="text" placeholder="My Instagram feed" value="Homepage feed"></div></div><span class="kit-label">hover</span></div>
+<div class="kit-cell"><div class="kit-show kit-show--block"><div class="sb-field" style="width:100%"><label class="sb-label" for="in4">Feed name</label><input id="in4" class="sb-input is-focus" type="text" placeholder="My Instagram feed" value="Homepage feed"></div></div><span class="kit-label">focus</span></div>
+<div class="kit-cell"><div class="kit-show kit-show--block"><div class="sb-field" style="width:100%"><label class="sb-label" for="in5">Feed name</label><input id="in5" class="sb-input" type="text" value="" aria-invalid="true" aria-describedby="in5e"><p class="sb-error" id="in5e">Enter a feed name.</p></div></div><span class="kit-label">error</span></div>
+<div class="kit-cell"><div class="kit-show kit-show--block"><div class="sb-field" style="width:100%"><label class="sb-label" for="in6">Feed name</label><input id="in6" class="sb-input " type="text" placeholder="My Instagram feed" value="Homepage feed" disabled></div></div><span class="kit-label">disabled</span></div>
+</div></div>
+</section>
+<section class="kit-sec" aria-labelledby="s1"><h2 id="s1"><span class="kit-num">02</span>Types and sizes</h2>
+<div class="kit-board"><div class="kit-grid" style="--kit-min:220px">
+<div class="kit-cell"><div class="kit-show kit-show--block"><label class="sb-sr-only" for="q1">Search feeds</label><input id="q1" class="sb-input" type="search" placeholder="Search feeds"></div><span class="kit-label">type=search</span></div>
+<div class="kit-cell"><div class="kit-show kit-show--block"><div class="sb-field"><label class="sb-label" for="n1">Posts</label><input id="n1" class="sb-input" type="number" value="12" min="1" max="100"></div></div><span class="kit-label">type=number</span></div>
+<div class="kit-cell"><div class="kit-show kit-show--block"><div class="sb-field"><label class="sb-label" for="u1">Redirect URL</label><input id="u1" class="sb-input" type="url" placeholder="https://"></div></div><span class="kit-label">type=url</span></div>
+<div class="kit-cell"><div class="kit-show kit-show--block"><div class="sb-field"><label class="sb-label" for="s1">Padding</label><input id="s1" class="sb-input sb-input--sm" type="text" value="16px"></div></div><span class="kit-label">sm</span></div>
+</div></div>
+</section>
+<section class="kit-sec" aria-labelledby="s2"><h2 id="s2"><span class="kit-num">03</span>HTML <span class="kit-desc">Copy and paste. Needs tokens.css and components.css.</span></h2>
+<div class="kit-stack"><details class="kit-code" open><summary>Input with label</summary><pre><code>&lt;div class="sb-field"&gt;
+  &lt;label class="sb-label" for="feed-name"&gt;Feed name&lt;/label&gt;
+  &lt;input id="feed-name" class="sb-input" type="text" placeholder="My Instagram feed"&gt;
+&lt;/div&gt;</code></pre></details>
+<details class="kit-code"><summary>Error</summary><pre><code>&lt;div class="sb-field"&gt;
+  &lt;label class="sb-label" for="feed-name"&gt;Feed name&lt;/label&gt;
+  &lt;input id="feed-name" class="sb-input" type="text" aria-invalid="true" aria-describedby="feed-name-error"&gt;
+  &lt;p class="sb-error" id="feed-name-error"&gt;Enter a feed name.&lt;/p&gt;
+&lt;/div&gt;</code></pre></details></div>
+</section>
+</main>
+</body>
+</html>

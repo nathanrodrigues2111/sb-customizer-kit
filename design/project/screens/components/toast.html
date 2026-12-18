@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toast and notice · SB HTML Kit</title>
+<link rel="stylesheet" href="../styles/tokens.css">
+<link rel="stylesheet" href="../styles/components.css">
+<link rel="stylesheet" href="../styles/kit.css">
+</head>
+<body class="sb-root kit">
+
+<main class="kit-page">
+<header class="kit-head"><p class="kit-eyebrow">Component</p><h1>Toast and notice</h1><p>A notice sits in the page flow. A toast is the same look as a manual popover in the corner; it stays until closed.</p></header>
+<section class="kit-sec" aria-labelledby="s0"><h2 id="s0"><span class="kit-num">01</span>Notice</h2>
+<div class="kit-board"><div class="kit-grid" style="--kit-min:320px">
+<div class="kit-cell"><div class="kit-show kit-show--block"><div class="sb-notice sb-notice--success" role="status"><div class="sb-notice__body"><strong class="sb-notice__title">Settings saved</strong><p>Your changes are live.</p></div><button type="button" class="sb-close" aria-label="Dismiss">&times;</button></div></div><span class="kit-label">success</span></div>
+<div class="kit-cell"><div class="kit-show kit-show--block"><div class="sb-notice sb-notice--warning" role="status"><div class="sb-notice__body"><strong class="sb-notice__title">Token expires soon</strong><p>Reconnect the account within 7 days.</p></div><button type="button" class="sb-close" aria-label="Dismiss">&times;</button></div></div><span class="kit-label">warning</span></div>
+<div class="kit-cell"><div class="kit-show kit-show--block"><div class="sb-notice sb-notice--error" role="alert"><div class="sb-notice__body"><strong class="sb-notice__title">Could not connect</strong><p>Instagram returned an error. Try again.</p></div><button type="button" class="sb-close" aria-label="Dismiss">&times;</button></div></div><span class="kit-label">error</span></div>
+<div class="kit-cell"><div class="kit-show kit-show--block"><div class="sb-notice sb-notice--info" role="status"><div class="sb-notice__body"><strong class="sb-notice__title">New in 6.4</strong><p>Feeds now load posts in pages.</p></div><button type="button" class="sb-close" aria-label="Dismiss">&times;</button></div></div><span class="kit-label">info</span></div>
+</div></div>
+</section>
+<section class="kit-sec" aria-labelledby="s1"><h2 id="s1"><span class="kit-num">02</span>Toast</h2>
+<div class="kit-board"><div class="kit-grid" style="--kit-min:320px">
+<div class="kit-cell"><div class="kit-show kit-show--block"><div class="sb-toast sb-toast--success is-static" role="status"><div class="sb-toast__body"><strong class="sb-toast__title">Settings saved</strong><p>Your changes are live.</p></div><button type="button" class="sb-close" aria-label="Dismiss">&times;</button></div></div><span class="kit-label">success</span></div>
+<div class="kit-cell"><div class="kit-show kit-show--block"><div class="sb-toast sb-toast--warning is-static" role="status"><div class="sb-toast__body"><strong class="sb-toast__title">Token expires soon</strong><p>Reconnect the account within 7 days.</p></div><button type="button" class="sb-close" aria-label="Dismiss">&times;</button></div></div><span class="kit-label">warning</span></div>
+<div class="kit-cell"><div class="kit-show kit-show--block"><div class="sb-toast sb-toast--error is-static" role="status"><div class="sb-toast__body"><strong class="sb-toast__title">Could not connect</strong><p>Instagram returned an error. Try again.</p></div><button type="button" class="sb-close" aria-label="Dismiss">&times;</button></div></div><span class="kit-label">error</span></div>
+<div class="kit-cell"><div class="kit-show kit-show--block"><div class="sb-toast sb-toast--info is-static" role="status"><div class="sb-toast__body"><strong class="sb-toast__title">New in 6.4</strong><p>Feeds now load posts in pages.</p></div><button type="button" class="sb-close" aria-label="Dismiss">&times;</button></div></div><span class="kit-label">info</span></div>
+</div></div>
+</section>
+<section class="kit-sec" aria-labelledby="s2"><h2 id="s2"><span class="kit-num">03</span>Live <span class="kit-desc">a real popover toast.</span></h2>
+<div class="kit-board"><div class="kit-cell"><div class="kit-show"><button type="button" class="sb-btn sb-btn--primary" popovertarget="demo-toast">Save changes</button></div><span class="kit-label">popover="manual"</span></div></div>
+<div class="sb-toast sb-toast--success" id="demo-toast" popover="manual" role="status"><div class="sb-toast__body"><strong class="sb-toast__title">Settings saved</strong><p>Your changes are live.</p></div><button type="button" class="sb-close" popovertarget="demo-toast" popovertargetaction="hide" aria-label="Dismiss">&times;</button></div>
+</section>
+<section class="kit-sec" aria-labelledby="s3"><h2 id="s3"><span class="kit-num">04</span>HTML <span class="kit-desc">Copy and paste. Needs tokens.css and components.css.</span></h2>
+<div class="kit-stack"><details class="kit-code" open><summary>Notice</summary><pre><code>&lt;div class="sb-notice sb-notice--success" role="status"&gt;
+  &lt;div class="sb-notice__body"&gt;
+    &lt;strong class="sb-notice__title"&gt;Settings saved&lt;/strong&gt;
+    &lt;p&gt;Your changes are live.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></details>
+<details class="kit-code"><summary>Toast</summary><pre><code>&lt;div class="sb-toast sb-toast--success" id="saved-toast" popover="manual" role="status"&gt;
+  &lt;div class="sb-toast__body"&gt;&lt;strong class="sb-toast__title"&gt;Settings saved&lt;/strong&gt;&lt;/div&gt;
+  &lt;button type="button" class="sb-close" popovertarget="saved-toast" popovertargetaction="hide" aria-label="Dismiss"&gt;&amp;times;&lt;/button&gt;
+&lt;/div&gt;
+&lt;!-- After a page reload, render it with the popover removed and class is-static, or show it from PHP. --&gt;</code></pre></details></div>
+</section>
+</main>
+</body>
+</html>

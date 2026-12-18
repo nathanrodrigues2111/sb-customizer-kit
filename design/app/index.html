@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en" class="lib-on">
+<head>
+<meta charset="utf-8">
+<script>
+/* Choose the project and the theme before first paint. */
+var params = new URLSearchParams(location.search);
+/* The project: a folder beside app/ holding screens.js (the map), screens/ and archive/. ../project/ by default;
+   ?project=<name> opens ../<name>/. ?mock=1 (older links) means ?project=starter, the sample project, and falls back
+   to the default project where there is no starter/. ROOT is where the project folders sit, relative to this page. */
+var ROOT = '../';
+var SHELL = { params: new URLSearchParams(params), framed: parent !== window };
+SHELL.asked = params.get('project');
+SHELL.alias = !SHELL.asked && params.get('mock') === '1';
+SHELL.project = SHELL.asked || (SHELL.alias ? 'starter' : 'project');
+SHELL.base = ROOT + SHELL.project + '/';
+var initialTheme = params.get('theme');
+try { initialTheme = initialTheme || sessionStorage.getItem('ps-theme'); } catch (e) { /* no storage */ }
+if (initialTheme === 'light' || initialTheme === 'dark') document.documentElement.setAttribute('data-theme', initialTheme);
+if (location.hash.length > 1 && !/^#library(\/|$)/.test(location.hash)) document.documentElement.className = '';
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design Workflow Template</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="styles/tokens.css">
+<link rel="stylesheet" href="shell/shell.css">
+<link rel="stylesheet" href="library.css">
+<link rel="stylesheet" href="comments/comments.css">
+<link rel="stylesheet" href="shell/navigator.css">
+<link rel="stylesheet" href="shell/viewer.css">
+</head>
+<body>
+<!-- The shell. With no #id (or #library) it shows the screen library: folder groups with live screen previews,
+     with the folder tree down the left. #library is every live top folder,
+     #library/<folder id> one folder, #library/archive the Archive.
+     With a screen's #id it shows that screen in the viewer: a slim bar (back to the library, where the screen sits,
+     the theme), a browser-style toolbar over the screen, and an inspector on the right with Variants (with the
+     Archive) and Comments (shell/navigator.js, shell/viewer.js). shell/shell.js loads screens into the
+     frame; library.js draws the library and the bar; comments/comments.js the comments panel and the pins. -->
+<div class="lib" id="lib">
+  <aside class="lib-side">
+    <a class="lh-t" id="libHome" href="#library" title="All screens"><svg class="lh-mark" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.75" y="2.75" width="7" height="7" rx="1.75" fill="currentColor"/><rect x="10.25" y="10.25" width="7" height="7" rx="1.75"/><path d="M6.25 9.75v2.5a1.5 1.5 0 0 0 1.5 1.5h2.5"/></svg><h1>Design Workflow Template</h1></a>
+    <label class="lh-q">
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.75"/><path d="m13 13 4.25 4.25"/></svg>
+      <input id="libQ" type="search" aria-label="Search" placeholder="Search" autocomplete="off" spellcheck="false">
+      <kbd aria-hidden="true">⌘K</kbd>
+    </label>
+    <nav class="lx" id="libIndex" aria-label="Areas"></nav>
+    <div class="lh-theme" role="group" aria-label="Theme" id="libTheme">
+      <button type="button" data-t="system" aria-pressed="true" title="Follow system" aria-label="Follow system"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="13" rx="2.5"/><path d="M12 17v3.5m-4 0h8"/></svg></button>
+      <button type="button" data-t="light" aria-pressed="false" title="Light" aria-label="Light"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.25"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg></button>
+      <button type="button" data-t="dark" aria-pressed="false" title="Dark" aria-label="Dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 14.2A9.1 9.1 0 0 1 9.8 3.2a9 9 0 1 0 11 11Z"/></svg></button>
+    </div>
+  </aside>
+  <main class="lb">
+    <header class="lh">
+      <div class="fd-h" id="libHeading"></div>
+      <div class="lh-scale" id="libScale" title="Card size" hidden>
+        <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4" y="4" width="3.5" height="3.5" rx="1"/><rect x="8.5" y="4" width="3.5" height="3.5" rx="1"/><rect x="4" y="8.5" width="3.5" height="3.5" rx="1"/><rect x="8.5" y="8.5" width="3.5" height="3.5" rx="1"/></svg>
+        <input type="range" min="1" max="7" step="1" value="4" aria-label="Card size" aria-controls="libMain">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="1.5" width="5.75" height="5.75" rx="1.5"/><rect x="8.75" y="1.5" width="5.75" height="5.75" rx="1.5"/><rect x="1.5" y="8.75" width="5.75" height="5.75" rx="1.5"/><rect x="8.75" y="8.75" width="5.75" height="5.75" rx="1.5"/></svg>
+      </div>
+    </header>
+    <div class="lm" id="libMain"></div>
+  </main>
+</div>
+<header class="sb" id="sb" role="toolbar" aria-label="Screen">
+  <a class="sb-back" id="sbBack" href="#library" aria-label="Back to library" title="Back to the screen library (Esc)"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg></a>
+  <div class="sb-where" id="sbWhere"></div>
+  <div class="sb-end">
+    <button type="button" class="sb-tool sq" id="theme" title="Theme for the bar and the screen" aria-label="Switch theme"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><circle cx="8" cy="8" r="5.25"/><path d="M8 2.75a5.25 5.25 0 0 0 0 10.5Z" fill="currentColor" stroke="none"/></svg></button>
+  </div>
+</header>
+<div class="work" id="work">
+  <nav id="sn" class="sn" aria-label="Screen navigator" hidden></nav>
+  <div class="stage" id="stage"><div class="frame-box" id="frameBox"><iframe id="frame" title="Screen"></iframe><div class="cm-layer" id="cmLayer" hidden></div></div></div>
+  <!-- Comments on the screen on show (comments/comments.js): pins over the frame (#cmLayer), the threads and the composer here. -->
+  <aside class="cm" id="cm" aria-labelledby="cmTitle" hidden>
+    <div class="cm-h">
+      <h2 id="cmTitle">Comments</h2><span class="cm-n" id="cmCount"></span>
+      <span class="cm-local" id="cmLocal" role="img" aria-label="Saved in this browser only" title="Saved in this browser only" hidden><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.25" y="3" width="11.5" height="7.75" rx="1.25"/><path d="M5.5 13.25h5"/></svg></span>
+      <button type="button" class="sb-tool cm-sw" id="cmShowRes" data-act="showres" aria-pressed="false" aria-label="Resolved threads" title="Resolved threads" hidden><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.25 3 3 6-6.5"/></svg><span class="num" id="cmResN"></span></button>
+    </div>
+    <ol class="cm-list" id="cmList" aria-label="Threads"></ol>
+    <p class="cm-status" id="cmStatus" role="status" aria-live="polite"></p>
+    <form class="cm-new" id="cmNew" data-form="new" aria-label="New comment" novalidate>
+      <textarea class="cm-field" id="cmText" data-k="new" rows="1" placeholder="Add a comment" aria-label="Comment" maxlength="4000"></textarea>
+      <div class="cm-more" id="cmMore" hidden>
+        <input class="cm-field" id="cmEmail" data-k="em:new" type="email" placeholder="Email" aria-label="Email" autocomplete="email" maxlength="254" spellcheck="false">
+        <div class="cm-row">
+          <button type="button" class="sb-tool cm-pinb" id="cmPin" aria-pressed="false" aria-label="Pin" title="Pin to the screen"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a5 5 0 0 1 10 0 5 5 0 0 1-5 5H4a1 1 0 0 1-1-1Z"/></svg><span class="num" id="cmPinN"></span></button>
+          <button type="button" class="sb-tool" id="cmCancel">Cancel</button>
+          <button type="submit" class="sb-tool pri" id="cmPost">Post</button>
+        </div>
+      </div>
+    </form>
+  </aside>
+</div>
+<script>
+/* The project's map: a plain script that defines FOLDERS (written here so it runs before the scripts below). */
+var mapTag = function (base) { return '<script src="' + base + 'screens.js"><\/script>'; };
+if (/^[a-z0-9-]+$/.test(SHELL.project)) document.write(mapTag(SHELL.base));
+</script>
+<script>
+/* No map there. The ?mock=1 alias falls back to the default project; a named project that is missing says so. */
+if (typeof FOLDERS === 'undefined' && SHELL.alias) {
+  SHELL.project = 'project'; SHELL.base = ROOT + 'project/';
+  document.write(mapTag(SHELL.base));
+}
+</script>
+<script>
+/* Old links to the sample screens (/#home, /#library/example-app) predate the split: an id the default project does not
+   know is looked up in the sample project (starter/), and opens there when it is one of its own. */
+var knows = function (folders, h) {
+  var has = function (f) {
+    return (f.id !== 'archive' && h === 'library/' + f.id) ||
+      (f.screens || []).some(function (s) { return s.id === h || (s.also || []).indexOf(h) > -1; }) ||
+      (f.folders || []).some(has);
+  };
+  return folders.some(has);
+};
+SHELL.wanted = location.hash.slice(1);
+if (typeof FOLDERS !== 'undefined' && !SHELL.asked && !SHELL.alias && SHELL.wanted && !/^library(\/archive)?$/.test(SHELL.wanted) && !knows(FOLDERS, SHELL.wanted)) {
+  SHELL.own = { folders: FOLDERS, sections: typeof NAVIGATOR_SECTIONS === 'undefined' ? undefined : NAVIGATOR_SECTIONS };
+  document.write(mapTag(ROOT + 'starter/'));
+}
+</script>
+<script>
+if (SHELL.own) {
+  if (FOLDERS !== SHELL.own.folders && knows(FOLDERS, SHELL.wanted)) {
+    SHELL.project = 'starter'; SHELL.base = ROOT + 'starter/';
+    params.set('project', 'starter');
+    history.replaceState(null, '', '?' + params + location.hash);
+  } else {
+    FOLDERS = SHELL.own.folders; NAVIGATOR_SECTIONS = SHELL.own.sections;
+  }
+}
+SHELL.missing = typeof FOLDERS === 'undefined';
+if (SHELL.missing) var FOLDERS = [];
+SHELL.folders = FOLDERS;
+</script>
+<script src="shell/shell.js"></script>
+<script src="assets/icons/outline.js"></script>
+<script src="shell/navigator.js"></script>
+<script src="shell/viewer.js"></script>
+<script src="library.js"></script>
+<script src="comments/lib.js"></script>
+<script src="comments/store.js"></script>
+<script src="comments/comments.js"></script>
+<script>
+if (SHELL.missing) document.getElementById('libMain').innerHTML = '<p class="none">No project at ' + SHELL.base.replace(/[&<>"]/g, '') +
+  'screens.js. A project is a folder beside app/ with its own screens.js, screens/ and archive/.</p>';
+</script>
+</body>
+</html>

@@ -1,0 +1,147 @@
+/* Comments (index.html; comments/comments.js draws them). Loaded after shell/shell.css and library.css, and built from
+   their pieces: the bar's secondary button (.sb-tool, 28px, white, a hairline ring, a small lift) for every button,
+   its "on" ink for the primary one and for a pressed toggle; the library's search field for the text fields; the
+   card's small grey badge for counts; the index's sidebar rows (the hairline fill) for threads; the screens'
+   hairlines between regions; the placeholder screens' skeleton tiles for the empty state.
+   The panel sits beside the stage (340px): header, threads, then the composer at its foot. At phone width it is a
+   sheet over the screen's foot. Pins are the primary's ink, the one picked (or being placed) the accent. */
+
+/* ---------- buttons inside the panel: the secondary button, a primary, a quiet text one ---------- */
+.cm .sb-tool { flex: none; }
+.cm .sb-tool.pri, .cm .sb-tool.pri:active { background: var(--inv-bg); color: var(--inv-fg); box-shadow: var(--shadow-primary); }
+.cm .sb-tool.pri:hover { background: var(--inv-bg-hi); }
+.cm .sb-tool.bad { color: var(--bad); }
+.cm .sb-tool:disabled { opacity: .45; cursor: default; box-shadow: var(--shadow-sm); }
+.cm .sb-tool[hidden] { display: none; }
+.cm .sb-tool .num { color: var(--faint); font-size: var(--text-xs); }
+.cm .sb-tool .num:empty { display: none; }
+.cm .sb-tool[aria-pressed="true"] .num { color: color-mix(in srgb, var(--inv-fg) 72%, transparent); }
+.cm-lk { padding: 0; border: 0; background: none; color: var(--muted); font-size: var(--text-xs); font-weight: var(--font-weight-medium); text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 3px; cursor: pointer; transition: color .15s, text-decoration-color .15s; }
+.cm-lk:hover { color: var(--fg); text-decoration-color: currentColor; }
+
+/* ---------- the panel ---------- */
+.cm { flex: none; display: flex; flex-direction: column; width: 340px; min-height: 0; background: var(--bg); box-shadow: var(--inset-rule-left); }
+.cm[hidden] { display: none; }
+.cm-h { flex: none; display: flex; align-items: center; gap: calc(var(--spacing) * 2); min-height: 44px; padding: 0 calc(var(--spacing) * 2) 0 calc(var(--spacing) * 4); box-shadow: var(--inset-rule-bottom); }
+.cm-h h2 { margin: 0; font-size: var(--text-base); font-weight: var(--font-weight-semibold); line-height: var(--leading-snug); }
+.cm-n { color: var(--faint); font-size: var(--text-xs); font-variant-numeric: tabular-nums; }
+.cm-n:empty { display: none; }
+.cm-local { display: grid; place-items: center; width: 20px; height: 20px; color: var(--faint); cursor: help; }
+.cm-local[hidden] { display: none; }
+.cm-h .cm-sw { margin-left: auto; padding: 0 calc(var(--spacing) * 2); }
+.cm-h .sb-tool .ic { width: 12px; height: 12px; }
+
+/* the field: the library's search field (white, a hairline ring, the 2px focus ring) */
+.cm-field { display: block; width: 100%; min-height: 28px; margin: 0; padding: calc(var(--spacing) * 1.5) calc(var(--spacing) * 2.5); border: 0; border-radius: var(--radius-md); background: var(--bg); color: var(--fg); font: var(--font-weight-normal) var(--text-sm)/var(--leading-normal) var(--inter); font-feature-settings: var(--ff); outline: 0; box-shadow: 0 0 0 1px color-mix(in srgb, var(--fg) 14%, transparent); -webkit-appearance: none; appearance: none; transition: box-shadow .15s; }
+.cm-field::placeholder { color: var(--faint); opacity: 1; }
+.cm-field:hover { box-shadow: 0 0 0 1px color-mix(in srgb, var(--fg) 28%, transparent); }
+.cm-field:focus { box-shadow: 0 0 0 2px var(--focus); }
+.cm-field[aria-invalid="true"] { box-shadow: 0 0 0 1px var(--bad); }
+.cm-field[aria-invalid="true"]:focus { box-shadow: 0 0 0 2px var(--bad); }
+.cm-field:disabled { opacity: .6; }
+textarea.cm-field { resize: none; }
+.cm-form { display: flex; flex-direction: column; gap: calc(var(--spacing) * 2); }
+.cm-row { display: flex; align-items: center; justify-content: flex-end; gap: calc(var(--spacing) * 2); }
+.cm-row > :first-child { margin-right: auto; }
+
+/* ---------- the composer, at the foot: one quiet field that opens in place ---------- */
+.cm-new { flex: none; display: flex; flex-direction: column; gap: calc(var(--spacing) * 2); padding: calc(var(--spacing) * 3) calc(var(--spacing) * 3) calc(var(--spacing) * 3); box-shadow: var(--inset-rule-top); }
+.cm-new textarea.cm-field { height: 32px; min-height: 32px; overflow: hidden; background: var(--surface); box-shadow: 0 0 0 1px var(--ring); transition: box-shadow .15s, background-color .15s, height .2s var(--ease); }
+.cm-new textarea.cm-field:hover { box-shadow: 0 0 0 1px color-mix(in srgb, var(--fg) 20%, transparent); }
+.cm-new.open textarea.cm-field { height: 96px; overflow: auto; background: var(--bg); box-shadow: 0 0 0 1px color-mix(in srgb, var(--fg) 14%, transparent); }
+.cm-new.open textarea.cm-field:focus, .cm-new textarea.cm-field:focus { box-shadow: 0 0 0 2px var(--focus); }
+.cm-more { display: flex; flex-direction: column; gap: calc(var(--spacing) * 2); }
+.cm-more[hidden] { display: none; }
+/* the Pin toggle: a secondary button; pressed, the primary's ink; placed, the pin's number beside the icon */
+.cm-pinb { padding: 0 calc(var(--spacing) * 2.5); }
+.cm-pinb[aria-pressed="true"] .num { color: var(--inv-fg); font-weight: var(--font-weight-semibold); }
+@media (prefers-reduced-motion: reduce) { .cm-new textarea.cm-field { transition: none; } }
+
+/* a pin's number beside a thread: the pin's own shape, small */
+.cm-pn { flex: none; display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 calc(var(--spacing) * 1); border-radius: 10px 10px 10px 2px; background: var(--inv-bg); color: var(--inv-fg); font-size: var(--text-2xs); font-weight: var(--font-weight-semibold); line-height: 1; font-variant-numeric: tabular-nums; }
+.cm-pn svg { width: 14px; height: 14px; }
+.cm-pn.gen { background: var(--sec-bg); color: var(--muted); box-shadow: var(--shadow-sm); }
+.cm-pn.res { background: var(--tile); color: var(--muted); box-shadow: none; }
+
+/* ---------- the threads: rows like the index's, the open one a card ---------- */
+.cm-list { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; margin: 0; padding: calc(var(--spacing) * 2); list-style: none; }
+.cm-t { border-radius: var(--radius-lg); }
+.cm-t + .cm-t { margin-top: 2px; }
+.cm-th { display: grid; grid-template-columns: 20px minmax(0, 1fr); align-items: center; column-gap: calc(var(--spacing) * 2.5); row-gap: calc(var(--spacing) * 1); width: 100%; padding: calc(var(--spacing) * 2.5); border: 0; border-radius: var(--radius-lg); background: none; color: var(--fg); font-size: var(--text-sm); text-align: left; cursor: pointer; transition: background-color .15s; }
+.cm-th:hover, .cm-t.hl:not(.on) > .cm-th { background: var(--line-soft); }
+.cm-th:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+.cm-th .cm-pn { grid-row: 1; }
+.cm-sum { grid-column: 2; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; color: var(--fg-2); line-height: var(--leading-normal); white-space: pre-wrap; overflow-wrap: anywhere; }
+.cm-m { display: flex; align-items: baseline; gap: calc(var(--spacing) * 2); min-width: 0; }
+.cm-who { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: var(--font-weight-medium); }
+.cm-m time { flex: none; color: var(--faint); font-size: var(--text-xs); white-space: nowrap; }
+/* replies: the bubble and a count, at the row's end */
+.cm-rc { flex: none; align-self: center; display: inline-flex; align-items: center; gap: calc(var(--spacing) * 1); margin-left: auto; color: var(--faint); font-size: var(--text-xs); font-variant-numeric: tabular-nums; }
+.cm-rc .ic { width: 12px; height: 12px; }
+.cm-t.res:not(.on) .cm-who, .cm-t.res:not(.on) .cm-sum { color: var(--muted); }
+/* the open thread: a white card with the panels' ring */
+.cm-t.on { margin: calc(var(--spacing) * 1) 0; background: var(--bg); box-shadow: var(--shadow-xs); }
+.cm-t.on > .cm-th { border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
+.cm-t.on > .cm-th:hover { background: var(--hover); }
+.cm-tb { padding: 0 calc(var(--spacing) * 2.5) calc(var(--spacing) * 3) calc(var(--spacing) * 2.5 + 20px + var(--spacing) * 2.5); }
+.cm-c + .cm-c { margin-top: calc(var(--spacing) * 3); padding-top: calc(var(--spacing) * 3); box-shadow: var(--inset-rule-top); }
+.cm-c .cm-m { margin-bottom: calc(var(--spacing) * 1); }
+.cm-tx { color: var(--fg); line-height: var(--leading-normal); white-space: pre-wrap; overflow-wrap: anywhere; }
+.cm-tx a { color: var(--accent-ink); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--accent-ink) 40%, transparent); text-underline-offset: 3px; }
+.cm-tx a:hover { text-decoration-color: currentColor; }
+.cm-acts { display: flex; align-items: baseline; gap: calc(var(--spacing) * 3); margin-top: calc(var(--spacing) * 1.5); }
+.cm-ed { color: var(--faint); font-size: var(--text-xs); cursor: default; }
+.cm-ask { display: flex; align-items: center; gap: calc(var(--spacing) * 2); margin-top: calc(var(--spacing) * 2); padding: calc(var(--spacing) * 1.5) calc(var(--spacing) * 1.5) calc(var(--spacing) * 1.5) calc(var(--spacing) * 2.5); border-radius: var(--radius-md); background: var(--bad-soft); font-size: var(--text-xs); font-weight: var(--font-weight-medium); }
+.cm-ask > span { margin-right: auto; }
+.cm-c .cm-form { margin-top: calc(var(--spacing) * 1); }
+.cm-c textarea.cm-field { min-height: 72px; }
+.cm-reply { margin-top: calc(var(--spacing) * 3); padding-top: calc(var(--spacing) * 3); box-shadow: var(--inset-rule-top); }
+.cm-reply textarea.cm-field { min-height: 32px; height: 32px; }
+.cm-reply textarea.cm-field:focus, .cm-reply textarea.cm-field:not(:placeholder-shown) { height: 64px; }
+
+/* ---------- the empty states: a placeholder screen card with a pin on it, and a line ---------- */
+.cm-empty { display: flex; flex-direction: column; align-items: center; gap: calc(var(--spacing) * 3); padding: calc(var(--spacing) * 14) calc(var(--spacing) * 4) calc(var(--spacing) * 8); text-align: center; }
+.cm-empty p { margin: 0; color: var(--muted); font-size: var(--text-sm); font-weight: var(--font-weight-medium); }
+.cm-art { display: block; width: 96px; height: 72px; overflow: visible; }
+.cm-art .a-frame { fill: var(--frame); }
+.cm-art .a-card { fill: var(--bg); stroke: color-mix(in srgb, var(--fg) 10%, transparent); stroke-width: 1; }
+.cm-art .a-sk { fill: var(--tile); }
+.cm-art .a-sk.lo { fill: var(--quiet); }
+.cm-art .a-well { fill: var(--quiet); }
+.cm-art .a-pin path:first-child { fill: var(--inv-bg); stroke: var(--bg); stroke-width: 2; paint-order: stroke; }
+.cm-art .a-dot { fill: var(--inv-fg); }
+.cm-art .a-pin.done path:first-child { fill: var(--ok); }
+.cm-art .a-mark { fill: none; stroke: var(--bg); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+/* the status line: spoken; seen only for an error */
+.cm-status { flex: none; margin: 0; padding: 0 calc(var(--spacing) * 4); font-size: var(--text-xs); }
+.cm-status:not(.bad) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.cm-status.bad { padding-top: calc(var(--spacing) * 2); padding-bottom: calc(var(--spacing) * 2); box-shadow: var(--inset-rule-top); color: var(--bad); }
+.cm-status.bad:empty { display: none; }
+
+/* ---------- the pins, over the frame ---------- */
+.cm-layer { position: absolute; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; }
+.cm-layer[hidden] { display: none; }
+/* the pin's sharp corner (bottom left) is the spot */
+.cm-pin { position: absolute; top: 0; left: 0; display: grid; place-items: center; min-width: 24px; height: 24px; margin-top: -24px; padding: 0 calc(var(--spacing) * 1.5); border: 0; border-radius: 12px 12px 12px 2px; background: var(--inv-bg); color: var(--inv-fg); font: var(--font-weight-semibold) var(--text-2xs)/1 var(--inter); font-feature-settings: var(--ff); font-variant-numeric: tabular-nums; box-shadow: 0 0 0 2px var(--bg), 0 2px 8px -2px rgba(0,0,0,.35); transform-origin: 0 100%; pointer-events: auto; cursor: pointer; transition: background-color .15s, color .15s, box-shadow .15s, scale .15s var(--ease); }
+.cm-pin:hover, .cm-pin.hl { scale: 1.12; }
+.cm-pin.res { background: var(--tile); color: var(--muted); }
+.cm-pin.on, .cm-pin.draft { z-index: 1; background: var(--accent-ink); color: var(--bg); box-shadow: 0 0 0 2px var(--bg), 0 0 0 5px color-mix(in srgb, var(--accent-ink) 30%, transparent), 0 2px 8px -2px rgba(0,0,0,.35); }
+.cm-pin.draft { pointer-events: none; }
+.cm-pin:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+.cm-pin.pulse { animation: cm-pulse .9s var(--ease) 1; }
+@keyframes cm-pulse { 0% { scale: 1; } 30% { scale: 1.35; } 100% { scale: 1; } }
+@media (prefers-reduced-motion: reduce) { .cm-pin { transition: none; } .cm-pin.pulse { animation: none; } }
+
+/* ---------- the library: a card's open comments, beside its state / version badge ---------- */
+.c-cm { flex: none; display: inline-flex; align-items: center; gap: calc(var(--spacing) * 1); height: 18px; margin-left: auto; padding: 0 calc(var(--spacing) * 1.5); border-radius: var(--radius-md); background: var(--line-soft); color: var(--fg-2); font-size: var(--text-2xs); font-weight: var(--font-weight-medium); }
+.c-cm .ic { width: 12px; height: 12px; }
+.c-cm .num { font-weight: var(--font-weight-medium); }
+
+/* ---------- narrower: the panel becomes a sheet over the foot of the screen ---------- */
+@media (max-width: 760px) {
+  .cm { position: fixed; z-index: 30; left: 0; right: 0; bottom: 0; width: auto; max-height: min(62vh, 560px); padding-bottom: env(safe-area-inset-bottom); border-radius: var(--radius-2xl) var(--radius-2xl) 0 0; box-shadow: var(--shadow-lg); }
+  .cm::before { content: ""; align-self: center; flex: none; width: 36px; height: 4px; margin-top: calc(var(--spacing) * 2); border-radius: var(--radius-full); background: var(--line); }
+  .cm-h { min-height: 40px; }
+  .cm-field { font-size: 16px; }   /* no zoom on focus */
+  .cm-empty { padding: calc(var(--spacing) * 6) calc(var(--spacing) * 4); }
+}

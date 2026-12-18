@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accordion · SB HTML Kit</title>
+<link rel="stylesheet" href="../styles/tokens.css">
+<link rel="stylesheet" href="../styles/components.css">
+<link rel="stylesheet" href="../styles/kit.css">
+</head>
+<body class="sb-root kit">
+
+<main class="kit-page">
+<header class="kit-head"><p class="kit-eyebrow">Component</p><h1>Accordion</h1><p>Details elements in a bordered group. Give them the same name="" to keep one open at a time.</p></header>
+<section class="kit-sec" aria-labelledby="s0"><h2 id="s0"><span class="kit-num">01</span>States</h2>
+<div class="kit-board"><div class="kit-grid" style="--kit-min:300px">
+<div class="kit-cell"><div class="kit-show kit-show--block"><div class="sb-accordion"><details><summary>Feed Layout</summary><div class="sb-accordion__body"><p style="margin:0">Options for feed layout.</p></div></details><details><summary class="is-hover">Header</summary><div class="sb-accordion__body"><p style="margin:0">Options for header.</p></div></details><details><summary>Posts</summary><div class="sb-accordion__body"><p style="margin:0">Options for posts.</p></div></details></div></div><span class="kit-label">all closed, hover</span></div>
+<div class="kit-cell"><div class="kit-show kit-show--block"><div class="sb-accordion"><details open><summary>Feed Layout</summary><div class="sb-accordion__body"><p style="margin:0">Options for feed layout.</p></div></details><details><summary>Header</summary><div class="sb-accordion__body"><p style="margin:0">Options for header.</p></div></details><details><summary>Posts</summary><div class="sb-accordion__body"><p style="margin:0">Options for posts.</p></div></details></div></div><span class="kit-label">one open</span></div>
+<div class="kit-cell"><div class="kit-show kit-show--block"><div class="sb-accordion"><details name="acc-x"><summary>Feed Layout</summary><div class="sb-accordion__body"><p style="margin:0">Options for feed layout.</p></div></details><details name="acc-x" open><summary>Header</summary><div class="sb-accordion__body"><p style="margin:0">Options for header.</p></div></details><details name="acc-x"><summary>Posts</summary><div class="sb-accordion__body"><p style="margin:0">Options for posts.</p></div></details></div></div><span class="kit-label">exclusive (name)</span></div>
+</div></div>
+</section>
+<section class="kit-sec" aria-labelledby="s1"><h2 id="s1"><span class="kit-num">02</span>HTML <span class="kit-desc">Copy and paste. Needs tokens.css and components.css.</span></h2>
+<div class="kit-stack"><details class="kit-code" open><summary>Accordion</summary><pre><code>&lt;div class="sb-accordion"&gt;
+  &lt;details name="customizer" open&gt;
+    &lt;summary&gt;Feed Layout&lt;/summary&gt;
+    &lt;div class="sb-accordion__body"&gt;...&lt;/div&gt;
+  &lt;/details&gt;
+  &lt;details name="customizer"&gt;
+    &lt;summary&gt;Header&lt;/summary&gt;
+    &lt;div class="sb-accordion__body"&gt;...&lt;/div&gt;
+  &lt;/details&gt;
+&lt;/div&gt;</code></pre></details></div>
+</section>
+</main>
+</body>
+</html>

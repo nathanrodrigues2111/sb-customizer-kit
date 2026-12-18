@@ -1,0 +1,183 @@
+/* Design tokens: the one place raw values live. The app's own copy: index.html loads it first, so the library and the
+   bar sit on it. Each project keeps its own copy in <project>/screens/styles/tokens.css for its screens, so a project
+   can restyle its screens without touching the app (the app's copy is the one to change for the app itself).
+   Light by default; dark follows the system unless the page carries data-theme="light", or is forced with
+   data-theme="dark" (the shell's theme switch sets it, and passes it to the screens by ?theme= and postMessage).
+
+   Names follow Tailwind v4's theme variables (--spacing, --text-*, --font-weight-*, --leading-*, --tracking-*,
+   --radius-*, --shadow-*), with values tuned to a dense dashboard UI. Use the token, never the raw value.
+   Spacing is one base: any padding, margin or gap is a multiple of it, in steps of 0.5 (2px):
+     padding: calc(var(--spacing) * 2.5) calc(var(--spacing) * 4);   10px 16px
+   Hairlines (1px) and layout sizes (widths, heights, offsets over 64px) stay as plain px.
+   The earlier names (--ink, --sunken, --t-3, --s-4, --r-2 …) still work: see "older names" at the end. */
+
+/* ---------- the face ---------- */
+@font-face { font-family: "InterVariable"; src: url("../assets/fonts/InterVariable.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+
+/* ---------- spacing ---------- */
+:root { --spacing: 4px; }
+
+/* ---------- type ----------
+   Inter throughout. Weight ranks things more than size does.
+     --text-2xs 11   counts, tiny badges
+     --text-xs  12   labels, column heads, meta
+     --text-sm  13   body, buttons, fields, the sidebar
+     --text-base 14  page titles, section headings, row titles
+     --text-lg  16   card and dialog headings
+     --text-xl  20   big headings (empty states)
+     --text-2xl 24   big numbers
+     --text-3xl 32   hero numbers */
+:root {
+  --text-2xs: 11px; --text-xs: 12px; --text-sm: 13px; --text-base: 14px;
+  --text-lg: 16px; --text-xl: 20px; --text-2xl: 24px; --text-3xl: 32px;
+
+  --font-weight-normal: 400;     /* body, meta */
+  --font-weight-medium: 550;     /* buttons, fields, row titles, labels */
+  --font-weight-semibold: 600;   /* titles, headings, figures */
+  --font-weight-bold: 700;       /* letter marks only */
+
+  --leading-none: 1;             /* one-line controls */
+  --leading-tight: 1.2;          /* headings, figures */
+  --leading-snug: 1.35;          /* titles, short text */
+  --leading-normal: 1.5;         /* body */
+  --leading-relaxed: 1.6;        /* long reading text */
+
+  --tracking-tighter: -0.03em;   /* big figures */
+  --tracking-tight: -0.02em;     /* headings */
+  --tracking-snug: -0.01em;      /* titles */
+  --tracking-normal: 0;
+  --tracking-wide: .02em;
+  --tracking-wider: .05em;       /* small caps labels */
+
+  --inter: "InterVariable", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  --ff: normal;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+/* ---------- radius ----------
+   6 at the small control size (28px), 8 for buttons, fields and rows, 12 for cards and menus, 16 for big panels,
+   20 for the page card. Circles stay 50%. */
+:root {
+  --radius-xs: 2px; --radius-sm: 4px; --radius-md: 6px; --radius-lg: 8px;
+  --radius-xl: 12px; --radius-2xl: 16px; --radius-3xl: 20px; --radius-full: 9999px;
+}
+
+/* ---------- colour primitives ----------
+   Tailwind-style scales, 50 the lightest step; only the steps in use. The greys are warm. Build tokens from these;
+   use the colour tokens below on a page. */
+:root {
+  --white: #FFFFFF; --black: #000000;
+  --gray-25: #FAFAF8; --gray-50: #F8F8F6; --gray-100: #F4F4F1; --gray-150: #EBEBE7; --gray-200: #E6E6E2;
+  --gray-600: #6E6E6E; --gray-650: #575757; --gray-850: #272727; --gray-950: #141414;
+  --cyan-400: #5EF0FF; --cyan-700: #008BA3; --cyan-800: #007C8A;
+  --green-50: #E3F4EC; --green-700: #0F7A53;
+  --amber-100: #FBF0DD; --amber-800: #8F5600;
+  --red-50: #FCEAE7; --red-700: #B3301E;
+}
+
+/* ---------- colour, light ----------
+   A colour at an alpha is color-mix(in srgb, var(--primitive) n%, transparent). */
+:root {
+  color-scheme: light;
+  --frame: var(--gray-50);    /* the warm grey frame round the page card */
+  --bg: var(--white);         /* the page card */
+  --surface: var(--gray-50);  /* a set-apart area: stat tiles, segmented controls */
+  --quiet: var(--gray-100);   /* a quiet fill: soft grey cards, skeleton wells */
+  --tile: var(--gray-200);    /* skeleton bars, a switch's track */
+  --raise: var(--white);      /* menus and popovers */
+  --hover: var(--gray-25);    /* a row under the pointer */
+  --sec-bg: var(--white);     /* the secondary button's white */
+  --fg: var(--gray-950); --fg-2: var(--gray-850); --muted: var(--gray-650); --faint: var(--gray-600);
+  --line: color-mix(in srgb, var(--black) 26%, transparent);       /* a strong line: a ring on hover or picked */
+  --line-soft: color-mix(in srgb, var(--black) 8%, transparent);   /* hairlines, the current row's fill */
+  --ring: color-mix(in srgb, var(--black) 5%, transparent);        /* the faintest ring */
+  --accent: var(--cyan-400); --accent-ink: var(--cyan-800); --accent-soft: color-mix(in srgb, var(--cyan-800) 10%, transparent);
+  --focus: var(--cyan-800);
+  --inv-bg: var(--gray-950); --inv-bg-hi: var(--gray-850); --inv-fg: var(--white);   /* the primary button, a pressed switch */
+  --ok: var(--green-700); --ok-soft: var(--green-50);
+  --warn: var(--amber-800); --warn-soft: var(--amber-100);
+  --bad: var(--red-700); --bad-soft: var(--red-50);
+  --scrim: color-mix(in srgb, var(--gray-950) 38%, transparent);
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --gutter: 32px; --content-max: 1040px;
+}
+
+/* ---------- shadows ----------
+   Elevation, each a hairline ring plus a lift:
+     --shadow-xs          panels on a page: lists, tables, cards
+     --shadow-sm          secondary buttons, the chosen segment
+     --shadow-sm-hover    the same, hovered
+     --shadow-md          the page card in the warm grey frame
+     --shadow-lg          menus, popovers
+   Hairlines drawn as inset shadows take no room; stack them with commas: box-shadow: var(--inset-rule-bottom), … */
+:root {
+  --shadow-xs: 0 0 0 1px color-mix(in srgb, var(--fg) 10%, transparent), 0 1px 1px rgba(0,0,0,.03), 0 2px 6px -2px rgba(0,0,0,.06);
+  --shadow-sm: 0 0 0 1px color-mix(in srgb, var(--fg) 14%, transparent), 0 1px 1px rgba(0,0,0,.06), 0 2px 4px -2px rgba(0,0,0,.08);
+  --shadow-sm-hover: 0 0 0 1px color-mix(in srgb, var(--fg) 24%, transparent), 0 1px 1px rgba(0,0,0,.08), 0 2px 4px -2px rgba(0,0,0,.1);
+  --shadow-md: 0 0 0 1px var(--ring), 0 1px 2px rgba(0,0,0,.05), 0 12px 32px -16px rgba(0,0,0,.16);
+  --shadow-lg: 0 0 0 1px rgba(0,0,0,.06), 0 24px 60px -20px rgba(0,0,0,.35);
+  --shadow-primary: inset 0 1px 0 color-mix(in srgb, var(--white) 14%, transparent), 0 1px 1px color-mix(in srgb, var(--black) 12%, transparent), 0 2px 5px color-mix(in srgb, var(--black) 8%, transparent);
+  --inset-ring: inset 0 0 0 1px var(--line-soft);
+  --inset-ring-strong: inset 0 0 0 1px var(--line);
+  --inset-ring-focus: inset 0 0 0 2px var(--focus);
+  --inset-rule-top: inset 0 1px 0 var(--line-soft);
+  --inset-rule-bottom: inset 0 -1px 0 var(--line-soft);
+  --inset-rule-left: inset 1px 0 0 var(--line-soft);
+  --inset-rule-right: inset -1px 0 0 var(--line-soft);
+}
+
+/* ---------- colour, dark ----------
+   The same roles a step apart on warm near-blacks: the frame darkest, the page card a step up, the accent the bright
+   cyan, the primary button light on dark. Rings turn white; lifts get deeper so they still read. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --frame: #121211; --bg: #1B1B1A; --surface: #232321; --quiet: #222220; --tile: #30302D; --raise: #242422; --hover: #20201F; --sec-bg: #2A2A28;
+    --fg: #F2F2F0; --fg-2: #D9D9D5; --muted: #A6A6A0; --faint: #85857F;
+    --line: color-mix(in srgb, var(--white) 24%, transparent); --line-soft: color-mix(in srgb, var(--white) 9%, transparent); --ring: color-mix(in srgb, var(--white) 6%, transparent);
+    --accent: var(--cyan-400); --accent-ink: var(--cyan-400); --accent-soft: color-mix(in srgb, var(--cyan-400) 12%, transparent); --focus: var(--cyan-400);
+    --inv-bg: #F2F2F0; --inv-bg-hi: var(--white); --inv-fg: var(--gray-950);
+    --ok: #4FCB8F; --ok-soft: color-mix(in srgb, #4FCB8F 14%, transparent);
+    --warn: #E2A33B; --warn-soft: color-mix(in srgb, #E2A33B 14%, transparent);
+    --bad: #F07A66; --bad-soft: color-mix(in srgb, #F07A66 14%, transparent);
+    --scrim: color-mix(in srgb, var(--black) 55%, transparent);
+    --shadow-xs: 0 0 0 1px color-mix(in srgb, var(--fg) 10%, transparent), 0 1px 1px rgba(0,0,0,.2), 0 2px 6px -2px rgba(0,0,0,.3);
+    --shadow-sm: 0 0 0 1px color-mix(in srgb, var(--fg) 12%, transparent), 0 1px 1px rgba(0,0,0,.25), 0 2px 4px -2px rgba(0,0,0,.3);
+    --shadow-sm-hover: 0 0 0 1px color-mix(in srgb, var(--fg) 22%, transparent), 0 1px 1px rgba(0,0,0,.3), 0 2px 4px -2px rgba(0,0,0,.35);
+    --shadow-md: 0 0 0 1px var(--ring), 0 1px 2px rgba(0,0,0,.3), 0 12px 32px -16px rgba(0,0,0,.6);
+    --shadow-lg: 0 0 0 1px color-mix(in srgb, var(--white) 9%, transparent), 0 24px 60px -20px rgba(0,0,0,.7);
+    --shadow-primary: inset 0 1px 0 color-mix(in srgb, var(--white) 30%, transparent), 0 1px 1px rgba(0,0,0,.3), 0 2px 5px rgba(0,0,0,.25);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --frame: #121211; --bg: #1B1B1A; --surface: #232321; --quiet: #222220; --tile: #30302D; --raise: #242422; --hover: #20201F; --sec-bg: #2A2A28;
+  --fg: #F2F2F0; --fg-2: #D9D9D5; --muted: #A6A6A0; --faint: #85857F;
+  --line: color-mix(in srgb, var(--white) 24%, transparent); --line-soft: color-mix(in srgb, var(--white) 9%, transparent); --ring: color-mix(in srgb, var(--white) 6%, transparent);
+  --accent: var(--cyan-400); --accent-ink: var(--cyan-400); --accent-soft: color-mix(in srgb, var(--cyan-400) 12%, transparent); --focus: var(--cyan-400);
+  --inv-bg: #F2F2F0; --inv-bg-hi: var(--white); --inv-fg: var(--gray-950);
+  --ok: #4FCB8F; --ok-soft: color-mix(in srgb, #4FCB8F 14%, transparent);
+  --warn: #E2A33B; --warn-soft: color-mix(in srgb, #E2A33B 14%, transparent);
+  --bad: #F07A66; --bad-soft: color-mix(in srgb, #F07A66 14%, transparent);
+  --scrim: color-mix(in srgb, var(--black) 55%, transparent);
+  --shadow-xs: 0 0 0 1px color-mix(in srgb, var(--fg) 10%, transparent), 0 1px 1px rgba(0,0,0,.2), 0 2px 6px -2px rgba(0,0,0,.3);
+  --shadow-sm: 0 0 0 1px color-mix(in srgb, var(--fg) 12%, transparent), 0 1px 1px rgba(0,0,0,.25), 0 2px 4px -2px rgba(0,0,0,.3);
+  --shadow-sm-hover: 0 0 0 1px color-mix(in srgb, var(--fg) 22%, transparent), 0 1px 1px rgba(0,0,0,.3), 0 2px 4px -2px rgba(0,0,0,.35);
+  --shadow-md: 0 0 0 1px var(--ring), 0 1px 2px rgba(0,0,0,.3), 0 12px 32px -16px rgba(0,0,0,.6);
+  --shadow-lg: 0 0 0 1px color-mix(in srgb, var(--white) 9%, transparent), 0 24px 60px -20px rgba(0,0,0,.7);
+  --shadow-primary: inset 0 1px 0 color-mix(in srgb, var(--white) 30%, transparent), 0 1px 1px rgba(0,0,0,.3), 0 2px 5px rgba(0,0,0,.25);
+}
+
+/* ---------- older names ----------
+   The scaffold's first token names, kept as aliases so anything written with them still works. New CSS uses the names
+   above. (--bg, --surface, --line, --accent and --accent-soft kept their names; --line is now the strong line, the
+   hairline is --line-soft.) */
+:root {
+  --sunken: var(--quiet); --ink: var(--fg); --ink-2: var(--muted); --ink-3: var(--faint); --line-2: var(--line);
+  --inv: var(--inv-bg); --inv-ink: var(--inv-fg);
+  --font: var(--inter);
+  --t-1: var(--text-2xs); --t-2: var(--text-xs); --t-3: var(--text-sm); --t-4: var(--text-lg); --t-5: var(--text-xl); --t-6: var(--text-2xl); --t-7: var(--text-3xl);
+  --s-1: calc(var(--spacing) * 1); --s-2: calc(var(--spacing) * 2); --s-3: calc(var(--spacing) * 3); --s-4: calc(var(--spacing) * 4);
+  --s-5: calc(var(--spacing) * 6); --s-6: calc(var(--spacing) * 8); --s-7: calc(var(--spacing) * 12); --s-8: calc(var(--spacing) * 16);
+  --r-1: var(--radius-sm); --r-2: var(--radius-md); --r-3: var(--radius-xl);
+}

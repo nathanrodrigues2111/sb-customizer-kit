@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SB HTML Kit</title>
+<script>
+/* The app lives in app/. Forward there with the query and #hash, so /#library, /#<screen id> and /?project=<name>
+   keep working, on tools/serve.ts and on any plain static host. */
+location.replace('app/' + location.search + location.hash);
+</script>
+</head>
+<body>
+<p><a href="app/">Open the screen library</a></p>
+</body>
+</html>

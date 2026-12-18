@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pagination · SB HTML Kit</title>
+<link rel="stylesheet" href="../styles/tokens.css">
+<link rel="stylesheet" href="../styles/components.css">
+<link rel="stylesheet" href="../styles/kit.css">
+</head>
+<body class="sb-root kit">
+
+<main class="kit-page">
+<header class="kit-head"><p class="kit-eyebrow">Component</p><h1>Pagination</h1><p>Real links (works with WordPress paged URLs). The current page has aria-current; Previous and Next turn off at the ends.</p></header>
+<section class="kit-sec" aria-labelledby="s0"><h2 id="s0"><span class="kit-num">01</span>States</h2>
+<div class="kit-board"><div class="kit-grid" style="--kit-min:360px">
+<div class="kit-cell"><div class="kit-show kit-show--block"><nav class="sb-pagination" aria-label="Feeds pages" style="width:100%"><span>Page 1 of 5</span><ul><li><a class="sb-page" href="#" aria-disabled="true" aria-label="Previous page">&lsaquo;</a></li><li><a class="sb-page" href="#" aria-current="page">1</a></li><li><a class="sb-page" href="#">2</a></li><li><a class="sb-page" href="#">3</a></li><li><a class="sb-page" href="#">4</a></li><li><a class="sb-page" href="#">5</a></li><li><a class="sb-page" href="#" aria-label="Next page">&rsaquo;</a></li></ul></nav></div><span class="kit-label">first page</span></div>
+<div class="kit-cell"><div class="kit-show kit-show--block"><nav class="sb-pagination" aria-label="Feeds pages" style="width:100%"><span>Page 3 of 5</span><ul><li><a class="sb-page" href="#" aria-label="Previous page">&lsaquo;</a></li><li><a class="sb-page" href="#">1</a></li><li><a class="sb-page" href="#">2</a></li><li><a class="sb-page" href="#" aria-current="page">3</a></li><li><a class="sb-page is-hover" href="#">4</a></li><li><a class="sb-page" href="#">5</a></li><li><a class="sb-page" href="#" aria-label="Next page">&rsaquo;</a></li></ul></nav></div><span class="kit-label">middle, hover on 4</span></div>
+<div class="kit-cell"><div class="kit-show kit-show--block"><nav class="sb-pagination" aria-label="Feeds pages" style="width:100%"><span>Page 5 of 5</span><ul><li><a class="sb-page" href="#" aria-label="Previous page">&lsaquo;</a></li><li><a class="sb-page" href="#">1</a></li><li><a class="sb-page" href="#">2</a></li><li><a class="sb-page" href="#">3</a></li><li><a class="sb-page" href="#">4</a></li><li><a class="sb-page" href="#" aria-current="page">5</a></li><li><a class="sb-page" href="#" aria-disabled="true" aria-label="Next page">&rsaquo;</a></li></ul></nav></div><span class="kit-label">last page</span></div>
+<div class="kit-cell"><div class="kit-show kit-show--block"><nav class="sb-pagination" aria-label="Feeds pages" style="width:100%"><span>Page 2 of 5</span><ul><li><a class="sb-page" href="#" aria-label="Previous page">&lsaquo;</a></li><li><a class="sb-page" href="#">1</a></li><li><a class="sb-page" href="#" aria-current="page">2</a></li><li><a class="sb-page is-focus" href="#">3</a></li><li><a class="sb-page" href="#">4</a></li><li><a class="sb-page" href="#">5</a></li><li><a class="sb-page" href="#" aria-label="Next page">&rsaquo;</a></li></ul></nav></div><span class="kit-label">focus</span></div>
+</div></div>
+</section>
+<section class="kit-sec" aria-labelledby="s1"><h2 id="s1"><span class="kit-num">02</span>HTML <span class="kit-desc">Copy and paste. Needs tokens.css and components.css.</span></h2>
+<div class="kit-stack"><details class="kit-code" open><summary>Pagination</summary><pre><code>&lt;nav class="sb-pagination" aria-label="Feeds pages"&gt;
+  &lt;span&gt;Page 1 of 5&lt;/span&gt;
+  &lt;ul&gt;
+    &lt;li&gt;&lt;a class="sb-page" href="#" aria-disabled="true" aria-label="Previous page"&gt;&amp;lsaquo;&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a class="sb-page" href="?paged=1" aria-current="page"&gt;1&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a class="sb-page" href="?paged=2"&gt;2&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a class="sb-page" href="?paged=2" aria-label="Next page"&gt;&amp;rsaquo;&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/nav&gt;</code></pre></details></div>
+</section>
+</main>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Settings and licence · SB HTML Kit</title>
+<link rel="stylesheet" href="../styles/tokens.css">
+<link rel="stylesheet" href="../styles/components.css">
+<link rel="stylesheet" href="../styles/kit.css">
+</head>
+<body class="sb-root kit">
+<span class="kit-target" id="expired"></span>
+<div class="sb-layout kit-frame">
+<nav class="sb-sidenav" aria-label="Smash Balloon"><div class="sb-sidenav__brand"><span class="sb-badge sb-badge--pro" aria-hidden="true">SB</span>Instagram Feed</div><ul class="sb-sidenav__group"><li><a class="sb-sidenav__link" href="#">All Feeds</a></li><li><a class="sb-sidenav__link" href="#" aria-current="page">Settings</a></li><li><a class="sb-sidenav__link" href="#">Analytics<span class="sb-badge sb-badge--pro">Pro</span></a></li><li><a class="sb-sidenav__link" href="#">About</a></li></ul><div><div class="sb-sidenav__heading">Help</div><ul class="sb-sidenav__group"><li><a class="sb-sidenav__link" href="#">Support</a></li><li><a class="sb-sidenav__link" href="#">Docs</a></li></ul></div></nav>
+<main class="sb-layout__main" style="max-width:880px">
+  <div class="sb-page-head"><h1>Settings</h1></div>
+  <div class="sb-tabs"><div class="sb-tabs__list" role="radiogroup" aria-label="Settings sections"><label class="sb-tab"><input type="radio" name="st" checked>General</label><label class="sb-tab"><input type="radio" name="st">Feeds</label><label class="sb-tab"><input type="radio" name="st">Advanced</label></div>
+  <div class="sb-tabs__panel"><div style="display:grid;gap:20px">
+    <div class="sb-card">
+      <div class="sb-card__header"><div><h2 class="sb-card__title">License Key</h2><p class="sb-card__desc">Activate to get updates and Pro features.</p></div><span class="sb-badge sb-badge--success sb-badge--dot" data-when="default">Active</span><span class="sb-badge sb-badge--error sb-badge--dot" data-when="expired">Expired</span></div>
+      <div class="sb-card__body">
+        <div class="sb-notice sb-notice--error" role="alert" data-when="expired"><div class="sb-notice__body"><strong class="sb-notice__title">Your license expired on 1 December 2026</strong><p>Feeds keep working, but updates and support stop. <a href="#">Renew now</a></p></div></div>
+        <div class="sb-field"><label class="sb-label" for="lk">License key</label>
+          <div style="display:flex;gap:8px;flex-wrap:wrap"><input id="lk" class="sb-input" style="flex:1 1 220px;width:auto" value="sb-4f9a-xxxx-xxxx-21c7" aria-describedby="lkh"><button type="button" class="sb-btn" data-when="default">Deactivate</button><button type="button" class="sb-btn sb-btn--primary" data-when="expired">Renew license</button></div>
+          <p class="sb-help" id="lkh" data-when="default">Pro Plus plan, renews on 14 March 2027.</p>
+        </div>
+      </div>
+    </div>
+    <div class="sb-card">
+      <div class="sb-card__header"><h2 class="sb-card__title">General</h2></div>
+      <div class="sb-card__body">
+        <div class="sb-field sb-field--row"><label class="sb-label" for="cz40">Load JavaScript in the header</label><input id="cz40" type="checkbox" role="switch" class="sb-switch" style="justify-self:end"></div>
+        <div class="sb-field sb-field--row"><label class="sb-label" for="cz41">Usage tracking</label><input id="cz41" type="checkbox" role="switch" class="sb-switch" style="justify-self:end" checked></div>
+        <div class="sb-field sb-field--row"><label class="sb-label" for="cz42">Cache time</label><select id="cz42" class="sb-select sb-select--sm" aria-describedby="cz42h"><option>1 hour</option><option>6 hours</option><option>12 hours</option><option>1 day</option></select><p class="sb-help" id="cz42h">How often new posts are fetched.</p></div>
+        <div class="sb-field sb-field--row"><span class="sb-label" style="display:flex;gap:6px;align-items:center">Preserve settings on uninstall <span class="sb-tip"><button type="button" class="sb-tip__trigger" aria-describedby="pt">?</button><span class="sb-tip__bubble" role="tooltip" id="pt">Keeps feeds and settings if you remove the plugin.</span></span></span><input type="checkbox" role="switch" class="sb-switch" style="justify-self:end" aria-label="Preserve settings on uninstall"></div>
+      </div>
+      <div class="sb-card__footer"><button type="button" class="sb-btn">Reset</button><button type="button" class="sb-btn sb-btn--primary">Save changes</button></div>
+    </div>
+  </div></div>
+  <div class="sb-tabs__panel"><div class="sb-card"><div class="sb-empty"><div class="sb-empty__icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 2v10M2 7h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div><h3 class="sb-empty__title">No feeds yet</h3><p class="sb-empty__text">Create your first feed to show posts on your site.</p><button type="button" class="sb-btn sb-btn--primary"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 2v10M2 7h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Add New</button></div></div></div>
+  <div class="sb-tabs__panel"><div class="sb-notice sb-notice--info" role="status"><div class="sb-notice__body"><strong class="sb-notice__title">Advanced settings</strong><p>Only change these if support asks you to.</p></div></div></div>
+  </div>
+</main>
+</div>
+</body>
+</html>

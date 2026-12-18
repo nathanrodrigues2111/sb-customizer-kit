@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkbox · SB HTML Kit</title>
+<link rel="stylesheet" href="../styles/tokens.css">
+<link rel="stylesheet" href="../styles/components.css">
+<link rel="stylesheet" href="../styles/kit.css">
+</head>
+<body class="sb-root kit">
+
+<main class="kit-page">
+<header class="kit-head"><p class="kit-eyebrow">Component</p><h1>Checkbox</h1><p>Native checkbox tinted with accent-color. Wrap it in its label so the whole line is clickable.</p></header>
+<section class="kit-sec" aria-labelledby="s0"><h2 id="s0"><span class="kit-num">01</span>States</h2>
+<div class="kit-board"><div class="kit-grid" style="--kit-min:200px">
+<div class="kit-cell"><div class="kit-show"><label class="sb-check"><input type="checkbox" name="checkbox16"> Show header</label></div><span class="kit-label">unchecked</span></div>
+<div class="kit-cell"><div class="kit-show"><label class="sb-check"><input type="checkbox" name="checkbox17" checked> Show header</label></div><span class="kit-label">checked</span></div>
+<div class="kit-cell"><div class="kit-show"><label class="sb-check"><input type="checkbox" name="checkbox18" class="is-focus"> Show header</label></div><span class="kit-label">focus</span></div>
+<div class="kit-cell"><div class="kit-show"><label class="sb-check"><input type="checkbox" name="checkbox19" disabled> Show header</label></div><span class="kit-label">disabled</span></div>
+<div class="kit-cell"><div class="kit-show"><label class="sb-check"><input type="checkbox" name="checkbox20" disabled checked> Show header</label></div><span class="kit-label">disabled + checked</span></div>
+<div class="kit-cell"><div class="kit-show"><div class="sb-field"><label class="sb-check"><input type="checkbox" aria-invalid="true" aria-describedby="cbe"> I agree to the terms</label><p class="sb-error" id="cbe">Required to continue.</p></div></div><span class="kit-label">error</span></div>
+</div></div>
+</section>
+<section class="kit-sec" aria-labelledby="s1"><h2 id="s1"><span class="kit-num">02</span>Group</h2>
+<div class="kit-board"><div class="kit-grid" style="--kit-min:200px">
+<div class="kit-cell"><div class="kit-show"><fieldset class="sb-check-group"><legend>Show in post</legend><label class="sb-check"><input type="checkbox" checked> Caption</label><label class="sb-check"><input type="checkbox" checked> Likes</label><label class="sb-check"><input type="checkbox"> Comments</label></fieldset></div><span class="kit-label">fieldset</span></div>
+</div></div>
+</section>
+<section class="kit-sec" aria-labelledby="s2"><h2 id="s2"><span class="kit-num">03</span>HTML <span class="kit-desc">Copy and paste. Needs tokens.css and components.css.</span></h2>
+<div class="kit-stack"><details class="kit-code" open><summary>Checkbox</summary><pre><code>&lt;label class="sb-check"&gt;&lt;input type="checkbox" checked&gt; Show header&lt;/label&gt;
+
+&lt;fieldset class="sb-check-group"&gt;
+  &lt;legend&gt;Show in post&lt;/legend&gt;
+  &lt;label class="sb-check"&gt;&lt;input type="checkbox" checked&gt; Caption&lt;/label&gt;
+  &lt;label class="sb-check"&gt;&lt;input type="checkbox"&gt; Comments&lt;/label&gt;
+&lt;/fieldset&gt;</code></pre></details></div>
+</section>
+</main>
+</body>
+</html>
