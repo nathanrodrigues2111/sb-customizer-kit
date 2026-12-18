@@ -1126,3 +1126,13 @@
 [data-skin="facebook-v5"] .cff-fb-type-el[data-force=focus] { outline: 2px solid var(--sb-color-focus-ring, #2271b1); outline-offset: 2px; }
 [data-skin="facebook-v5"] .sbfb-modal.sbfb-modal--inline { position: relative; inset: auto; z-index: auto; display: flex; justify-content: center; padding: 24px 16px; width: auto; height: auto; }
 [data-skin="facebook-v5"] .sbfb-modal--inline .cff-fb-popup-inside.cff-fb-popup-inside { position: relative; inset: auto; left: 0; top: 0; margin: 0; transform: none; max-height: none; width: 1080px; max-width: 100%; }
+/* the kernel's aria-checked looks, keyed off react-aria's attributes (a Switch's label, a Radio) */
+[data-skin="facebook-v5"] [data-selected] > .sbf-switch { background: var(--sbf-control-accent); }
+[data-skin="facebook-v5"] [data-selected] > .sbf-switch .sbf-switch__knob { transform: translateX(var(--sbf-control-knob-travel)); }
+[data-skin="facebook-v5"] .sbf-control--switch > .sbf-control__main { cursor: pointer; }
+[data-skin="facebook-v5"] [data-focus-visible] > .sbf-switch { outline: 2px solid var(--sbf-control-accent); outline-offset: 2px; }
+[data-skin="facebook-v5"] .sbf-segmented__item[data-selected] { background: var(--sbf-control-segment-active-bg); border: 1px solid var(--sbf-control-accent); border-radius: 0; }
+[data-skin="facebook-v5"] .sbf-segmented__item[data-selected] .sbf-segmented__deco { background: var(--sb-color-white); border: 6px solid var(--sbf-control-accent); }
+[data-skin="facebook-v5"] .sbfb-date-range__side .sbf-segmented__item[data-selected] { background: #fff; color: #2a65db; border: 0; border-radius: 4px; }
+[data-skin="facebook-v5"] .sbf-infotip__tip--rac, [data-skin="facebook-v5"] .sbfb-tip__content--rac { position: absolute; transform: none; }
+[data-skin="facebook-v5"] .sbf-input[data-force=focus] { border: 1px solid var(--sbf-control-input-focus-border); }
