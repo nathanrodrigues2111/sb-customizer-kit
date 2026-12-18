@@ -7,36 +7,25 @@
 <link rel="stylesheet" href="../styles/tokens.css">
 <link rel="stylesheet" href="../styles/kit.css">
 <link rel="stylesheet" href="../styles/threads.css">
+<script type="module" src="../lib/threads/toggle.js"></script>
 </head>
 <body class="sb-root kit">
 
 <main class="kit-page">
-<header class="kit-head"><p class="kit-eyebrow">Threads customizer</p><h1>Toggle</h1><p>Schema type toggle (Enable Header, Enable, Navigation Arrows, Open media in a lightbox, Show replies): the kit's Toggle, a 36 x 20 switch, accent blue when on. In a panel it is a plain row (no disclosure) with the switch at the end.</p></header>
+<header class="kit-head"><p class="kit-eyebrow">Threads customizer</p><h1>Toggle</h1><p>Schema type toggle (Open media in a lightbox, Show replies): the kit&#x27;s Toggle on a react-aria Switch. A 36 x 20 track, accent blue when on, the label and help at the start. In a panel it is a plain row with the switch at the end (see sidebar-control-row.html).</p></header>
 <section class="kit-sec" aria-labelledby="h0"><h2 id="h0"><span class="kit-num">00</span>States</h2>
-<div class="kit-board"><div class="kit-grid" style="--kit-min:300px">
-<div class="kit-cell"><div class="kit-show kit-show--block sb-th"><div style="max-width:335px"><div class="sb-th-toggle"><span class="sb-th-toggle__text"><span class="sb-th-toggle__label" id="t33-l">Enable Header</span></span><input type="checkbox" role="switch" class="sb-th-switch" aria-labelledby="t33-l"></div></div></div><span class="kit-label">off</span></div>
-<div class="kit-cell"><div class="kit-show kit-show--block sb-th"><div style="max-width:335px"><div class="sb-th-toggle"><span class="sb-th-toggle__text"><span class="sb-th-toggle__label" id="t34-l">Enable Header</span></span><input type="checkbox" role="switch" class="sb-th-switch" checked aria-labelledby="t34-l"></div></div></div><span class="kit-label">on (changed)</span></div>
-<div class="kit-cell"><div class="kit-show kit-show--block sb-th"><div style="max-width:335px"><div class="sb-th-toggle"><span class="sb-th-toggle__text"><span class="sb-th-toggle__label" id="t35-l">Enable Header</span></span><input type="checkbox" role="switch" class="sb-th-switch is-focus" checked aria-labelledby="t35-l"></div></div></div><span class="kit-label">focus</span></div>
-<div class="kit-cell"><div class="kit-show kit-show--block sb-th"><div style="max-width:335px"><div class="sb-th-toggle"><span class="sb-th-toggle__text"><span class="sb-th-toggle__label" id="t36-l">Show replies</span><span class="sb-th-toggle__desc" id="t36-d">Visitors can open the replies under each post.</span></span><input type="checkbox" role="switch" class="sb-th-switch" aria-labelledby="t36-l" aria-describedby="t36-d"></div></div></div><span class="kit-label">with help</span></div>
-<div class="kit-cell"><div class="kit-show kit-show--block sb-th"><div style="max-width:335px"><div class="sb-th-toggle"><span class="sb-th-toggle__text"><span class="sb-th-toggle__label" id="t37-l">Navigation Arrows</span></span><input type="checkbox" role="switch" class="sb-th-switch" disabled aria-labelledby="t37-l"></div></div></div><span class="kit-label">disabled</span></div>
-<div class="kit-cell"><div class="kit-show kit-show--block sb-th"><div style="max-width:335px"><div class="sb-th-section" style="padding-block:12px"><div class="sb-th-rows"><div class="sb-th-prow"><span class="sb-th-prow__text"><span class="sb-th-prow__label">Enable</span></span><span><input type="checkbox" role="switch" class="sb-th-switch" checked aria-label="Enable"></span></div></div></div></div></div><span class="kit-label">panel row, on</span></div>
-<div class="kit-cell"><div class="kit-show kit-show--block sb-th"><div style="max-width:335px"><div class="sb-th-section" style="padding-block:12px"><div class="sb-th-rows"><div class="sb-th-prow"><span class="sb-th-prow__text"><span class="sb-th-prow__label">Enable Header</span></span><span><input type="checkbox" role="switch" class="sb-th-switch" aria-label="Enable Header"></span></div></div></div></div></div><span class="kit-label">panel row, off</span></div>
-<div class="kit-cell"><div class="kit-show kit-show--block sb-th"><div style="max-width:335px"><div class="sb-th-section" style="padding-block:12px"><div class="sb-th-rows"><button type="button" class="sb-th-prow sb-th-prow--locked" aria-label="Open media in a lightbox (Basic plan)"><span class="sb-th-prow__text"><span class="sb-th-prow__label">Open media in a lightbox</span></span><span class="sb-th-lock"><svg class="sb-th-ico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Basic</span></button></div></div></div></div><span class="kit-label">Basic-locked row (Lightbox)</span></div>
-</div></div>
+<div class="kit-board"><div class="kit-grid" id="states" style="--kit-min:300px"></div></div>
 </section>
-<section class="kit-sec" aria-labelledby="h1"><h2 id="h1"><span class="kit-num">01</span>HTML <span class="kit-desc">Copy and paste inside an element with class="sb-th". Needs threads.css only.</span></h2>
-<div class="kit-stack"><details class="kit-code" open><summary>Toggle</summary><pre><code>&lt;div class="sb-th-toggle"&gt;
-&lt;span class="sb-th-toggle__text"&gt;
-&lt;span class="sb-th-toggle__label" id="t40-l"&gt;Enable Header&lt;/span&gt;
-&lt;/span&gt;
-&lt;input type="checkbox" role="switch" class="sb-th-switch" checked aria-labelledby="t40-l"&gt;
-&lt;/div&gt;</code></pre></details><details class="kit-code" open><summary>Panel row</summary><pre><code>&lt;div class="sb-th-prow"&gt;
-&lt;span class="sb-th-prow__text"&gt;
-&lt;span class="sb-th-prow__label"&gt;Enable&lt;/span&gt;
-&lt;/span&gt;
-&lt;span&gt;
-&lt;input type="checkbox" role="switch" class="sb-th-switch" checked aria-label="Enable"&gt;
-&lt;/span&gt;
+<section class="kit-sec" aria-labelledby="h1"><h2 id="h1"><span class="kit-num">01</span>TSX <span class="kit-desc">react-aria-components Switch. Needs threads.css, inside an element with class="sb-th".</span></h2>
+<div class="kit-stack"><details class="kit-code" open><summary>Toggle</summary><pre><code>import { Toggle } from &quot;src/threads/Toggle&quot;;
+
+&lt;div className=&quot;sb-th&quot;&gt;
+  &lt;Toggle
+    label=&quot;Show replies&quot;
+    description=&quot;Visitors can open the replies under each post.&quot;
+    isSelected={replies}
+    onChange={setReplies}
+  /&gt;
 &lt;/div&gt;</code></pre></details></div>
 </section>
 </main>

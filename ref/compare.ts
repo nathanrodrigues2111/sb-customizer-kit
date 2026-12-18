@@ -5,6 +5,7 @@
 // "default" cell and compared with the kit's forced "hover" and "focus" cells. Writes ref.png and kit.png.
 import { chromium, type Page } from "playwright";
 import { join } from "node:path";
+import { existsSync, readFileSync } from "node:fs";
 
 const [plugin, page, outDir = join(import.meta.dir, "out", plugin)] = process.argv.slice(2);
 const KIT = process.env.KIT_URL || "http://localhost:4321";
@@ -18,6 +19,14 @@ const PARTS: Record<string, string> = {
   option: "[role=option]",
   selected: "[role=option][aria-selected=true]",
 };
+// Optional per-page parts, ref/<plugin>/<page>.parts.json: extra or replaced selectors. "_trigger" is what hover, focus
+// and open act on (default: the trigger part); a part set to "" is dropped.
+const extra = join(import.meta.dir, plugin, `${page}.parts.json`);
+if (existsSync(extra)) for (const [k, v] of Object.entries(JSON.parse(readFileSync(extra, "utf8")) as Record<string, string>)) {
+  if (v) PARTS[k] = v; else delete PARTS[k];
+}
+const TRIGGER = PARTS._trigger ?? PARTS.trigger ?? "button", FOCUS = PARTS._focus ?? TRIGGER;
+delete PARTS._trigger; delete PARTS._focus;
 const PROPS = ["width", "height", "font-family", "font-size", "font-weight", "line-height", "color", "background-color",
   "background-image", "padding-top", "padding-right", "padding-bottom", "padding-left", "border-top-width",
   "border-top-style", "border-top-color", "border-radius", "box-shadow", "outline-style", "outline-width", "outline-color", "opacity", "y"];
@@ -64,6 +73,7 @@ function diff(state: string, a: any, b: any) {
       const nx = parseFloat(x), ny = parseFloat(y);
       if (/px$/.test(x) && /px$/.test(y) && !/ /.test(x + y) && Math.abs(nx - ny) <= Math.max(1, Math.abs(nx) * 0.01)) continue;
       if (k === "font-family" && x.split(",")[0] === y.split(",")[0]) continue;
+      if (k === "border-radius" && nx >= 9999 && ny >= 9999) continue; // fully round: Tailwind's calc(infinity) vs 9999px
       console.log(`${state} ${part} ${k}: ref ${x} | kit ${y}`);
     }
   }
@@ -81,14 +91,14 @@ await kit.screenshot({ path: join(outDir, "kit.png"), fullPage: true });
 
 const states = await ref.$$eval("[data-state]", (els) => els.map((e) => e.getAttribute("data-state")!));
 for (const s of states) if (s !== "open") diff(s, await measure(ref, s), await measure(kit, s));
-const trig = `[data-state="default"] ${PARTS.trigger}`;
+const trig = `[data-state="default"] ${TRIGGER}`;
 await ref.hover(trig); await ref.waitForTimeout(250);
 diff("hover", await measure(ref, "default"), await measure(kit, "hover"));
-await ref.mouse.move(0, 0); await ref.keyboard.press("Tab"); await ref.waitForTimeout(250);
+await ref.mouse.move(0, 0); await ref.keyboard.press("Tab"); await ref.focus(`[data-state="default"] ${FOCUS}`); await ref.waitForTimeout(250);
 diff("focus", await measure(ref, "default"), await measure(kit, "focus"));
 // Open last: the reference opens for real (a modal popover would block the hovers above).
 if (states.includes("open")) {
-  await ref.mouse.move(0, 0); await ref.click(`[data-state="open"] ${PARTS.trigger}`); await ref.waitForTimeout(400);
+  await ref.mouse.move(0, 0); await ref.click(`[data-state="open"] ${TRIGGER}`); await ref.waitForTimeout(400);
   await ref.mouse.move(0, 0);
   diff("open", await measure(ref, "open"), await measure(kit, "open"));
   await ref.screenshot({ path: join(outDir, "ref-open.png"), fullPage: true });

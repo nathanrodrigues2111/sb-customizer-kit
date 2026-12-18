@@ -1,0 +1,1 @@
+{"label": "span[id$='-label'], span[id$='-l']", "trigger": "", "value": "", "icon": "", "track": "label span:is(.sb-th-switch, .sbf\\:h-5)", "text": "span:is([id$='-desc'], [id$='-d'])", "_trigger": "label", "_focus": "input"}

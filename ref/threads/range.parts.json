@@ -1,0 +1,1 @@
+{"label": "label", "trigger": "", "icon": "", "value": ":is(output, .sbf\\:tabular-nums)", "track": ":is(input[type=range], .sb-th-slider__bar)", "_trigger": "input[type=range]"}

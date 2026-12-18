@@ -1,0 +1,1 @@
+{"label": ":is(.sb-th-label, div > span.sbf\\:text-sm)", "trigger": "", "value": "", "icon": "label svg", "row": "label", "box": "label > :first-child:not([style])", "box2": "label:not([data-selected]) > :first-child:not([style])", "text": "p", "_trigger": "label", "_focus": "input"}

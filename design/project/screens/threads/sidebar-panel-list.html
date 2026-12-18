@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sidebar: panel list · SB HTML Kit</title>
+<link rel="stylesheet" href="../styles/tokens.css">
+<link rel="stylesheet" href="../styles/kit.css">
+<link rel="stylesheet" href="../styles/threads.css">
+<script type="module" src="../lib/threads/sidebar-panel-list.js"></script>
+</head>
+<body class="sb-root kit">
+
+<main class="kit-page">
+<header class="kit-head"><p class="kit-eyebrow">Threads customizer</p><h1>Sidebar: panel list</h1><p>The sidebar&#x27;s top level (SchemaForm drilldown TabRow): 52px rows with a 17px icon, the label in 14px semibold ink, a plan badge on a gated panel and a chevron that nudges right on hover. The Settings list pins Clear Feed Cache at the bottom.</p></header>
+<section class="kit-sec" aria-labelledby="h0"><h2 id="h0"><span class="kit-num">00</span>States</h2>
+<div class="kit-board"><div class="kit-grid" id="states" style="--kit-min:400px"></div></div>
+</section>
+<section class="kit-sec" aria-labelledby="h1"><h2 id="h1"><span class="kit-num">01</span>TSX <span class="kit-desc">react-aria-components Button per row, ToggleButton for the Sections eye. Needs threads.css, inside an element with class="sb-th".</span></h2>
+<div class="kit-stack"><details class="kit-code" open><summary>Panel list</summary><pre><code>import { PanelList, SidebarFooter, SidebarFrame } from &quot;src/threads/Sidebar&quot;;
+import { Button } from &quot;src/threads/Button&quot;;
+import { Refresh } from &quot;src/threads/icons&quot;;
+
+&lt;div className=&quot;sb-th&quot;&gt;
+  &lt;SidebarFrame&gt;
+    &lt;PanelList
+      tabs={[
+        { id: &quot;sources&quot;, label: &quot;Sources&quot;, icon: &quot;link&quot; },
+        { id: &quot;sort&quot;, label: &quot;Sort&quot;, icon: &quot;sort&quot; },
+        { id: &quot;filters&quot;, label: &quot;Filters&quot;, icon: &quot;filter&quot;, plan: &quot;Plus&quot; },
+      ]}
+      onOpen={openPanel}
+    /&gt;
+    &lt;SidebarFooter&gt;
+      &lt;Button variant=&quot;secondary&quot; block icon={&lt;Refresh /&gt;} loading={clearing} onPress={clearCache}&gt;Clear Feed Cache&lt;/Button&gt;
+    &lt;/SidebarFooter&gt;
+  &lt;/SidebarFrame&gt;
+&lt;/div&gt;</code></pre></details></div>
+</section>
+</main>
+</body>
+</html>

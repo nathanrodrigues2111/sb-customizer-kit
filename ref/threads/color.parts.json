@@ -1,0 +1,1 @@
+{"label": "label", "swatch": "button > :first-child", "value": "button > span:last-child", "icon": "", "preset": "[data-trigger] :is(button[title], [role=option])", "hex": "[data-trigger] input:not([type=color])", "reset": "[data-trigger] :is(button[title=Reset], .sb-th-colorpop__reset)", "option": "", "selected": "", "_trigger": "button"}

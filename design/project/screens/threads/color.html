@@ -7,87 +7,20 @@
 <link rel="stylesheet" href="../styles/tokens.css">
 <link rel="stylesheet" href="../styles/kit.css">
 <link rel="stylesheet" href="../styles/threads.css">
+<script type="module" src="../lib/threads/color.js"></script>
 </head>
 <body class="sb-root kit">
 
 <main class="kit-page">
-<header class="kit-head"><p class="kit-eyebrow">Threads customizer</p><h1>Color</h1><p>Schema type color (Background, Text, Secondary Text, Border, Header Color, Load More colors): the kit's ColorInput. A gray pill with a 28px swatch and the hex in mono caps; it opens ten presets, a native picker, a hex field and Reset. Empty shows a checker swatch and Default.</p></header>
+<header class="kit-head"><p class="kit-eyebrow">Threads customizer</p><h1>Color</h1><p>Schema type color: the kit&#x27;s ColorInput. A gray pill with a 28px swatch and the hex in mono caps; it opens ten presets, a native picker, a hex field and Reset. Unset shows a checker swatch and Default.</p></header>
 <section class="kit-sec" aria-labelledby="h0"><h2 id="h0"><span class="kit-num">00</span>States</h2>
-<div class="kit-board"><div class="kit-grid" style="--kit-min:300px">
-<div class="kit-cell"><div class="kit-show kit-show--block sb-th"><div style="max-width:335px"><div class="sb-th-field"><label class="sb-th-label" for="t51">Border</label><button type="button" id="t51" class="sb-th-color"><span class="sb-th-swatch"></span><span class="sb-th-color__hex">Default</span></button></div></div></div><span class="kit-label">empty (Default)</span></div>
-<div class="kit-cell"><div class="kit-show kit-show--block sb-th"><div style="max-width:335px"><div class="sb-th-field"><label class="sb-th-label" for="t52">Background</label><button type="button" id="t52" class="sb-th-color"><span class="sb-th-swatch" style="--c:#0096cc"></span><span class="sb-th-color__hex">#0096cc</span></button></div></div></div><span class="kit-label">set (changed)</span></div>
-<div class="kit-cell"><div class="kit-show kit-show--block sb-th"><div style="max-width:335px"><div class="sb-th-field"><label class="sb-th-label" for="t53">Background</label><button type="button" id="t53" class="sb-th-color is-hover"><span class="sb-th-swatch" style="--c:#0096cc"></span><span class="sb-th-color__hex">#0096cc</span></button></div></div></div><span class="kit-label">hover</span></div>
-<div class="kit-cell"><div class="kit-show kit-show--block sb-th"><div style="max-width:335px"><div class="sb-th-field"><label class="sb-th-label" for="t54">Background</label><button type="button" id="t54" class="sb-th-color is-focus"><span class="sb-th-swatch" style="--c:#0096cc"></span><span class="sb-th-color__hex">#0096cc</span></button></div></div></div><span class="kit-label">focus</span></div>
-<div class="kit-cell"><div class="kit-show kit-show--block sb-th"><div style="max-width:335px"><div class="sb-th-field"><label class="sb-th-label" for="t55">Header Color</label><button type="button" id="t55" class="sb-th-color" disabled><span class="sb-th-swatch" style="--c:#141b38"></span><span class="sb-th-color__hex">#141b38</span></button></div></div></div><span class="kit-label">disabled</span></div>
-<div class="kit-cell"><div class="kit-show kit-show--block sb-th"><div style="max-width:335px"><div class="sb-th-field"><label class="sb-th-label" for="t56">Text</label><button type="button" id="t56" class="sb-th-color"><span class="sb-th-swatch" style="--c:#141b38"></span><span class="sb-th-color__hex">#141b38</span></button><div class="sb-th-popover sb-th-colorpop" role="dialog" aria-label="Text"><div class="sb-th-colorpop__grid"><button type="button" class="sb-th-colorpop__preset" aria-label="#141b38" title="#141b38" aria-pressed="true"><span class="sb-th-swatch" style="--c:#141b38"></span></button><button type="button" class="sb-th-colorpop__preset" aria-label="#3c434a" title="#3c434a" aria-pressed="false"><span class="sb-th-swatch" style="--c:#3c434a"></span></button><button type="button" class="sb-th-colorpop__preset" aria-label="#6b7280" title="#6b7280" aria-pressed="false"><span class="sb-th-swatch" style="--c:#6b7280"></span></button><button type="button" class="sb-th-colorpop__preset" aria-label="#ffffff" title="#ffffff" aria-pressed="false"><span class="sb-th-swatch" style="--c:#ffffff"></span></button><button type="button" class="sb-th-colorpop__preset" aria-label="#0068a0" title="#0068a0" aria-pressed="false"><span class="sb-th-swatch" style="--c:#0068a0"></span></button><button type="button" class="sb-th-colorpop__preset" aria-label="#0096cc" title="#0096cc" aria-pressed="false"><span class="sb-th-swatch" style="--c:#0096cc"></span></button><button type="button" class="sb-th-colorpop__preset" aria-label="#fe544f" title="#fe544f" aria-pressed="false"><span class="sb-th-swatch" style="--c:#fe544f"></span></button><button type="button" class="sb-th-colorpop__preset" aria-label="#e0592a" title="#e0592a" aria-pressed="false"><span class="sb-th-swatch" style="--c:#e0592a"></span></button><button type="button" class="sb-th-colorpop__preset" aria-label="#f0b100" title="#f0b100" aria-pressed="false"><span class="sb-th-swatch" style="--c:#f0b100"></span></button><button type="button" class="sb-th-colorpop__preset" aria-label="#009966" title="#009966" aria-pressed="false"><span class="sb-th-swatch" style="--c:#009966"></span></button></div><div class="sb-th-colorpop__row"><span class="sb-th-colorpop__native"><input type="color" aria-label="Custom color" value="#141b38"></span><input type="text" class="sb-th-colorpop__hex" value="#141b38" placeholder="#000000" spellcheck="false" aria-label="Hex value"><button type="button" class="sb-th-colorpop__reset" title="Reset">Reset</button></div></div></div></div></div><span class="kit-label">open</span></div>
-</div></div>
+<div class="kit-board"><div class="kit-grid" id="states" style="--kit-min:300px"></div></div>
 </section>
-<section class="kit-sec" aria-labelledby="h1"><h2 id="h1"><span class="kit-num">01</span>HTML <span class="kit-desc">Copy and paste inside an element with class="sb-th". Needs threads.css only.</span></h2>
-<div class="kit-stack"><details class="kit-code" open><summary>Color</summary><pre><code>&lt;div class="sb-th-field"&gt;
-&lt;label class="sb-th-label" for="t57"&gt;Background&lt;/label&gt;
-&lt;button type="button" id="t57" class="sb-th-color"&gt;
-&lt;span class="sb-th-swatch" style="--c:#0096cc"&gt;
-&lt;/span&gt;
-&lt;span class="sb-th-color__hex"&gt;#0096cc&lt;/span&gt;
-&lt;/button&gt;
-&lt;/div&gt;</code></pre></details><details class="kit-code" open><summary>Color, open</summary><pre><code>&lt;div class="sb-th-field"&gt;
-&lt;label class="sb-th-label" for="t58"&gt;Text&lt;/label&gt;
-&lt;button type="button" id="t58" class="sb-th-color"&gt;
-&lt;span class="sb-th-swatch" style="--c:#141b38"&gt;
-&lt;/span&gt;
-&lt;span class="sb-th-color__hex"&gt;#141b38&lt;/span&gt;
-&lt;/button&gt;
-&lt;div class="sb-th-popover sb-th-colorpop" role="dialog" aria-label="Text"&gt;
-&lt;div class="sb-th-colorpop__grid"&gt;
-&lt;button type="button" class="sb-th-colorpop__preset" aria-label="#141b38" title="#141b38" aria-pressed="true"&gt;
-&lt;span class="sb-th-swatch" style="--c:#141b38"&gt;
-&lt;/span&gt;
-&lt;/button&gt;
-&lt;button type="button" class="sb-th-colorpop__preset" aria-label="#3c434a" title="#3c434a" aria-pressed="false"&gt;
-&lt;span class="sb-th-swatch" style="--c:#3c434a"&gt;
-&lt;/span&gt;
-&lt;/button&gt;
-&lt;button type="button" class="sb-th-colorpop__preset" aria-label="#6b7280" title="#6b7280" aria-pressed="false"&gt;
-&lt;span class="sb-th-swatch" style="--c:#6b7280"&gt;
-&lt;/span&gt;
-&lt;/button&gt;
-&lt;button type="button" class="sb-th-colorpop__preset" aria-label="#ffffff" title="#ffffff" aria-pressed="false"&gt;
-&lt;span class="sb-th-swatch" style="--c:#ffffff"&gt;
-&lt;/span&gt;
-&lt;/button&gt;
-&lt;button type="button" class="sb-th-colorpop__preset" aria-label="#0068a0" title="#0068a0" aria-pressed="false"&gt;
-&lt;span class="sb-th-swatch" style="--c:#0068a0"&gt;
-&lt;/span&gt;
-&lt;/button&gt;
-&lt;button type="button" class="sb-th-colorpop__preset" aria-label="#0096cc" title="#0096cc" aria-pressed="false"&gt;
-&lt;span class="sb-th-swatch" style="--c:#0096cc"&gt;
-&lt;/span&gt;
-&lt;/button&gt;
-&lt;button type="button" class="sb-th-colorpop__preset" aria-label="#fe544f" title="#fe544f" aria-pressed="false"&gt;
-&lt;span class="sb-th-swatch" style="--c:#fe544f"&gt;
-&lt;/span&gt;
-&lt;/button&gt;
-&lt;button type="button" class="sb-th-colorpop__preset" aria-label="#e0592a" title="#e0592a" aria-pressed="false"&gt;
-&lt;span class="sb-th-swatch" style="--c:#e0592a"&gt;
-&lt;/span&gt;
-&lt;/button&gt;
-&lt;button type="button" class="sb-th-colorpop__preset" aria-label="#f0b100" title="#f0b100" aria-pressed="false"&gt;
-&lt;span class="sb-th-swatch" style="--c:#f0b100"&gt;
-&lt;/span&gt;
-&lt;/button&gt;
-&lt;button type="button" class="sb-th-colorpop__preset" aria-label="#009966" title="#009966" aria-pressed="false"&gt;
-&lt;span class="sb-th-swatch" style="--c:#009966"&gt;
-&lt;/span&gt;
-&lt;/button&gt;
-&lt;/div&gt;
-&lt;div class="sb-th-colorpop__row"&gt;
-&lt;span class="sb-th-colorpop__native"&gt;
-&lt;input type="color" aria-label="Custom color" value="#141b38"&gt;
-&lt;/span&gt;
-&lt;input type="text" class="sb-th-colorpop__hex" value="#141b38" placeholder="#000000" spellcheck="false" aria-label="Hex value"&gt;
-&lt;button type="button" class="sb-th-colorpop__reset" title="Reset"&gt;Reset&lt;/button&gt;
-&lt;/div&gt;
-&lt;/div&gt;
+<section class="kit-sec" aria-labelledby="h1"><h2 id="h1"><span class="kit-num">01</span>TSX <span class="kit-desc">react-aria-components DialogTrigger, Popover, Dialog, ColorSwatchPicker, ColorSwatch, ColorField. Needs threads.css, inside an element with class="sb-th".</span></h2>
+<div class="kit-stack"><details class="kit-code" open><summary>Color</summary><pre><code>import { Color } from &quot;src/threads/Color&quot;;
+
+&lt;div className=&quot;sb-th&quot;&gt;
+  &lt;Color label=&quot;Background&quot; value={background} onChange={setBackground} /&gt;
 &lt;/div&gt;</code></pre></details></div>
 </section>
 </main>

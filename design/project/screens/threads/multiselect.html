@@ -7,41 +7,30 @@
 <link rel="stylesheet" href="../styles/tokens.css">
 <link rel="stylesheet" href="../styles/kit.css">
 <link rel="stylesheet" href="../styles/threads.css">
+<script type="module" src="../lib/threads/multiselect.js"></script>
 </head>
 <body class="sb-root kit">
 
 <main class="kit-page">
-<header class="kit-head"><p class="kit-eyebrow">Threads customizer</p><h1>Multiselect</h1><p>Schema type multiselect (Visible Elements, Show posts from): checkbox rows from the kit's Checkbox, 18px box, 4px corners, ink fill with a white check when on. In a panel the row shows "7 selected".</p></header>
+<header class="kit-head"><p class="kit-eyebrow">Threads customizer</p><h1>Multiselect</h1><p>Schema type multiselect (Visible Elements): SchemaForm&#x27;s MultiSelect, checkbox rows from the kit&#x27;s solid Checkbox on a react-aria CheckboxGroup. 18px box, 4px corners, accent fill with a white check when on. In a panel the row shows &quot;7 selected&quot;.</p></header>
 <section class="kit-sec" aria-labelledby="h0"><h2 id="h0"><span class="kit-num">00</span>States</h2>
-<div class="kit-board"><div class="kit-grid" style="--kit-min:300px">
-<div class="kit-cell"><div class="kit-show kit-show--block sb-th"><div style="max-width:335px"><fieldset class="sb-th-checks"><legend class="sb-th-label" style="margin-bottom:6px">Visible Elements</legend><div class="sb-th-checks__list"><label class="sb-th-check"><input type="checkbox" checked>Author avatar</label><label class="sb-th-check"><input type="checkbox" checked>Author name</label><label class="sb-th-check"><input type="checkbox" checked>Date</label><label class="sb-th-check"><input type="checkbox" checked>Post text</label><label class="sb-th-check"><input type="checkbox" checked>Media (image, video, polls, reposts)</label><label class="sb-th-check"><input type="checkbox" checked>Likes, comments &amp; views</label><label class="sb-th-check"><input type="checkbox" checked>'View on Threads' link</label></div></fieldset></div></div><span class="kit-label">all on</span></div>
-<div class="kit-cell"><div class="kit-show kit-show--block sb-th"><div style="max-width:335px"><fieldset class="sb-th-checks"><legend class="sb-th-label" style="margin-bottom:6px">Visible Elements</legend><div class="sb-th-checks__list"><label class="sb-th-check"><input type="checkbox" checked>Author avatar</label><label class="sb-th-check"><input type="checkbox" checked>Author name</label><label class="sb-th-check"><input type="checkbox">Date</label><label class="sb-th-check"><input type="checkbox" checked>Post text</label><label class="sb-th-check"><input type="checkbox" checked>Media (image, video, polls, reposts)</label><label class="sb-th-check"><input type="checkbox">Likes, comments &amp; views</label><label class="sb-th-check"><input type="checkbox" checked>'View on Threads' link</label></div></fieldset></div></div><span class="kit-label">changed</span></div>
-<div class="kit-cell"><div class="kit-show kit-show--block sb-th"><div style="max-width:335px"><fieldset class="sb-th-checks"><legend class="sb-th-label" style="margin-bottom:6px">Visible Elements</legend><div class="sb-th-checks__list"><label class="sb-th-check"><input type="checkbox" checked class="is-focus">Author avatar</label><label class="sb-th-check"><input type="checkbox" checked>Author name</label><label class="sb-th-check"><input type="checkbox" checked>Date</label><label class="sb-th-check"><input type="checkbox" checked>Post text</label><label class="sb-th-check"><input type="checkbox" checked>Media (image, video, polls, reposts)</label><label class="sb-th-check"><input type="checkbox" checked>Likes, comments &amp; views</label><label class="sb-th-check"><input type="checkbox" checked>'View on Threads' link</label></div></fieldset></div></div><span class="kit-label">focus (first box)</span></div>
-<div class="kit-cell"><div class="kit-show kit-show--block sb-th"><div style="max-width:335px"><fieldset class="sb-th-checks" aria-describedby="t70-d"><legend class="sb-th-label" style="margin-bottom:6px">Show posts from</legend><div class="sb-th-checks__list"><label class="sb-th-check"><input type="checkbox" aria-invalid="true">sbinsta2026 (threads)</label><label class="sb-th-check"><input type="checkbox" aria-invalid="true">smashballoon (threads)</label></div><p class="sb-th-error" id="t70-d">Pick at least one account.</p></fieldset></div></div><span class="kit-label">error</span></div>
-<div class="kit-cell"><div class="kit-show kit-show--block sb-th"><div style="max-width:335px"><fieldset class="sb-th-checks"><legend class="sb-th-label" style="margin-bottom:6px">Show posts from</legend><div class="sb-th-checks__list"><label class="sb-th-check"><input type="checkbox" checked disabled>sbinsta2026 (threads)</label><label class="sb-th-check"><input type="checkbox" disabled>smashballoon (threads)</label></div></fieldset></div></div><span class="kit-label">disabled</span></div>
-<div class="kit-cell"><div class="kit-show kit-show--block sb-th"><div style="max-width:335px"><div class="sb-th-checks"><span class="sb-th-label">Show posts from</span><p class="sb-th-empty">Nothing to choose from yet.</p></div></div></div><span class="kit-label">nothing to choose</span></div>
-</div></div>
+<div class="kit-board"><div class="kit-grid" id="states" style="--kit-min:300px"></div></div>
 </section>
-<section class="kit-sec" aria-labelledby="h1"><h2 id="h1"><span class="kit-num">01</span>HTML <span class="kit-desc">Copy and paste inside an element with class="sb-th". Needs threads.css only.</span></h2>
-<div class="kit-stack"><details class="kit-code" open><summary>Multiselect</summary><pre><code>&lt;fieldset class="sb-th-checks"&gt;
-&lt;legend class="sb-th-label" style="margin-bottom:6px"&gt;Visible Elements&lt;/legend&gt;
-&lt;div class="sb-th-checks__list"&gt;
-&lt;label class="sb-th-check"&gt;
-&lt;input type="checkbox" checked&gt;Author avatar&lt;/label&gt;
-&lt;label class="sb-th-check"&gt;
-&lt;input type="checkbox" checked&gt;Author name&lt;/label&gt;
-&lt;label class="sb-th-check"&gt;
-&lt;input type="checkbox" checked&gt;Date&lt;/label&gt;
-&lt;label class="sb-th-check"&gt;
-&lt;input type="checkbox" checked&gt;Post text&lt;/label&gt;
-&lt;label class="sb-th-check"&gt;
-&lt;input type="checkbox" checked&gt;Media (image, video, polls, reposts)&lt;/label&gt;
-&lt;label class="sb-th-check"&gt;
-&lt;input type="checkbox" checked&gt;Likes, comments &amp;amp; views&lt;/label&gt;
-&lt;label class="sb-th-check"&gt;
-&lt;input type="checkbox" checked&gt;'View on Threads' link&lt;/label&gt;
-&lt;/div&gt;
-&lt;/fieldset&gt;</code></pre></details></div>
+<section class="kit-sec" aria-labelledby="h1"><h2 id="h1"><span class="kit-num">01</span>TSX <span class="kit-desc">react-aria-components CheckboxGroup and Checkbox. Needs threads.css, inside an element with class="sb-th".</span></h2>
+<div class="kit-stack"><details class="kit-code" open><summary>Multiselect</summary><pre><code>import { Multiselect } from &quot;src/threads/Multiselect&quot;;
+
+&lt;div className=&quot;sb-th&quot;&gt;
+  &lt;Multiselect
+    label=&quot;Visible Elements&quot;
+    options={[
+      { id: &quot;avatar&quot;, label: &quot;Author avatar&quot; },
+      { id: &quot;name&quot;, label: &quot;Author name&quot; },
+      { id: &quot;date&quot;, label: &quot;Date&quot; },
+    ]}
+    value={elements}
+    onChange={setElements}
+  /&gt;
+&lt;/div&gt;</code></pre></details></div>
 </section>
 </main>
 </body>

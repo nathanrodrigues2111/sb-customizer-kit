@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radio cards · SB HTML Kit</title>
+<link rel="stylesheet" href="../styles/tokens.css">
+<link rel="stylesheet" href="../styles/kit.css">
+<link rel="stylesheet" href="../styles/threads.css">
+<script type="module" src="../lib/threads/radio-cards.js"></script>
+</head>
+<body class="sb-root kit">
+
+<main class="kit-page">
+<header class="kit-head"><p class="kit-eyebrow">Threads customizer</p><h1>Radio cards</h1><p>Schema type radio-image (Feed Layout, Card Style): the kit&#x27;s RadioImage on a react-aria RadioGroup. Stacked full-width cards, 6px corners, a radio dot, the option icon, and a plan badge on locked options (Masonry and Carousel need Basic).</p></header>
+<section class="kit-sec" aria-labelledby="h0"><h2 id="h0"><span class="kit-num">00</span>States</h2>
+<div class="kit-board"><div class="kit-grid" id="states" style="--kit-min:300px"></div></div>
+</section>
+<section class="kit-sec" aria-labelledby="h1"><h2 id="h1"><span class="kit-num">01</span>TSX <span class="kit-desc">react-aria-components RadioGroup and Radio. Needs threads.css, inside an element with class="sb-th".</span></h2>
+<div class="kit-stack"><details class="kit-code" open><summary>Radio cards</summary><pre><code>import { RadioCards } from &quot;src/threads/RadioCards&quot;;
+
+&lt;div className=&quot;sb-th&quot;&gt;
+  &lt;RadioCards
+    label=&quot;Feed Layout&quot;
+    options={[
+      { id: &quot;list&quot;, label: &quot;List&quot;, icon: &quot;list&quot; },
+      { id: &quot;grid&quot;, label: &quot;Grid&quot;, icon: &quot;grid&quot; },
+      { id: &quot;masonry&quot;, label: &quot;Masonry&quot;, icon: &quot;columns&quot;, plan: &quot;Basic&quot; },
+    ]}
+    value={layout}
+    onChange={setLayout}
+  /&gt;
+&lt;/div&gt;</code></pre></details></div>
+</section>
+</main>
+</body>
+</html>
