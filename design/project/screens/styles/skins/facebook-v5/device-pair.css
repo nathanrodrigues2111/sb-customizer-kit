@@ -3,6 +3,6 @@
 [data-skin="facebook-v5"] .sb-device { display: flex; align-items: center; }
 [data-skin="facebook-v5"] .sb-device__icon { display: flex; flex: none; align-items: center; justify-content: center; width: 16px; height: 16px; margin-inline-end: 10px; line-height: 0; }
 [data-skin="facebook-v5"] .sb-device__icon svg { display: block; max-width: 100%; height: 100%; fill: var(--sb-cz-ink); }
-[data-skin="facebook-v5"] .sb-device .sb-field { flex: 1; min-width: 0; margin: 0; }
+[data-skin="facebook-v5"] .sb-device :is(.sb-field, .sb-locked) { flex: 1; min-width: 0; margin: 0; }
 [data-skin="facebook-v5"] .sb-device .sb-field__main { flex-direction: row; align-items: center; }
 [data-skin="facebook-v5"] .sb-device .sb-field__main > * { width: 50%; }

@@ -1,0 +1,19 @@
+/* Facebook v5 skin: the sidebar section list and a section's header (custom-facebook-feed-pro 7c63c53d5
+   customizer/Sidebar.tsx, components/Editor.css: sb-customizer-sidebar-sec-el, -header, sbfb-sidebar__back). Needs field.css. */
+[data-skin="facebook-v5"] .sb-sidebar { display: flex; flex-direction: column; width: 375px; max-width: 100%; background: #fff; box-shadow: 0 2px 5px rgba(60, 66, 87, .05), 0 1px 1px rgba(0, 0, 0, .05); }
+[data-skin="facebook-v5"] .sb-panellist { display: flex; flex-direction: column; }
+[data-skin="facebook-v5"] .sb-tabrow { position: relative; display: flex; align-items: center; height: 44px; padding: 0 20px; transition: background .2s ease-in-out; }
+[data-skin="facebook-v5"] .sb-tabrow:is(:hover, [data-force=hover]), [data-force=hover] .sb-tabrow:first-child { background: #f3f4f5; }
+[data-skin="facebook-v5"] .sb-tabrow__open { display: flex; flex: 1; align-items: center; height: 100%; margin: 0 -20px; padding: 0 20px; font: inherit; font-size: 14px; font-weight: 400; color: #141b38; text-align: left; background: none; border: 0; cursor: pointer; outline: 0; }
+[data-skin="facebook-v5"] .sb-tabrow__open[data-focus-visible], [data-force=focus] .sb-tabrow:first-child .sb-tabrow__open { outline: var(--sb-ring-width-2) solid var(--sb-color-focus-ring); outline-offset: calc(-1 * var(--sb-ring-width-2)); }
+[data-skin="facebook-v5"] .sb-tabrow__icon { display: flex; flex: none; align-items: center; justify-content: center; width: 30px; height: 30px; margin-right: 15px; }
+[data-skin="facebook-v5"] .sb-tabrow__icon svg { width: 20px; fill: currentColor; }
+[data-skin="facebook-v5"] .sb-tabrow__label { flex: 1; }
+[data-skin="facebook-v5"] .sb-tabrow__chev { display: flex; flex: none; margin-left: 8px; }
+[data-skin="facebook-v5"] .sb-panelhead { display: flow-root; padding: 20px; border-bottom: 1px solid #dcdde1; }
+[data-skin="facebook-v5"] .sb-panelhead__crumb { margin-bottom: 15px; }
+[data-skin="facebook-v5"] .sb-panelhead__back { display: inline-flex; gap: 8px; align-items: center; height: 20px; padding: 0; font: inherit; font-size: 10px; font-weight: 600; line-height: 160%; letter-spacing: .08em; text-transform: uppercase; color: #434960; background: none; border: 0; cursor: pointer; outline: 0; }
+[data-skin="facebook-v5"] .sb-panelhead__back:is([data-hovered], [data-force=hover]), [data-force=hover] .sb-panelhead__back { color: #141b38; text-decoration: underline; }
+[data-skin="facebook-v5"] .sb-panelhead__back[data-focus-visible], [data-force=focus] .sb-panelhead__back { outline: var(--sb-ring-width-2) solid var(--sb-color-focus-ring); outline-offset: 2px; }
+[data-skin="facebook-v5"] .sb-panelhead__title { margin: 0 0 14px; font-size: 24px; font-weight: 600; line-height: 1.2; color: #3c434a; }
+[data-skin="facebook-v5"] .sb-panelhead__desc { margin: -10px 0 0; font-size: 13px; line-height: 1.5; color: #434960; }

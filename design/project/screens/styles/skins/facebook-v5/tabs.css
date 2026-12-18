@@ -1,0 +1,9 @@
+/* Facebook v5 skin: the sidebar tabs (custom-facebook-feed-pro 7c63c53d5 customizer/Sidebar.tsx, components/Editor.css:
+   sb-customizer-sidebar-tab): two gray 56px halves, the active one ink with a 2px accent underline. Needs field.css. */
+[data-skin="facebook-v5"] .sb-paneltabs__list { display: flex; margin-bottom: 24px; }
+[data-skin="facebook-v5"] .sb-paneltab { position: relative; display: flex; align-items: center; justify-content: center; width: 50%; height: 56px; padding: 0; font-size: 14px; font-weight: 600; color: #434960; background: #f3f4f5; border-bottom: 2px solid #f3f4f5; cursor: pointer; outline: 0; box-sizing: border-box; }
+[data-skin="facebook-v5"] .sb-paneltab[data-selected] { color: #141b38; border-color: #0096cc; }
+[data-skin="facebook-v5"] .sb-paneltab:is([data-hovered], [data-force=hover]) { color: #141b38; background: #fff; }
+[data-skin="facebook-v5"] .sb-paneltab__line { display: none; }
+[data-skin="facebook-v5"] .sb-paneltab[data-focus-visible], [data-force=focus] .sb-paneltab[data-selected] { outline: var(--sb-ring-width-2) solid var(--sb-color-focus-ring); outline-offset: calc(-1 * var(--sb-ring-width-2)); }
+[data-skin="facebook-v5"] .sb-paneltabs__panel { outline: 0; }
