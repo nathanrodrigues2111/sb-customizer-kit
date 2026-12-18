@@ -1,2 +1,0 @@
-import{a,r}from"./toast-brka51gv.js";var e=a(r(),1),W=typeof document<"u"||parseInt(e.default.version,10)>=19?e.default.useInsertionEffect??e.default.useLayoutEffect:()=>{};function y(n,i,s){let[u,C]=e.useState(n||i),o=e.useRef(u),f=e.useRef(n!==void 0),c=n!==void 0;e.useEffect(()=>{let t=f.current;f.current=c},[c]);let d=c?n:u;W(()=>{o.current=d});let[,p]=e.useReducer(()=>({}),{}),E=e.useCallback((t,...R)=>{let l=typeof t==="function"?t(o.current):t;if(!Object.is(o.current,l))o.current=l,C(l),p(),s?.(l,...R)},[s]);return[d,E]}
-export{y};

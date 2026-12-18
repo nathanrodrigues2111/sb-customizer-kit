@@ -17,7 +17,7 @@ const PCell = (p: Parameters<typeof StateCell>[0]) => <StateCell {...p} classNam
 const M = (p: Partial<Parameters<typeof Multiselect>[0]>) => <Multiselect label="Visible Elements" options={opts} defaultValue={all} {...p} />;
 const P = (p: Partial<Parameters<typeof PanelCell>[0]>) => <PanelCell panel="Posts" section="Post Elements" label="Visible Elements" value="7 selected" {...p} />;
 if (T) mount("states", <>
-  <PCell label="default"><P /></PCell>
+  <PCell label="default"><P><M /></P></PCell>
   <PCell label="focus"><P open><M forced={[all[0], "focus"]} /></P></PCell>
   <PCell label="changed"><P value="4 selected" /></PCell>
   <PCell label="open"><P open><M /></P></PCell>

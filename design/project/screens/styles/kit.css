@@ -14,6 +14,7 @@ body.kit { margin: 0; font: var(--sb-font-size-sm)/var(--sb-line-height-normal) 
 .kit-desc { font-weight: var(--sb-font-weight-normal); color: var(--sb-color-fg-subtle); }
 .kit-board { background: var(--sb-color-bg-surface); border: 1px solid var(--sb-color-border-subtle); border-radius: var(--sb-radius-xl); overflow: clip; /* not a scroll container: the cells' -1px margins overflow it by 1px, and auto made focus and drags scroll the board */ }
 .kit-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--kit-min, 200px), 1fr)); }
+[data-skin="threads"] .kit-grid { grid-template-columns: repeat(auto-fill, minmax(min(var(--kit-min, 200px), 100%), 1fr)); } /* cells shrink to the board on narrow screens */
 .kit-cell { display: grid; grid-template-rows: 1fr auto; gap: var(--sb-space-3); padding: var(--sb-space-5); border-right: 1px solid var(--sb-color-border-subtle); border-bottom: 1px solid var(--sb-color-border-subtle); margin: 0 -1px -1px 0; min-width: 0; }
 .kit-show { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sb-space-3); min-height: 40px; min-width: 0; }
 .kit-show--block { display: block; }

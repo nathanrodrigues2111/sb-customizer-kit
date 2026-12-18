@@ -1,8 +1,8 @@
 /* Threads skin: multiselect (SchemaForm MultiSelect: react-aria CheckboxGroup, solid Checkbox rows). Needs field.css. */
 [data-skin="threads"] .sb-field--group > .sb-field__label { width: auto; }
 [data-skin="threads"] .sb-field__options { display: flex; flex-direction: column; }
-[data-skin="threads"] .sb-checkbox { display: flex; align-items: center; gap: 8px; padding: 8px 0; font-size: 14px; line-height: 20px; color: var(--th-gray-800); cursor: pointer; transition: all .15s; }
-[data-skin="threads"] .sb-checkbox__box { display: flex; align-items: center; justify-content: center; flex-shrink: 0; width: 18px; height: 18px; color: #fff; background: #fff; border: 1px solid var(--th-gray-300); border-radius: 4px; outline: 0 solid var(--th-focus); transition: all .15s; }
+[data-skin="threads"] .sb-checkbox { display: flex; align-items: center; gap: 8px; padding: 8px 0; font-size: 14px; line-height: 20px; color: var(--th-gray-800); cursor: pointer; transition: all .15s cubic-bezier(.4, 0, .2, 1); }
+[data-skin="threads"] .sb-checkbox__box { display: flex; align-items: center; justify-content: center; flex-shrink: 0; width: 18px; height: 18px; color: #fff; background: #fff; border: 1px solid var(--th-gray-300); border-radius: 4px; outline: 0 solid var(--th-focus); transition: all .15s cubic-bezier(.4, 0, .2, 1); }
 [data-skin="threads"] .sb-checkbox__box > .sb-ico { visibility: hidden; }
 [data-skin="threads"] .sb-checkbox[data-selected] .sb-checkbox__box { background: var(--th-accent-500); border-color: var(--th-accent-500); }
 [data-skin="threads"] .sb-checkbox[data-selected] .sb-checkbox__box > .sb-ico { visibility: visible; }

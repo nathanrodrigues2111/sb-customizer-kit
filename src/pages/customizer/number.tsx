@@ -13,7 +13,7 @@ const noop = () => {};
 const N = (p: Partial<Parameters<typeof Number>[0]>) => <Number label="Number of Posts" minValue={1} maxValue={100} defaultValue={12} {...p} />;
 const P = (p: Partial<Parameters<typeof PanelCell>[0]>) => <PanelCell label="Number of Posts" value="12" {...p} />;
 if (T) mount("states", <>
-  <PCell label="default"><P /></PCell>
+  <PCell label="default"><P><N /></P></PCell>
   <PCell label="hover" force="hover"><P open><N /></P></PCell>
   <PCell label="focus" force="focus"><P open><N /></P></PCell>
   <PCell label="changed"><P value="20" /></PCell>

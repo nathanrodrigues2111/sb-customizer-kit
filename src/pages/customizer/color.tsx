@@ -14,7 +14,7 @@ const PCell = (p: Parameters<typeof StateCell>[0]) => <StateCell {...p} classNam
 const Cc = (p: Partial<Parameters<typeof Color>[0]>) => <Color label="Background" presets={THREADS_PRESETS} {...p} />;
 const P = (p: Partial<Parameters<typeof PanelCell>[0]>) => <PanelCell panel="Color Scheme" section="Colors" label="Background" value={<ColorValue />} {...p} />;
 if (T) mount("states", <>
-  <PCell label="default"><P /></PCell>
+  <PCell label="default"><P><Cc /></P></PCell>
   <PCell label="hover" force="hover"><P open><Cc /></P></PCell>
   <PCell label="focus" force="focus"><P open><Cc /></P></PCell>
   <PCell label="changed"><P value={<ColorValue hex="#0096cc" />} /></PCell>

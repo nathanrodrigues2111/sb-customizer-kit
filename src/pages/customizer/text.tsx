@@ -14,7 +14,7 @@ const noop = () => {};
 const X = (p: Partial<Parameters<typeof Text>[0]>) => <Text label="Show posts containing" placeholder="summer, sale" {...p} />;
 const P = (p: Partial<Parameters<typeof PanelCell>[0]>) => <PanelCell panel="Filters" section="Filter Posts" label="Show posts containing" value="Not set" {...p} />;
 if (T) mount("states", <>
-  <PCell label="default"><P /></PCell>
+  <PCell label="default"><P><X /></P></PCell>
   <PCell label="hover" force="hover"><P open><X /></P></PCell>
   <PCell label="focus" force="focus"><P open><X /></P></PCell>
   <PCell label="changed"><P value="summer, sale" /></PCell>

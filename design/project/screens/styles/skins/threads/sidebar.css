@@ -5,20 +5,20 @@
 [data-skin="threads"] .sb-panellist { display: flex; flex-direction: column; }
 /* The group label sits on white under a thin rule (the row above's bottom border; -1px so the two never double). */
 [data-skin="threads"] .sb-panellist__group { margin-top: -1px; border-top: 1px solid var(--th-gray-300); padding: 20px 20px 8px; font-size: 13px; line-height: 19.5px; color: var(--th-gray-600); }
-[data-skin="threads"] .sb-tabrow { display: flex; align-items: center; gap: 10px; height: 52px; padding: 0 20px; border-bottom: 1px solid var(--th-gray-300); transition: all .15s; }
+[data-skin="threads"] .sb-tabrow { display: flex; align-items: center; gap: 10px; height: 52px; padding: 0 20px; border-bottom: 1px solid var(--th-gray-300); transition: all .15s cubic-bezier(.4, 0, .2, 1); }
 [data-skin="threads"] .sb-tabrow:hover, [data-skin="threads"] .sb-tabrow[data-force=hover], [data-skin="threads"] [data-force=hover] .sb-tabrow:first-child { background: var(--th-gray-50); }
 [data-skin="threads"] .sb-tabrow__open { display: flex; flex: 1; align-items: center; gap: 12px; min-width: 0; height: 100%; margin: 0; padding: 0; font: inherit; text-align: left; color: var(--th-gray-900); background: none; border: 0; cursor: pointer; }
 [data-skin="threads"] .sb-tabrow__open[data-focus-visible], [data-skin="threads"] [data-force=focus] .sb-tabrow:first-child .sb-tabrow__open { outline: auto 1px -webkit-focus-ring-color; }
 [data-skin="threads"] .sb-tabrow__icon { line-height: 21px; color: var(--th-ink); }
 [data-skin="threads"] .sb-tabrow__label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; line-height: 20px; font-weight: 600; color: var(--th-ink); }
-[data-skin="threads"] .sb-tabrow__chev { line-height: 21px; color: var(--th-gray-400); transition: transform .15s; }
+[data-skin="threads"] .sb-tabrow__chev { line-height: 21px; color: var(--th-gray-400); transition: transform .15s cubic-bezier(.4, 0, .2, 1); }
 [data-skin="threads"] .sb-tabrow:hover .sb-tabrow__chev, [data-skin="threads"] .sb-tabrow[data-force=hover] .sb-tabrow__chev, [data-skin="threads"] [data-force=hover] .sb-tabrow:first-child .sb-tabrow__chev { transform: translateX(2px); }
 [data-skin="threads"] .sb-tabrow.is-hidden :is(.sb-tabrow__icon, .sb-tabrow__label) { color: var(--th-gray-400); }
-[data-skin="threads"] .sb-eye { display: flex; align-items: center; margin: 0; padding: 0; color: var(--th-accent-500); background: none; border: 0; cursor: pointer; outline: 0; transition: all .15s; }
+[data-skin="threads"] .sb-eye { display: flex; align-items: center; margin: 0; padding: 0; color: var(--th-accent-500); background: none; border: 0; cursor: pointer; outline: 0; transition: all .15s cubic-bezier(.4, 0, .2, 1); }
 [data-skin="threads"] .sb-eye:not([data-selected]) { color: var(--th-gray-400); }
 [data-skin="threads"] .sb-eye[data-focus-visible], [data-skin="threads"] [data-force=focus] .sb-eye { outline: 2px solid var(--th-brand-600); outline-offset: 2px; }
 [data-skin="threads"] .sb-panelhead { padding: 16px 20px; border-bottom: 1px solid var(--th-gray-200); }
-[data-skin="threads"] .sb-panelhead__back { display: inline-flex; align-items: center; gap: 2px; margin: 0 0 6px -4px; padding: 0; font: inherit; font-size: 13px; line-height: 19.5px; color: var(--th-gray-600); background: none; border: 0; cursor: pointer; outline: 0; transition: all .15s; }
+[data-skin="threads"] .sb-panelhead__back { display: inline-flex; align-items: center; gap: 2px; margin: 0 0 6px -4px; padding: 0; font: inherit; font-size: 13px; line-height: 19.5px; color: var(--th-gray-600); background: none; border: 0; cursor: pointer; outline: 0; transition: all .15s cubic-bezier(.4, 0, .2, 1); }
 [data-skin="threads"] .sb-panelhead__back[data-hovered] { color: var(--th-brand-600); }
 [data-skin="threads"] .sb-panelhead__back[data-focus-visible] { outline: auto 1px -webkit-focus-ring-color; }
 [data-skin="threads"] .sb-panelhead__title { margin: 0; font-size: 24px; line-height: 32px; font-weight: 600; letter-spacing: -.025em; color: var(--th-gray-900); }
@@ -35,7 +35,7 @@
 
 /* Control rows (Disclosure AccordionItem: "Feed Layout   List v"; PanelRow for switches and locks) */
 [data-skin="threads"] .sb-rows { display: flex; flex-direction: column; }
-[data-skin="threads"] .sb-row { margin: 0 -20px; border-bottom: 1px solid var(--th-gray-200); transition: all .2s; }
+[data-skin="threads"] .sb-row { margin: 0 -20px; border-bottom: 1px solid var(--th-gray-200); transition: all .2s cubic-bezier(.4, 0, .2, 1); }
 [data-skin="threads"] .sb-row--last { border-bottom: 0; }
 [data-skin="threads"] .sb-row[data-expanded] { margin-block: 4px; border-bottom-width: 0; border-radius: 6px; box-shadow: 0 10px 15px -3px #0000000d, 0 4px 6px -4px #0000000d; }
 [data-skin="threads"] .sb-row--last[data-expanded] { border-top: 1px solid transparent; }
@@ -46,7 +46,7 @@
 /* Control rows draw no icon in the framework (only the panel list does). */
 [data-skin="threads"] .sb-row__name > .sb-ico, [data-skin="threads"] .sb-prow__start > .sb-ico { display: none; }
 [data-skin="threads"] .sb-row__value { display: flex; align-items: center; gap: 4px; font-size: 14px; line-height: 20px; color: var(--th-gray-500); }
-[data-skin="threads"] .sb-row__value > .sb-ico { color: var(--th-gray-500); transition: transform .2s; }
+[data-skin="threads"] .sb-row__value > .sb-ico { color: var(--th-gray-500); transition: transform .2s cubic-bezier(.4, 0, .2, 1); }
 [data-skin="threads"] .sb-row[data-expanded] .sb-row__value > .sb-ico { transform: rotate(180deg); }
 [data-skin="threads"] .sb-row__default { color: var(--th-gray-400); }
 [data-skin="threads"] .sb-row__panel { overflow: hidden; height: var(--disclosure-panel-height); transition: height .3s cubic-bezier(.4, 0, .2, 1); }
@@ -80,3 +80,7 @@
 [data-skin="threads"] .sb-row__body .sb-range__head { justify-content: flex-end; }
 [data-skin="threads"] .sb-row__value > span { display: flex; align-items: center; }
 [data-skin="threads"] .sb-panelhead__crumb { display: flex; }
+/* The open row's content fades in from blur(4px) at 95% (Disclosure.jsx motion.div, 0.25s, ease [.4, 0, .2, 1]) */
+[data-skin="threads"] .sb-row__body { transition: opacity .25s cubic-bezier(.4, 0, .2, 1), scale .25s cubic-bezier(.4, 0, .2, 1), filter .25s cubic-bezier(.4, 0, .2, 1); }
+[data-skin="threads"] .sb-row:not([data-expanded]) .sb-row__body { opacity: 0; scale: .95; filter: blur(4px); }
+@media (prefers-reduced-motion: reduce) { [data-skin="threads"] .sb-row__body, [data-skin="threads"] .sb-row__panel { transition: none; } }

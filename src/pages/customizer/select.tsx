@@ -28,7 +28,7 @@ const sortP = [{ id: "newest", label: "Newest first" }, { id: "oldest", label: "
 const S = (p: Partial<Parameters<typeof Select>[0]>) => <Select label="Display posts by" options={sortP} defaultSelectedKey="newest" {...p} />;
 const P = (p: Partial<Parameters<typeof PanelCell>[0]>) => <PanelCell label="Display posts by" value="Newest first" {...p} />;
 if (T) mount("states", <>
-  <PCell label="default"><P /></PCell>
+  <PCell label="default"><P><S /></P></PCell>
   <PCell label="hover" force="hover"><P open><S /></P></PCell>
   <PCell label="focus" force="focus"><P open><S /></P></PCell>
   <PCell label="changed"><P value="Oldest first" /></PCell>

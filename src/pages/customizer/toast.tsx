@@ -1,4 +1,6 @@
 import { useEffect, useState } from "react";
+import { flushSync } from "react-dom";
+import { UNSTABLE_ToastQueue as ToastQueue } from "react-aria-components";
 import { mount, StateCell } from "../../kit";
 import { createToastQueue, Toaster, type ToastData } from "../../base/Toast";
 import { CheckCircle, Close, Info, Warning, XCircle } from "../../base/lucide";
@@ -8,9 +10,14 @@ const skin = threads
   ? { icons: { success: <CheckCircle />, error: <XCircle />, warning: <Warning />, info: <Info /> }, closeIcon: <Close size={14} /> }
   : { dismissable: false };
 
+// Threads: a dismissed toast leaves as Toast.jsx's exit (opacity 0, scale .95, .18s easeIn), a view transition (toast.css).
+const threadsQueue = () => new ToastQueue<ToastData>({
+  wrapUpdate: (fn) => (document.startViewTransition ? document.startViewTransition(() => flushSync(fn)) : fn()),
+});
+
 // One queue per cell, filled once: each cell shows its toast pinned (no timeout).
 function One(t: ToastData) {
-  const [queue] = useState(createToastQueue);
+  const [queue] = useState(threads ? threadsQueue : createToastQueue);
   useEffect(() => { const key = queue.add(t); return () => queue.close(key); }, [queue]);
   return <Toaster queue={queue} {...skin} />;
 }

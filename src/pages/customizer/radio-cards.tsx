@@ -24,7 +24,7 @@ const PCell = (p: Parameters<typeof StateCell>[0]) => <StateCell {...p} classNam
 const RC = (p: Partial<Parameters<typeof RadioCards>[0]>) => <RadioCards label="Feed Layout" options={layouts} defaultValue="list" onLockedPick={noop} {...p} />;
 const P = (p: Partial<Parameters<typeof PanelCell>[0]>) => <PanelCell label="Feed Layout" icon="grid" value="List" {...p} />;
 if (T) mount("states", <>
-  <PCell label="default"><P /></PCell>
+  <PCell label="default"><P><RC /></P></PCell>
   <PCell label="hover"><P open><RC forced={["grid", "hover"]} /></P></PCell>
   <PCell label="focus"><P open><RC forced={["list", "focus"]} /></P></PCell>
   <PCell label="changed"><P value="Grid" /></PCell>

@@ -3,10 +3,10 @@
 [data-skin="threads"] .sb-previewbar { display: flex; align-items: center; justify-content: space-between; padding: 20px 24px 16px; background: #f0f0f1; }
 [data-skin="threads"] .sb-previewbar__title { font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--th-gray-500); }
 [data-skin="threads"] .sb-previewbar__devices { display: flex; align-items: center; gap: 2px; height: 36px; padding: 2px; background: #d1d1d6; border-radius: 6px; }
-[data-skin="threads"] .sb-previewbar__device { position: relative; display: flex; align-items: center; justify-content: center; width: 40px; height: 32px; margin: 0; padding: 0; color: var(--th-gray-600); background: none; border: 0; border-radius: 5px; cursor: pointer; outline: 0; transition: color .15s; }
+[data-skin="threads"] .sb-previewbar__device { position: relative; display: flex; align-items: center; justify-content: center; width: 40px; height: 32px; margin: 0; padding: 0; color: var(--th-gray-600); background: none; border: 0; border-radius: 5px; cursor: pointer; outline: 0; transition: color .15s cubic-bezier(.4, 0, .2, 1); }
 [data-skin="threads"] .sb-previewbar__icon { position: relative; line-height: 21px; }
 [data-skin="threads"] .sb-previewbar__device:is([data-hovered], [data-force=hover]) { color: var(--th-gray-900); }
-[data-skin="threads"] .sb-previewbar__device[data-selected] { color: var(--th-gray-900); background: #fff; box-shadow: 0 1px 1px rgba(0, 0, 0, .25); }
+[data-skin="threads"] .sb-previewbar__device[data-selected] { color: var(--th-gray-900); }
 [data-skin="threads"] .sb-previewbar__device:is([data-focus-visible], [data-force=focus]) { outline: auto 1px -webkit-focus-ring-color; }
 [data-skin="threads"] .sb-preview { position: relative; padding: 0 24px 40px; background: #f0f0f1; }
 [data-skin="threads"] .sb-preview__frame { position: relative; margin: 0 auto; padding: 32px; overflow: hidden; background: #fff; border-radius: 6px; box-shadow: 0 1px 2px rgba(0, 0, 0, .05), 0 4px 10px rgba(0, 0, 0, .04), 0 0 0 1px rgb(0 0 0 / .05); transition: max-width .3s ease; }
@@ -25,3 +25,11 @@
 [data-skin="threads"] .sb-pskel__avatar { width: 40px; height: 40px; flex-shrink: 0; background: rgb(229 231 235 / .8); border-radius: 9999px; }
 [data-skin="threads"] .sb-pskel__block { aspect-ratio: 4 / 3; background: rgb(229 231 235 / .8); border-radius: 6px; }
 @media (prefers-reduced-motion: reduce) { [data-skin="threads"] .sb-pskel, [data-skin="threads"] .sb-preview__pill::before { animation: none; } }
+/* The white thumb is one element that slides to the picked device: CustomizerLayout.jsx motion.span layoutId
+   sbf-device-thumb, spring bounce .2 over .4s (sampled from motion's spring as linear()). Buttons are 40px with 2px gaps. */
+[data-skin="threads"] .sb-previewbar__devices { position: relative; --i: 0; }
+[data-skin="threads"] .sb-previewbar__devices:has(> :nth-child(2)[data-selected]) { --i: 1; }
+[data-skin="threads"] .sb-previewbar__devices:has(> :nth-child(3)[data-selected]) { --i: 2; }
+[data-skin="threads"] .sb-previewbar__devices::before { content: ""; position: absolute; top: 2px; left: 2px; width: 40px; height: 32px; background: #fff; border-radius: 5px; box-shadow: 0 1px 1px rgba(0, 0, 0, .25); translate: calc(var(--i) * 42px) 0; transition: translate .4s linear(0, .0794, .2486, .4375, .6093, .7484, .8518, .9231, .9688, .9954, 1.0091, 1.0144, 1.015, 1.0131, 1.0104, 1.0076, 1.0051, 1.0032, 1.0018, 1.0009, 1); pointer-events: none; }
+[data-skin="threads"] .sb-previewbar__devices:not(:has([data-selected]))::before { display: none; }
+@media (prefers-reduced-motion: reduce) { [data-skin="threads"] .sb-previewbar__devices::before { transition: none; } }
