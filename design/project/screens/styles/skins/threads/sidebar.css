@@ -1,0 +1,80 @@
+/* Threads skin: the customizer sidebar (customizer/CustomizerLayout + settings/SchemaForm drilldown): panel list rows, the
+   Sections eye, a drilled panel's header, sections, accordion control rows, switch and locked rows, the Pro banner and
+   the Settings footer. Every Threads control page shows its control in one of these rows. Needs field.css. */
+[data-skin="threads"] .sb-sidebar { display: flex; flex-direction: column; width: 375px; max-width: 100%; background: #fff; box-shadow: 4px 0 14px rgb(0 0 0 / .05), 1px 0 4px rgb(0 0 0 / .1); }
+[data-skin="threads"] .sb-panellist { display: flex; flex-direction: column; }
+[data-skin="threads"] .sb-panellist__group { padding: 20px 20px 8px; font-size: 13px; line-height: 19.5px; color: var(--th-gray-600); }
+[data-skin="threads"] .sb-tabrow { display: flex; align-items: center; gap: 10px; height: 52px; padding: 0 20px; border-bottom: 1px solid var(--th-gray-300); transition: all .15s; }
+[data-skin="threads"] .sb-tabrow:hover, [data-skin="threads"] .sb-tabrow[data-force=hover], [data-skin="threads"] [data-force=hover] .sb-tabrow:first-child { background: var(--th-gray-50); }
+[data-skin="threads"] .sb-tabrow__open { display: flex; flex: 1; align-items: center; gap: 12px; min-width: 0; height: 100%; margin: 0; padding: 0; font: inherit; text-align: left; color: var(--th-gray-900); background: none; border: 0; cursor: pointer; }
+[data-skin="threads"] .sb-tabrow__open[data-focus-visible], [data-skin="threads"] [data-force=focus] .sb-tabrow:first-child .sb-tabrow__open { outline: auto 1px -webkit-focus-ring-color; }
+[data-skin="threads"] .sb-tabrow__icon { line-height: 21px; color: var(--th-ink); }
+[data-skin="threads"] .sb-tabrow__label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; line-height: 20px; font-weight: 600; color: var(--th-ink); }
+[data-skin="threads"] .sb-tabrow__chev { line-height: 21px; color: var(--th-gray-400); transition: transform .15s; }
+[data-skin="threads"] .sb-tabrow:hover .sb-tabrow__chev, [data-skin="threads"] .sb-tabrow[data-force=hover] .sb-tabrow__chev, [data-skin="threads"] [data-force=hover] .sb-tabrow:first-child .sb-tabrow__chev { transform: translateX(2px); }
+[data-skin="threads"] .sb-tabrow.is-hidden :is(.sb-tabrow__icon, .sb-tabrow__label) { color: var(--th-gray-400); }
+[data-skin="threads"] .sb-eye { display: flex; align-items: center; margin: 0; padding: 0; color: var(--th-accent-500); background: none; border: 0; cursor: pointer; outline: 0; transition: all .15s; }
+[data-skin="threads"] .sb-eye:not([data-selected]) { color: var(--th-gray-400); }
+[data-skin="threads"] .sb-eye[data-focus-visible], [data-skin="threads"] [data-force=focus] .sb-eye { outline: 2px solid var(--th-brand-600); outline-offset: 2px; }
+[data-skin="threads"] .sb-panelhead { padding: 16px 20px; border-bottom: 1px solid var(--th-gray-200); }
+[data-skin="threads"] .sb-panelhead__back { display: inline-flex; align-items: center; gap: 2px; margin: 0 0 6px -4px; padding: 0; font: inherit; font-size: 13px; line-height: 19.5px; color: var(--th-gray-600); background: none; border: 0; cursor: pointer; outline: 0; transition: all .15s; }
+[data-skin="threads"] .sb-panelhead__back[data-hovered] { color: var(--th-brand-600); }
+[data-skin="threads"] .sb-panelhead__back[data-focus-visible] { outline: auto 1px -webkit-focus-ring-color; }
+[data-skin="threads"] .sb-panelhead__title { margin: 0; font-size: 24px; line-height: 32px; font-weight: 600; letter-spacing: -.025em; color: var(--th-gray-900); }
+[data-skin="threads"] .sb-panelhead__desc { margin: 0; /* the source's m-0 wins over its mt-1 */ font-size: 12px; line-height: 1.625; color: var(--th-gray-500); }
+[data-skin="threads"] .sb-section { padding: 12px 20px; }
+[data-skin="threads"] .sb-section:first-of-type { padding-top: 20px; }
+[data-skin="threads"] .sb-section:last-of-type { padding-bottom: 20px; }
+[data-skin="threads"] .sb-section--rule { border-top: 1px solid var(--th-gray-200); }
+[data-skin="threads"] .sb-section__head { margin-bottom: 20px; }
+[data-skin="threads"] .sb-section__title { margin: 0; font-size: 16px; line-height: 24px; font-weight: 600; color: var(--th-ink); }
+[data-skin="threads"] .sb-section__desc { margin: 0; /* the source's m-0 wins over its mt-1 */ font-size: 12px; line-height: 1.625; color: var(--th-gray-500); }
+[data-skin="threads"] .sb-section__body { display: flex; flex-direction: column; gap: 20px; }
+[data-skin="threads"] .sb-sidebar__footer { flex-shrink: 0; padding: 16px; background: #fff; border-top: 1px solid var(--th-gray-200); }
+
+/* Control rows (Disclosure AccordionItem: "Feed Layout   List v"; PanelRow for switches and locks) */
+[data-skin="threads"] .sb-rows { display: flex; flex-direction: column; }
+[data-skin="threads"] .sb-row { margin: 0 -20px; border-bottom: 1px solid var(--th-gray-200); transition: all .2s; }
+[data-skin="threads"] .sb-row--last { border-bottom: 0; }
+[data-skin="threads"] .sb-row[data-expanded] { margin-block: 4px; border-bottom-width: 0; border-radius: 6px; box-shadow: 0 10px 15px -3px #0000000d, 0 4px 6px -4px #0000000d; }
+[data-skin="threads"] .sb-row--last[data-expanded] { border-top: 1px solid transparent; }
+[data-skin="threads"] .sb-row__head { display: flex; align-items: center; justify-content: space-between; width: 100%; margin: 0; padding: 12px 20px; font: inherit; color: var(--th-gray-900); background: transparent; border: 0; cursor: pointer; outline: 0; }
+/* The row trigger has no focus look: outline-none in the source (Disclosure AccordionItem). */
+[data-skin="threads"] .sb-row__name { display: flex; align-items: center; gap: 10px; }
+[data-skin="threads"] .sb-row__name > span { font-size: 14px; line-height: 20px; font-weight: 600; color: var(--th-gray-900); }
+[data-skin="threads"] .sb-row__name > .sb-ico { color: var(--th-gray-900); }
+[data-skin="threads"] .sb-row__value { display: flex; align-items: center; gap: 4px; font-size: 14px; line-height: 20px; color: var(--th-gray-500); }
+[data-skin="threads"] .sb-row__value > .sb-ico { color: var(--th-gray-500); transition: transform .2s; }
+[data-skin="threads"] .sb-row[data-expanded] .sb-row__value > .sb-ico { transform: rotate(180deg); }
+[data-skin="threads"] .sb-row__default { color: var(--th-gray-400); }
+[data-skin="threads"] .sb-row__panel { overflow: hidden; height: var(--disclosure-panel-height); transition: height .3s cubic-bezier(.4, 0, .2, 1); }
+[data-skin="threads"] .sb-row__body { padding: 0 20px 16px; }
+[data-skin="threads"] .sb-row__body > * { padding-block: 4px; }
+[data-skin="threads"] .sb-prow { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 0 -20px; padding: 12px 20px; font: inherit; text-align: left; color: inherit; background: none; border: 0; border-bottom: 1px solid var(--th-gray-200); outline: 0; }
+[data-skin="threads"] .sb-prow--last { border-bottom: 0; }
+[data-skin="threads"] button.sb-prow { width: calc(100% + 40px); cursor: pointer; }
+[data-skin="threads"] button.sb-prow[data-hovered], [data-skin="threads"] [data-force=hover] button.sb-prow { background: var(--th-gray-50); }
+[data-skin="threads"] button.sb-prow[data-focus-visible], [data-skin="threads"] [data-force=focus] button.sb-prow { outline: auto 1px -webkit-focus-ring-color; }
+[data-skin="threads"] .sb-prow__start { display: flex; align-items: center; gap: 10px; min-width: 0; }
+[data-skin="threads"] .sb-prow__start > .sb-ico { color: var(--th-gray-900); }
+[data-skin="threads"] .sb-prow__text { min-width: 0; }
+[data-skin="threads"] .sb-prow__label { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; line-height: 20px; font-weight: 600; color: var(--th-gray-900); }
+[data-skin="threads"] .sb-prow--locked .sb-prow__label { color: var(--th-gray-400); }
+[data-skin="threads"] .sb-prow__help { display: block; margin-top: 2px; font-size: 12px; line-height: 1.625; color: var(--th-gray-500); }
+[data-skin="threads"] .sb-prow__end { flex-shrink: 0; }
+[data-skin="threads"] .sb-prow__ctl { padding: 4px 0; }
+[data-skin="threads"] .sb-groupctl { display: flex; flex-direction: column; gap: 12px; padding: 4px 0; }
+[data-skin="threads"] .sb-groupctl > .sb-field__label { font-weight: 500; color: var(--th-gray-700); }
+[data-skin="threads"] .sb-groupctl__kids { display: flex; flex-direction: column; gap: 16px; padding-left: 12px; }
+
+[data-skin="threads"] .sb-probanner { display: flex; align-items: center; gap: 10px; margin: 16px 20px 0; padding: 12px 14px; background: var(--th-brand-50); border-radius: 6px; }
+[data-skin="threads"] .sb-probanner__lock { line-height: 21px; color: var(--th-brand-600); }
+[data-skin="threads"] .sb-probanner__text { flex: 1; font-size: 13px; color: var(--th-ink); }
+[data-skin="threads"] .sb-probanner__go { padding: 0; font-size: 13px; font-weight: 600; color: var(--th-brand-600); text-decoration: underline; background: none; border: 0; cursor: pointer; }
+[data-skin="threads"] .sb-probanner__go[data-hovered], [data-skin="threads"] [data-force=hover] .sb-probanner__go { color: var(--th-brand-700); }
+[data-skin="threads"] .sb-probanner__go[data-focus-visible], [data-skin="threads"] [data-force=focus] .sb-probanner__go { outline: auto 1px -webkit-focus-ring-color; }
+[data-skin="threads"] .sb-row__swatch { display: inline-block; width: 16px; height: 16px; border-radius: 9999px; box-shadow: inset 0 0 0 1px rgb(0 0 0 / .15); }
+/* In an open row the field drops its own label (the row is the label); the range chip keeps to the right. */
+[data-skin="threads"] .sb-row__body .sb-field__label { display: none; }
+[data-skin="threads"] .sb-row__body .sb-range__head { justify-content: flex-end; }
+[data-skin="threads"] .sb-row__value > span { display: flex; align-items: center; }

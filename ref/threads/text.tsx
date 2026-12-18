@@ -1,12 +1,16 @@
-// The real TextInput in the kit page's states.
+// The real Threads text as the customizer shows it (SchemaForm drilldown row, open onto TextInput).
 import { Cell, render } from "./_ref";
-// @ts-ignore plain JSX source
-import { TextInput } from "./../.src/4eab05e/ui/src/components/TextInput.jsx";
+import { Drill } from "./_schema";
+const c = { id: "w", type: "text", label: "Show posts containing", placeholder: "summer, sale" };
+const P = ({ control = c, v = "", open = false, label = "Filter Posts", height = 260 }: any) => (
+  <Drill tabs={[{ id: "p", label: "Filters", sections: [{ id: "s", label, controls: [control] }] }]} values={{ w: v, h: "" }} open="Filters" row={open ? control.label : undefined} height={height} />
+);
 render(<>
-  <Cell state="default"><TextInput label="Show posts containing" placeholder="summer, sale" /></Cell>
-  <Cell state="changed"><TextInput label="Show posts containing" value="summer, sale" /></Cell>
-  <Cell state="disabled"><TextInput label="Hide posts containing" value="spoiler" disabled /></Cell>
-  <Cell state="error"><TextInput label="Show posts containing" error="Separate words with commas." value="summer sale" /></Cell>
-  <Cell state="with help"><TextInput label="Show posts containing" placeholder="summer, sale" hint="Separate words with commas." /></Cell>
-  <Cell state="textarea"><TextInput label="Hidden posts" multiline rows={4} placeholder="One post ID or link per line" hint="These posts never show in this feed." /></Cell>
-</>);
+  <Cell state="default"><P /></Cell>
+  <Cell state="changed"><P v="summer, sale" /></Cell>
+  <Cell state="field"><P open /></Cell>
+  <Cell state="open"><P open /></Cell>
+  <Cell state="locked"><P control={{ ...c, gate: { feature: "f", label: "Plus" } }} /></Cell>
+  <Cell state="with help"><P control={{ ...c, help: "Separate words with commas." }} open /></Cell>
+  <Cell state="textarea"><P control={{ id: "h", type: "textarea", label: "Hidden posts", placeholder: "One post ID or link per line", help: "These posts never show in this feed." }} label="Moderation" open height={360} /></Cell>
+</>, 375);

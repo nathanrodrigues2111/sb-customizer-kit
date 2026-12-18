@@ -1,0 +1,16 @@
+/* Threads skin: radio cards (components/RadioImage: react-aria RadioGroup, a separate card per Radio). Needs field.css. */
+[data-skin="threads"] .sb-cards .sb-field__label { color: var(--th-gray-700); }
+[data-skin="threads"] .sb-cards__list { display: flex; flex-direction: column; gap: 8px; }
+[data-skin="threads"] .sb-radiocard { position: relative; display: flex; align-items: flex-start; gap: 12px; padding: 14px 16px; background: #fff; border: 1px solid var(--th-gray-200); border-radius: 6px; cursor: pointer; outline: 0 solid rgb(0 150 204 / .3); transition: all .15s; }
+[data-skin="threads"] .sb-radiocard[data-hovered]:not([data-selected]), [data-skin="threads"] .sb-radiocard[data-force=hover]:not([data-selected]), [data-skin="threads"] [data-force=hover] .sb-radiocard:not([data-selected]) { background: var(--th-gray-50); border-color: var(--th-gray-300); }
+[data-skin="threads"] .sb-radiocard[data-selected] { border-color: var(--th-accent-500); box-shadow: 0 0 0 1px var(--th-accent-500); }
+[data-skin="threads"] .sb-radiocard:is([data-focus-visible], [data-force=focus]) { outline-width: 4px; }
+[data-skin="threads"] .sb-radiocard[data-disabled] { cursor: not-allowed; opacity: .5; }
+[data-skin="threads"] .sb-radiocard__dot { display: flex; align-items: center; justify-content: center; flex-shrink: 0; width: 16px; height: 16px; margin-top: 2px; border-radius: 9999px; box-shadow: 0 0 0 1px var(--th-gray-300); transition: all .15s; }
+[data-skin="threads"] .sb-radiocard[data-selected] .sb-radiocard__dot { background: var(--th-accent-500); box-shadow: 0 0 0 1px var(--th-accent-500); }
+[data-skin="threads"] .sb-radiocard[data-selected] .sb-radiocard__dot::after { content: ""; width: 6px; height: 6px; background: #fff; border-radius: 9999px; }
+[data-skin="threads"] .sb-radiocard__icon { line-height: 21px; color: var(--th-gray-400); }
+[data-skin="threads"] .sb-radiocard[data-selected] .sb-radiocard__icon { color: var(--th-accent-600); }
+[data-skin="threads"] .sb-radiocard__text { flex: 1; min-width: 0; }
+[data-skin="threads"] .sb-radiocard__label { display: block; font-size: 14px; line-height: 20px; font-weight: 600; color: var(--th-gray-900); }
+[data-skin="threads"] .sb-radiocard__desc { display: block; margin-top: 2px; font-size: 12px; line-height: 1.625; color: var(--th-gray-500); }

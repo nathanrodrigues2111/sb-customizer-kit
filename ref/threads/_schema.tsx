@@ -56,3 +56,10 @@ export function Drill({ tabs, values = VALUES, open, row, height = 640 }: { tabs
     </div>
   );
 }
+
+/** One control as the customizer shows it: drilled into "Feed Layout", section "Layout"; `open` expands its row. */
+export function InPanel({ control, values, open, height = 260, entitled = true }: { control: any; values?: any; open?: boolean; height?: number; entitled?: boolean }) {
+  const tabs = [{ id: "p", label: "Feed Layout", sections: [{ id: "s", label: "Layout", controls: [control] }] }];
+  return <Drill tabs={tabs} values={values ?? {}} open="Feed Layout" row={open ? control.label : undefined} height={height}
+    {...(entitled ? {} : {})} />;
+}

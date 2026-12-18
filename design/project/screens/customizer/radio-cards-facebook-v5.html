@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radio cards · SB HTML Kit</title>
+<link rel="stylesheet" href="../styles/tokens.css">
+<link rel="stylesheet" href="../styles/components.css">
+<link rel="stylesheet" href="../styles/skins/facebook-v5/field.css">
+<link rel="stylesheet" href="../styles/skins/facebook-v5/locked.css">
+<link rel="stylesheet" href="../styles/kit.css">
+<link rel="stylesheet" href="../styles/skins/facebook-v5/radio-cards.css">
+<script type="module" src="../lib/customizer/radio-cards.js"></script>
+</head>
+<body class="sb-root kit" data-skin="facebook-v5">
+
+<main class="kit-page">
+<header class="kit-head"><p class="kit-eyebrow">Facebook v5 customizer</p><h1>Radio cards</h1><p>Facebook v5: the kernel RadioCardsControl: stacked 46px rows, a ring that fills on hover and on the picked row, the option&#x27;s icon. Free&#x27;s Carousel shows dimmed with the PRO pill.</p></header>
+<section class="kit-sec" aria-labelledby="h0"><h2 id="h0"><span class="kit-num">00</span>States</h2>
+<div class="kit-board"><div class="kit-grid" id="states" style="--kit-min:375px"></div></div>
+</section>
+<section class="kit-sec" aria-labelledby="h1"><h2 id="h1"><span class="kit-num">01</span>TSX <span class="kit-desc">react-aria-components RadioGroup and Radio. Facebook v5 skin: tokens.css, components.css, skins/facebook-v5/field.css, locked.css and radio-cards, inside an element with data-skin=&quot;facebook-v5&quot; and class=&quot;sb-skin&quot;.</span></h2>
+<div class="kit-stack"><details class="kit-code" open><summary>Radio cards</summary><pre><code>import { RadioCards } from &quot;src/base/RadioCards&quot;;
+
+&lt;RadioCards
+  label=&quot;Feed Layout&quot;
+  options={[
+    { id: &quot;list&quot;, label: &quot;List&quot;, icon: &lt;ListIcon /&gt; },
+    { id: &quot;masonry&quot;, label: &quot;Masonry&quot;, icon: &lt;MasonryIcon /&gt;, plan: &quot;Basic&quot; },
+  ]}
+  value={layout}
+  onChange={setLayout}
+  onLockedPick={openUpgrade}
+/&gt;</code></pre></details></div>
+</section>
+</main>
+</body>
+</html>

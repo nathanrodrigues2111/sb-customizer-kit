@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Select · SB HTML Kit</title>
+<link rel="stylesheet" href="../styles/tokens.css">
+<link rel="stylesheet" href="../styles/components.css">
+<link rel="stylesheet" href="../styles/skins/facebook-v5/field.css">
+<link rel="stylesheet" href="../styles/skins/facebook-v5/locked.css">
+<link rel="stylesheet" href="../styles/kit.css">
+<link rel="stylesheet" href="../styles/skins/facebook-v5/select.css">
+<script type="module" src="../lib/customizer/select.js"></script>
+</head>
+<body class="sb-root kit" data-skin="facebook-v5">
+
+<main class="kit-page">
+<header class="kit-head"><p class="kit-eyebrow">Facebook v5 customizer</p><h1>Select</h1><p>Facebook v5: the kernel SelectControl, drawn as the native select it is (40px, square, gray border, the chevron at the right); the list is a plain WordPress-style list at the trigger width.</p></header>
+<section class="kit-sec" aria-labelledby="h0"><h2 id="h0"><span class="kit-num">00</span>States</h2>
+<div class="kit-board"><div class="kit-grid" id="states" style="--kit-min:375px"></div></div>
+</section>
+<section class="kit-sec" aria-labelledby="h1"><h2 id="h1"><span class="kit-num">01</span>TSX <span class="kit-desc">react-aria-components Select, Button, SelectValue, Popover, ListBox, ListBoxItem. Facebook v5 skin: tokens.css, components.css, skins/facebook-v5/field.css, locked.css and select, inside an element with data-skin=&quot;facebook-v5&quot; and class=&quot;sb-skin&quot;.</span></h2>
+<div class="kit-stack"><details class="kit-code" open><summary>Select</summary><pre><code>import { Select } from &quot;src/base/Select&quot;;
+
+&lt;div data-skin=&quot;threads&quot; className=&quot;sb-skin&quot;&gt;
+  &lt;Select
+    label=&quot;Display posts by&quot;
+    options={[
+      { id: &quot;newest&quot;, label: &quot;Newest first&quot; },
+      { id: &quot;oldest&quot;, label: &quot;Oldest first&quot; },
+      { id: &quot;likes&quot;, label: &quot;Most liked&quot;, plan: &quot;Plus&quot; },
+    ]}
+    selectedKey={sort}
+    onSelectionChange={setSort}
+    help=&quot;Optional help line.&quot;
+    error={sortError}
+    locked={!entitled}
+    plan=&quot;Plus&quot;
+  /&gt;
+&lt;/div&gt;</code></pre></details></div>
+</section>
+</main>
+</body>
+</html>

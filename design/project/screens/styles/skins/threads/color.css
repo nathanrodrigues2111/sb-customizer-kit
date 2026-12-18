@@ -1,0 +1,33 @@
+/* Threads skin: colour (components/ColorInput): the swatch button is the pill with the hex; the popover holds presets,
+   a native picker, a hex field and Reset. The ColorField's own input is not drawn. Needs field.css. */
+[data-skin="threads"] .sb-color .sb-field__label { width: auto; }
+[data-skin="threads"] .sb-color__input { display: none; }
+[data-skin="threads"] .sb-color__box { display: flex; }
+[data-skin="threads"] .sb-color__swatch { color: var(--th-gray-900); display: inline-flex; align-items: center; gap: 10px; align-self: flex-start; height: 40px; margin: 0; padding: 6px 16px 6px 8px; background: var(--th-gray-100); border: 0; border-radius: 9999px; box-shadow: inset 0 0 0 1px var(--th-gray-200); cursor: pointer; outline: 0; transition: all .15s; }
+[data-skin="threads"] .sb-color__text { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; font-size: 14px; line-height: 20px; text-transform: uppercase; color: var(--th-ink); }
+[data-skin="threads"] .sb-color__swatch[data-hovered], [data-skin="threads"] [data-force=hover] .sb-color__swatch { background: rgb(229 231 235 / .7); }
+/* Focused, the pill loses its ring and shows no focus look: the source's focus-visible:ring-2 and ring-1 both lose to the
+   framework's `.sbf-app :focus { box-shadow: none }`. */
+[data-skin="threads"] .sb-color__swatch[data-focused], [data-skin="threads"] [data-force=focus] .sb-color__swatch { box-shadow: none; }
+[data-skin="threads"] .sb-color__swatch[data-disabled] { cursor: not-allowed; opacity: .5; }
+[data-skin="threads"] .sb-color__chip { display: inline-block; flex-shrink: 0; width: 28px; height: 28px; border-radius: 9999px; box-shadow: inset 0 0 0 1px rgb(0 0 0 / .15); }
+[data-skin="threads"] .sb-color__chip--empty { background: conic-gradient(#e5e7eb 0 25%, #fff 0 50%, #e5e7eb 0 75%, #fff 0) 0 0/8px 8px; }
+[data-skin="threads"] .sb-color__chip--sm { width: 16px; height: 16px; }
+[data-skin="threads"] .sb-color__popover { margin-top: 6px; color: var(--th-gray-700); background: #fff; background-clip: padding-box; border: 1px solid var(--th-gray-200); border-radius: 6px; box-shadow: 0 10px 15px -3px rgb(0 0 0 / .1), 0 4px 6px -4px rgb(0 0 0 / .1), 0 0 0 1px rgb(0 0 0 / .05); outline: 0; }
+[data-skin="threads"] .sb-color__popover[data-trigger] { width: max-content; }
+[data-skin="threads"] .sb-color__dialog { width: 240px; padding: 12px; outline: 0; }
+[data-skin="threads"] .sb-color__presets { display: grid; grid-template-columns: repeat(5, 1fr); justify-items: center; gap: 8px; outline: 0; }
+[data-skin="threads"] .sb-color__preset { display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 9999px; cursor: pointer; outline: 0; transition: transform .1s; }
+[data-skin="threads"] .sb-color__preset[data-hovered] { transform: scale(1.1); }
+[data-skin="threads"] .sb-color__preset[data-selected] { box-shadow: 0 0 0 2px var(--th-accent-500); }
+[data-skin="threads"] .sb-color__preset[data-focus-visible] { outline: 2px solid var(--th-accent-500); outline-offset: 2px; }
+[data-skin="threads"] .sb-color__row { display: flex; align-items: center; gap: 8px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--th-gray-100); }
+[data-skin="threads"] .sb-color__native { position: relative; flex-shrink: 0; width: 32px; height: 32px; overflow: hidden; border-radius: 9999px; box-shadow: inset 0 0 0 1px rgb(0 0 0 / .15); }
+[data-skin="threads"] .sb-color__native input { position: absolute; inset: -8px; width: 56px; height: 56px; padding: 0; border: 0; background: none; cursor: pointer; }
+[data-skin="threads"] .sb-color__hexfield { flex: 1; min-width: 0; }
+[data-skin="threads"] .sb-color__hex { width: 100%; min-width: 0; height: 32px; padding: 0 8px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; font-size: 14px; line-height: 20px; text-transform: uppercase; color: var(--th-ink); background: #fff; border: 1px solid var(--th-gray-300); border-radius: 4px; outline: 0; }
+[data-skin="threads"] .sb-color__hex[data-focused] { border-color: var(--th-accent-500); }
+[data-skin="threads"] .sb-color__reset { flex-shrink: 0; padding: 4px 6px; font-size: 12px; line-height: 16px; font-weight: 600; color: var(--th-gray-500); background: none; border: 0; border-radius: 4px; cursor: pointer; outline: 0; }
+[data-skin="threads"] .sb-color__reset[data-hovered] { color: var(--th-gray-800); }
+[data-skin="threads"] .sb-color__reset[data-focus-visible] { outline: 2px solid var(--th-accent-500); }
+

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radio cards · SB HTML Kit</title>
+<link rel="stylesheet" href="../styles/tokens.css">
+<link rel="stylesheet" href="../styles/kit.css">
+<link rel="stylesheet" href="../styles/skins/threads/field.css">
+<link rel="stylesheet" href="../styles/skins/threads/sidebar.css">
+<link rel="stylesheet" href="../styles/skins/threads/radio-cards.css">
+<script type="module" src="../lib/customizer/radio-cards.js"></script>
+</head>
+<body class="sb-root kit" data-skin="threads">
+
+<main class="kit-page">
+<header class="kit-head"><p class="kit-eyebrow">Threads customizer</p><h1>Radio cards</h1><p>Threads: schema type radio-image (Feed Layout, Card Style), the kit&#x27;s RadioImage. Separate full-width cards with 6px corners, a radio dot, the option icon, and a plan pill on locked options (Masonry and Carousel need Basic).</p></header>
+<section class="kit-sec" aria-labelledby="h0"><h2 id="h0"><span class="kit-num">00</span>States</h2>
+<div class="kit-board"><div class="kit-grid" id="states" style="--kit-min:415px"></div></div>
+</section>
+<section class="kit-sec" aria-labelledby="h1"><h2 id="h1"><span class="kit-num">01</span>TSX <span class="kit-desc">react-aria-components RadioGroup and Radio. Threads skin: skins/threads/field.css and radio-cards, inside an element with data-skin=&quot;threads&quot; and class=&quot;sb-skin&quot;.</span></h2>
+<div class="kit-stack"><details class="kit-code" open><summary>Radio cards</summary><pre><code>import { RadioCards } from &quot;src/base/RadioCards&quot;;
+
+&lt;RadioCards
+  label=&quot;Feed Layout&quot;
+  options={[
+    { id: &quot;list&quot;, label: &quot;List&quot;, icon: &lt;ListIcon /&gt; },
+    { id: &quot;masonry&quot;, label: &quot;Masonry&quot;, icon: &lt;MasonryIcon /&gt;, plan: &quot;Basic&quot; },
+  ]}
+  value={layout}
+  onChange={setLayout}
+  onLockedPick={openUpgrade}
+/&gt;</code></pre></details></div>
+</section>
+</main>
+</body>
+</html>

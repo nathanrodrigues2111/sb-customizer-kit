@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Number · SB HTML Kit</title>
+<link rel="stylesheet" href="../styles/tokens.css">
+<link rel="stylesheet" href="../styles/kit.css">
+<link rel="stylesheet" href="../styles/skins/threads/field.css">
+<link rel="stylesheet" href="../styles/skins/threads/sidebar.css">
+<link rel="stylesheet" href="../styles/skins/threads/input.css">
+<script type="module" src="../lib/customizer/number.js"></script>
+</head>
+<body class="sb-root kit" data-skin="threads">
+
+<main class="kit-page">
+<header class="kit-head"><p class="kit-eyebrow">Threads customizer</p><h1>Number</h1><p>Threads: schema type number (Number of Posts), the kit&#x27;s TextInput. The 40px field with 2px corners, inset gray ring, accent ring on focus.</p></header>
+<section class="kit-sec" aria-labelledby="h0"><h2 id="h0"><span class="kit-num">00</span>States</h2>
+<div class="kit-board"><div class="kit-grid" id="states" style="--kit-min:415px"></div></div>
+</section>
+<section class="kit-sec" aria-labelledby="h1"><h2 id="h1"><span class="kit-num">01</span>TSX <span class="kit-desc">react-aria-components NumberField, Label, Input. Threads skin: skins/threads/field.css and input, inside an element with data-skin=&quot;threads&quot; and class=&quot;sb-skin&quot;.</span></h2>
+<div class="kit-stack"><details class="kit-code" open><summary>Number</summary><pre><code>import { Number } from &quot;src/base/TextField&quot;;
+
+&lt;Number label=&quot;Number of Posts&quot; minValue={1} maxValue={100} value={count} onChange={setCount} help=&quot;How many posts load at first.&quot; /&gt;</code></pre></details></div>
+</section>
+</main>
+</body>
+</html>

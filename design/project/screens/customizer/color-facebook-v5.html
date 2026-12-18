@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Color · SB HTML Kit</title>
+<link rel="stylesheet" href="../styles/tokens.css">
+<link rel="stylesheet" href="../styles/components.css">
+<link rel="stylesheet" href="../styles/skins/facebook-v5/field.css">
+<link rel="stylesheet" href="../styles/skins/facebook-v5/locked.css">
+<link rel="stylesheet" href="../styles/kit.css">
+<link rel="stylesheet" href="../styles/skins/facebook-v5/input.css">
+<link rel="stylesheet" href="../styles/skins/facebook-v5/color.css">
+<script type="module" src="../lib/customizer/color.js"></script>
+</head>
+<body class="sb-root kit" data-skin="facebook-v5">
+
+<main class="kit-page">
+<header class="kit-head"><p class="kit-eyebrow">Facebook v5 customizer</p><h1>Color</h1><p>Facebook v5: the kernel ColorControl, a hex field with the swatch at its right end. The swatch opens a saturation area and a hue bar where the source opens the browser&#x27;s picker.</p></header>
+<section class="kit-sec" aria-labelledby="h0"><h2 id="h0"><span class="kit-num">00</span>States</h2>
+<div class="kit-board"><div class="kit-grid" id="states" style="--kit-min:375px"></div></div>
+</section>
+<section class="kit-sec" aria-labelledby="h1"><h2 id="h1"><span class="kit-num">01</span>TSX <span class="kit-desc">react-aria-components ColorField, DialogTrigger, Popover, Dialog, ColorSwatch, and ColorSwatchPicker (Threads) or ColorArea and ColorSlider (Facebook v5). Facebook v5 skin: tokens.css, components.css, skins/facebook-v5/field.css, locked.css and input, color, inside an element with data-skin=&quot;facebook-v5&quot; and class=&quot;sb-skin&quot;.</span></h2>
+<div class="kit-stack"><details class="kit-code" open><summary>Threads</summary><pre><code>import { Color, THREADS_PRESETS } from &quot;src/base/Color&quot;;
+
+&lt;Color label=&quot;Background&quot; presets={THREADS_PRESETS} value={bg} onChange={setBg} /&gt;</code></pre></details><details class="kit-code" open><summary>Facebook v5</summary><pre><code>&lt;Color label=&quot;Button color&quot; picker value={color} onChange={setColor} /&gt;</code></pre></details></div>
+</section>
+</main>
+</body>
+</html>

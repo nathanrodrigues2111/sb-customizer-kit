@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multiselect · SB HTML Kit</title>
+<link rel="stylesheet" href="../styles/tokens.css">
+<link rel="stylesheet" href="../styles/kit.css">
+<link rel="stylesheet" href="../styles/skins/threads/field.css">
+<link rel="stylesheet" href="../styles/skins/threads/sidebar.css">
+<link rel="stylesheet" href="../styles/skins/threads/multiselect.css">
+<script type="module" src="../lib/customizer/multiselect.js"></script>
+</head>
+<body class="sb-root kit" data-skin="threads">
+
+<main class="kit-page">
+<header class="kit-head"><p class="kit-eyebrow">Threads customizer</p><h1>Multiselect</h1><p>Threads: SchemaForm&#x27;s MultiSelect (Visible Elements): rows of the kit&#x27;s solid Checkbox, an 18px box with 4px corners, accent fill with a white check when on.</p></header>
+<section class="kit-sec" aria-labelledby="h0"><h2 id="h0"><span class="kit-num">00</span>States</h2>
+<div class="kit-board"><div class="kit-grid" id="states" style="--kit-min:415px"></div></div>
+</section>
+<section class="kit-sec" aria-labelledby="h1"><h2 id="h1"><span class="kit-num">01</span>TSX <span class="kit-desc">react-aria-components CheckboxGroup and Checkbox. Threads skin: skins/threads/field.css and multiselect, inside an element with data-skin=&quot;threads&quot; and class=&quot;sb-skin&quot;.</span></h2>
+<div class="kit-stack"><details class="kit-code" open><summary>Multiselect</summary><pre><code>import { Multiselect } from &quot;src/base/Multiselect&quot;;
+
+&lt;Multiselect
+  label=&quot;Visible Elements&quot;
+  options={[{ id: &quot;avatar&quot;, label: &quot;Author avatar&quot; }, { id: &quot;name&quot;, label: &quot;Author name&quot; }]}
+  value={elements}
+  onChange={setElements}
+/&gt;</code></pre></details></div>
+</section>
+</main>
+</body>
+</html>

@@ -1,0 +1,24 @@
+/* Threads skin: select (components/Select: react-aria trigger and listbox popover). Needs field.css. */
+[data-skin="threads"] .sb-select__trigger { display: flex; align-items: center; gap: 8px; width: 100%; height: 40px; margin: 0; padding: 0 8px 0 12px; font-size: 14px; line-height: 20px; text-align: start; color: var(--th-gray-900); background: #fff; border: 0; border-radius: 2px; box-shadow: inset 0 0 0 1px var(--th-gray-300); cursor: pointer; outline: 0 solid var(--th-focus); transition: box-shadow .15s, outline .15s; }
+[data-skin="threads"] .sb-select__value { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+[data-skin="threads"] .sb-select__value[data-placeholder] { color: var(--th-gray-400); }
+[data-skin="threads"] .sb-select__icon { color: var(--th-gray-400); }
+[data-skin="threads"] .sb-select__trigger[data-hovered], [data-skin="threads"] [data-force=hover] .sb-select__trigger { box-shadow: inset 0 0 0 1px var(--th-gray-400); }
+[data-skin="threads"] .sb-select__trigger[data-focus-visible], [data-skin="threads"] [data-force=focus] .sb-select__trigger { box-shadow: inset 0 0 0 1px var(--th-accent-500); outline-width: 4px; }
+[data-skin="threads"] .sb-select__trigger[aria-expanded="true"] { box-shadow: inset 0 0 0 1px var(--th-accent-500); }
+[data-skin="threads"] .sb-field--select[data-invalid] .sb-select__trigger { box-shadow: inset 0 0 0 1px var(--th-red-400); }
+[data-skin="threads"] .sb-select__trigger[data-disabled] { cursor: not-allowed; color: var(--th-gray-400); background: var(--th-gray-50); box-shadow: inset 0 0 0 1px var(--th-gray-300); }
+[data-skin="threads"] .sb-select__popover { width: var(--trigger-width); margin-top: 6px; color: var(--th-gray-700); background: #fff; background-clip: padding-box; border: 1px solid var(--th-gray-200); border-radius: 6px; box-shadow: 0 10px 15px -3px rgb(0 0 0 / .1), 0 4px 6px -4px rgb(0 0 0 / .1), 0 0 0 1px rgb(0 0 0 / .05); outline: 0; }
+[data-skin="threads"] .sb-select__popover[data-placement="top"] { margin: 0 0 6px; }
+[data-skin="threads"] .sb-select__list { max-height: 300px; overflow: auto; margin: 0; padding: 4px; outline: 0; }
+[data-skin="threads"] .sb-select__item { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px; font-size: 14px; line-height: 20px; color: var(--th-gray-900); border-radius: 6px; cursor: pointer; outline: 0; user-select: none; }
+[data-skin="threads"] .sb-select__text { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+[data-skin="threads"] .sb-select__item:is([data-hovered], [data-focused], [data-force=hover]) { background: var(--th-gray-100); }
+[data-skin="threads"] .sb-select__item[data-selected] { font-weight: 600; }
+[data-skin="threads"] .sb-select__check { color: var(--th-accent-600); }
+[data-skin="threads"] .sb-select__item[data-disabled] { color: var(--th-gray-300); cursor: default; }
+/* In the framework the label spans the field, the error leaves the ring gray, and a focused trigger keeps only its
+   outline: `.sbf-app :focus { box-shadow: none }` beats the ring. */
+[data-skin="threads"] .sb-field--select .sb-field__label { width: auto; }
+[data-skin="threads"] .sb-field--select[data-invalid] .sb-select__trigger { box-shadow: inset 0 0 0 1px var(--th-gray-300); }
+[data-skin="threads"] .sb-select__trigger[data-focused], [data-skin="threads"] [data-force=focus] .sb-select__trigger { box-shadow: none; }

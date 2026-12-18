@@ -1,0 +1,17 @@
+/* Threads skin: toggle (components/Toggle: react-aria Switch, 36x20 track, accent when on). Needs field.css.
+   The label and help come first, the track at the end, top aligned. */
+[data-skin="threads"] .sb-field--toggle { position: relative; display: grid; grid-template-columns: fit-content(465px) auto; justify-content: space-between; column-gap: 16px; row-gap: 2px; align-items: start; }
+[data-skin="threads"] .sb-field--toggle > .sb-field__main, [data-skin="threads"] .sb-field--toggle .sb-toggle { display: contents; }
+[data-skin="threads"] .sb-field--toggle .sb-toggle__label { grid-row: 1; grid-column: 1; width: auto; }
+[data-skin="threads"] .sb-field--toggle .sb-toggle__track { grid-row: 1 / span 9; grid-column: 2; }
+[data-skin="threads"] .sb-field--toggle > .sb-field__help { grid-column: 1; font-size: 12px; line-height: 1.625; }
+[data-skin="threads"] .sb-toggle { display: inline-flex; align-items: center; }
+[data-skin="threads"] .sb-toggle__track { display: flex; align-items: center; flex-shrink: 0; width: 36px; height: 20px; padding: 0 2px; background: var(--th-gray-300); border: 1px solid transparent; border-radius: 9999px; box-shadow: inset 0 2px 4px 0 rgb(0 0 0 / .05); cursor: pointer; outline: 0 solid rgb(0 150 204 / .3); transition: all .2s ease-in-out; }
+[data-skin="threads"] .sb-toggle__track::before { content: ""; width: 16px; height: 16px; background: #fff; border-radius: 9999px; box-shadow: 0 1px 3px 0 rgb(0 0 0 / .1), 0 1px 2px -1px rgb(0 0 0 / .1); transition: transform .2s ease-in-out; }
+[data-skin="threads"] .sb-toggle[data-pressed] > .sb-toggle__track { background: var(--th-gray-400); }
+[data-skin="threads"] .sb-toggle[data-selected] > .sb-toggle__track { background: var(--th-accent-500); }
+[data-skin="threads"] [data-selected].sb-toggle[data-pressed] > .sb-toggle__track { background: var(--th-accent-600); }
+[data-skin="threads"] .sb-toggle[data-selected] > .sb-toggle__track::before { transform: translateX(16px); }
+[data-skin="threads"] .sb-toggle[data-focus-visible] > .sb-toggle__track, [data-skin="threads"] [data-force=focus] .sb-toggle__track { outline-width: 4px; }
+[data-skin="threads"] .sb-toggle[data-disabled] > .sb-toggle__track { cursor: not-allowed; background: var(--th-gray-200); }
+

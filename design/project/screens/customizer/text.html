@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Text · SB HTML Kit</title>
+<link rel="stylesheet" href="../styles/tokens.css">
+<link rel="stylesheet" href="../styles/kit.css">
+<link rel="stylesheet" href="../styles/skins/threads/field.css">
+<link rel="stylesheet" href="../styles/skins/threads/sidebar.css">
+<link rel="stylesheet" href="../styles/skins/threads/input.css">
+<script type="module" src="../lib/customizer/text.js"></script>
+</head>
+<body class="sb-root kit" data-skin="threads">
+
+<main class="kit-page">
+<header class="kit-head"><p class="kit-eyebrow">Threads customizer</p><h1>Text</h1><p>Threads: schema types text (Show posts containing) and textarea (Hidden posts), the kit&#x27;s TextInput. A 40px field or a fixed-size area, 2px corners, gray placeholder.</p></header>
+<section class="kit-sec" aria-labelledby="h0"><h2 id="h0"><span class="kit-num">00</span>States</h2>
+<div class="kit-board"><div class="kit-grid" id="states" style="--kit-min:415px"></div></div>
+</section>
+<section class="kit-sec" aria-labelledby="h1"><h2 id="h1"><span class="kit-num">01</span>TSX <span class="kit-desc">react-aria-components TextField, Label, Input, TextArea. Threads skin: skins/threads/field.css and input, inside an element with data-skin=&quot;threads&quot; and class=&quot;sb-skin&quot;.</span></h2>
+<div class="kit-stack"><details class="kit-code" open><summary>Text</summary><pre><code>import { Text } from &quot;src/base/TextField&quot;;
+
+&lt;Text label=&quot;Button Text&quot; placeholder=&quot;Load more&quot; value={text} onChange={setText} help=&quot;Shown on the button under the feed.&quot; /&gt;</code></pre></details><details class="kit-code" open><summary>Textarea</summary><pre><code>&lt;Text label=&quot;Hidden posts&quot; rows={4} placeholder=&quot;One post ID or link per line&quot; value={ids} onChange={setIds} /&gt;</code></pre></details></div>
+</section>
+</main>
+</body>
+</html>
