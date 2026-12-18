@@ -6,7 +6,7 @@ const threads = document.body.dataset.skin === "threads";
 const base: TopbarProps = threads
   ? { name: "My Threads Feed", backLabel: "Back to all feeds", onRename: () => {},
       icons: { back: <ChevronLeft size={16} />, edit: <Pencil />, help: <Help />, embed: <Code />, save: <Check />, saving: <Spinner size={16} />, options: <Eye /> } }
-  : { name: "My Facebook Feed", onRename: () => {} };
+  : { name: "SMASH-2049 Mixed Timeline", onRename: () => {} };
 const T = (p: Partial<TopbarProps>) => <Topbar {...base} {...p} />;
 const Cell = (p: Parameters<typeof StateCell>[0]) => <StateCell {...p}><div className="sb-skin" style={{ maxWidth: 1053 }}>{p.children}</div></StateCell>;
 
