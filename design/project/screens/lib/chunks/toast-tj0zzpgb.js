@@ -1,2 +1,0 @@
-import{a,o}from"./toast-5hbgkpcm.js";var e=a(o(),1),W=typeof document<"u"||parseInt(e.default.version,10)>=19?e.default.useInsertionEffect??e.default.useLayoutEffect:()=>{};function y(n,i,s){let[u,C]=e.useState(n||i),r=e.useRef(u),f=e.useRef(n!==void 0),c=n!==void 0;e.useEffect(()=>{let t=f.current;f.current=c},[c]);let d=c?n:u;W(()=>{r.current=d});let[,p]=e.useReducer(()=>({}),{}),E=e.useCallback((t,...R)=>{let l=typeof t==="function"?t(r.current):t;if(!Object.is(r.current,l))r.current=l,C(l),p(),s?.(l,...R)},[s]);return[d,E]}
-export{y};
