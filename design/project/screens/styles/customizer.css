@@ -92,10 +92,20 @@
 /* ---------- color: hex field with a swatch picker (sbf-color-field) ---------- */
 .sb-cz-color { position: relative; display: block; }
 .sb-cz-color .sb-cz-input { padding-inline-end: 48px; text-transform: uppercase; }
-.sb-root .sb-cz-color .sb-cz-input:focus-visible, .sb-cz-color .sb-cz-input.is-focus { border-color: var(--sb-cz-accent); }
+.sb-root .sb-cz-color .sb-cz-input:focus, .sb-cz-color .sb-cz-input[data-focused], [data-force=focus] .sb-cz-color .sb-cz-input { border-color: var(--sb-cz-accent); }
 .sb-cz-color__swatch { position: absolute; top: 1px; inset-inline-end: 1px; box-sizing: border-box; width: 38px; height: 38px; padding: 2px; border: 0; border-radius: 0; background: #f7f7f7; cursor: pointer; }
-.sb-cz-color__swatch:focus-visible { outline: 2px solid var(--sb-cz-accent); outline-offset: -2px; }
-.sb-cz-control[disabled] .sb-cz-color__swatch { background: var(--sb-cz-border); }
+.sb-cz-color__swatch[data-focus-visible] { outline: 2px solid var(--sb-cz-accent); outline-offset: -2px; }
+.sb-cz-color__swatch[data-disabled] { cursor: not-allowed; background: var(--sb-cz-border); }
+/* the swatch draws as the browser's colour input does (its wrapper pads 4px 2px, a 1px grey frame) */
+.sb-cz-color__chip { height: calc(100% - 8px); margin: 4px 2px; box-sizing: border-box; border: 1px solid #767676; }
+/* the picker: no design source (the kernel opens the browser's own), a plain popover with the area and a hue bar */
+.sb-cz-colorpop { box-sizing: border-box; width: max-content; padding: 12px; background: #fff; border: 1px solid var(--sb-cz-line); border-radius: 4px; box-shadow: 0 5px 10px rgba(0, 0, 0, .15); }
+.sb-cz-colorpop__dialog { display: grid; gap: 12px; }
+.sb-root .sb-cz-colorpop__dialog { outline: 0; }
+.sb-cz-colorarea { width: 192px; height: 150px; border-radius: 2px; }
+.sb-cz-hueslider__track { height: 12px; border-radius: 6px; }
+.sb-cz-colorthumb { top: 50%; box-sizing: border-box; width: 16px; height: 16px; border: 2px solid #fff; border-radius: 50%; box-shadow: 0 0 0 1px rgba(0, 0, 0, .3), inset 0 0 0 1px rgba(0, 0, 0, .3); }
+.sb-cz-colorthumb[data-focus-visible] { width: 20px; height: 20px; }
 
 /* ---------- multiselect: a group of checkboxes (sbf-check) ---------- */
 .sb-cz-check { display: flex; align-items: center; gap: var(--sb-space-2); font-size: 13px; color: var(--sb-color-gray-700); }

@@ -8,30 +8,27 @@
 <link rel="stylesheet" href="../styles/components.css">
 <link rel="stylesheet" href="../styles/customizer.css">
 <link rel="stylesheet" href="../styles/kit.css">
+<script type="module" src="../lib/facebook-v5/color.js"></script>
 </head>
 <body class="sb-root kit">
 
 <main class="kit-page">
-<header class="kit-head"><p class="kit-eyebrow">Facebook v5 customizer</p><h1>Color</h1><p>x-control "color": a hex text field with a native colour swatch at its end. An invalid draft marks the field invalid until it parses; an empty value shows Default when the schema allows it.</p></header>
-<section class="kit-sec" aria-labelledby="s0"><h2 id="s0"><span class="kit-num">00</span>States</h2>
-<div class="kit-board"><div class="kit-grid" style="--kit-min:300px">
-<div class="kit-cell"><div class="kit-show kit-show--block"><div style="max-width:335px"><div class="sb-cz-control"><div class="sb-cz-control__main"><label class="sb-cz-control__label" for="c1">Button color</label><span class="sb-cz-color"><input type="text" id="c1" class="sb-cz-input" value="" maxlength="7" spellcheck="false" autocomplete="off" placeholder="Default"><input type="color" class="sb-cz-color__swatch" aria-label="Button color: pick a color" value="#ffffff"></span></div></div></div></div><span class="kit-label">empty (Default)</span></div>
-<div class="kit-cell"><div class="kit-show kit-show--block"><div style="max-width:335px"><div class="sb-cz-control"><div class="sb-cz-control__main"><label class="sb-cz-control__label" for="c2">Button color</label><span class="sb-cz-color"><input type="text" id="c2" class="sb-cz-input" value="#0866ff" maxlength="7" spellcheck="false" autocomplete="off"><input type="color" class="sb-cz-color__swatch" aria-label="Button color: pick a color" value="#0866ff"></span></div></div></div></div><span class="kit-label">set (changed)</span></div>
-<div class="kit-cell"><div class="kit-show kit-show--block"><div style="max-width:335px"><div class="sb-cz-control"><div class="sb-cz-control__main"><label class="sb-cz-control__label" for="c3">Button color</label><span class="sb-cz-color"><input type="text" id="c3" class="sb-cz-input is-focus" value="#0866ff" maxlength="7" spellcheck="false" autocomplete="off"><input type="color" class="sb-cz-color__swatch" aria-label="Button color: pick a color" value="#0866ff"></span></div></div></div></div><span class="kit-label">focus</span></div>
-<div class="kit-cell"><div class="kit-show kit-show--block"><div style="max-width:335px"><div class="sb-cz-control"><div class="sb-cz-control__main"><label class="sb-cz-control__label" for="c4">Button color</label><span class="sb-cz-color"><input type="text" id="c4" class="sb-cz-input" value="#08" maxlength="7" spellcheck="false" autocomplete="off" aria-describedby="c4-error" aria-invalid="true"><input type="color" class="sb-cz-color__swatch" aria-label="Button color: pick a color" value="#ffffff"></span></div><p class="sb-cz-control__error" id="c4-error">Enter a hex colour, like #0866FF.</p></div></div></div><span class="kit-label">error</span></div>
-<div class="kit-cell"><div class="kit-show kit-show--block"><div style="max-width:335px"><fieldset class="sb-cz-control" disabled><div class="sb-cz-control__main"><label class="sb-cz-control__label" for="c5">Button color<span class="sb-cz-pro">PRO</span></label><span class="sb-cz-color"><input type="text" id="c5" class="sb-cz-input" value="#0866ff" maxlength="7" spellcheck="false" autocomplete="off" disabled aria-describedby="c5-pro"><input type="color" class="sb-cz-color__swatch" aria-label="Button color: pick a color" value="#0866ff" disabled></span></div><p class="sb-cz-control__help" id="c5-pro"><a href="#upgrade">Available in Pro</a></p></fieldset></div></div><span class="kit-label">Pro-locked (disabled)</span></div>
-</div></div>
+<header class="kit-head"><p class="kit-eyebrow">Facebook v5 customizer</p><h1>Color</h1><p>x-control "color": a hex field with the colour's 38px swatch at its right end, on a react-aria ColorField. Empty shows Default when the option allows it. The swatch opens a react-aria picker (the source opens the browser's, which has no design).</p><p class="kit-twin">Same as in Threads: <a href="../threads/color.html">color.html</a></p></header>
+<section class="kit-sec" aria-labelledby="h0"><h2 id="h0"><span class="kit-num">00</span>States</h2>
+<div class="kit-board"><div class="kit-grid" id="states" style="--kit-min:375px"></div></div>
 </section>
-<section class="kit-sec" aria-labelledby="s1"><h2 id="s1"><span class="kit-num">01</span>HTML <span class="kit-desc">Copy and paste. Needs tokens.css, components.css and customizer.css.</span></h2>
-<div class="kit-stack"><details class="kit-code" open><summary>Color</summary><pre><code>&lt;div class="sb-cz-control"&gt;
-&lt;div class="sb-cz-control__main"&gt;
-&lt;label class="sb-cz-control__label" for="buttonColor"&gt;Button color&lt;/label&gt;
-&lt;span class="sb-cz-color"&gt;
-&lt;input type="text" id="buttonColor" class="sb-cz-input" value="#0866ff" maxlength="7" spellcheck="false" autocomplete="off"&gt;
-&lt;input type="color" class="sb-cz-color__swatch" aria-label="Button color: pick a color" value="#0866ff"&gt;
-&lt;/span&gt;
-&lt;/div&gt;
-&lt;/div&gt;</code></pre></details></div>
+<section class="kit-sec" aria-labelledby="h1"><h2 id="h1"><span class="kit-num">01</span>TSX <span class="kit-desc">react-aria-components ColorField, ColorSwatch, DialogTrigger, Popover, ColorArea, ColorSlider. Needs tokens.css, components.css and customizer.css.</span></h2>
+<div class="kit-stack"><details class="kit-code" open><summary>Color</summary><pre><code>import { Color } from &quot;src/facebook-v5/Color&quot;;
+
+&lt;Color
+  label=&quot;Button color&quot;
+  value={buttonColor}
+  onChange={setButtonColor}
+  allowsEmpty
+  help=&quot;Optional help line.&quot;
+  error={colorError}
+  locked={!isPro}
+/&gt;</code></pre></details></div>
 </section>
 </main>
 </body>
