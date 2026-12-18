@@ -13,7 +13,8 @@
 [data-skin="threads"] .sb-color__chip { display: inline-block; flex-shrink: 0; width: 28px; height: 28px; border-radius: 9999px; box-shadow: inset 0 0 0 1px rgb(0 0 0 / .15); }
 [data-skin="threads"] .sb-color__chip--empty { background: conic-gradient(#e5e7eb 0 25%, #fff 0 50%, #e5e7eb 0 75%, #fff 0) 0 0/8px 8px; }
 [data-skin="threads"] .sb-color__chip--sm { width: 16px; height: 16px; }
-[data-skin="threads"] .sb-color__popover { margin-top: 6px; color: var(--th-gray-700); background: #fff; background-clip: padding-box; border: 1px solid var(--th-gray-200); border-radius: 6px; box-shadow: 0 10px 15px -3px rgb(0 0 0 / .1), 0 4px 6px -4px rgb(0 0 0 / .1), 0 0 0 1px rgb(0 0 0 / .05); outline: 0; }
+/* Portaled to <body> like the select list: wp-admin's system font at 13px, and wp-admin's #1e1e1e input text. */
+[data-skin="threads"] .sb-color__popover { margin-top: 6px; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif; font-size: 13px; line-height: 1.4; color: var(--th-gray-700); background: #fff; background-clip: padding-box; border: 1px solid var(--th-gray-200); border-radius: 6px; box-shadow: 0 10px 15px -3px rgb(0 0 0 / .1), 0 4px 6px -4px rgb(0 0 0 / .1), 0 0 0 1px rgb(0 0 0 / .05); outline: 0; }
 [data-skin="threads"] .sb-color__popover[data-trigger] { width: max-content; }
 [data-skin="threads"] .sb-color__dialog { width: 240px; padding: 12px; outline: 0; }
 [data-skin="threads"] .sb-color__presets { display: grid; grid-template-columns: repeat(5, 1fr); justify-items: center; gap: 8px; outline: 0; }
@@ -25,7 +26,7 @@
 [data-skin="threads"] .sb-color__native { position: relative; flex-shrink: 0; width: 32px; height: 32px; overflow: hidden; border-radius: 9999px; box-shadow: inset 0 0 0 1px rgb(0 0 0 / .15); }
 [data-skin="threads"] .sb-color__native input { position: absolute; inset: -8px; width: 56px; height: 56px; padding: 0; border: 0; background: none; cursor: pointer; }
 [data-skin="threads"] .sb-color__hexfield { flex: 1; min-width: 0; }
-[data-skin="threads"] .sb-color__hex { width: 100%; min-width: 0; height: 32px; padding: 0 8px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; font-size: 14px; line-height: 20px; text-transform: uppercase; color: var(--th-ink); background: #fff; border: 1px solid var(--th-gray-300); border-radius: 4px; outline: 0; }
+[data-skin="threads"] .sb-color__hex { width: 100%; min-width: 0; height: 32px; padding: 0 8px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; font-size: 14px; line-height: 20px; text-transform: uppercase; color: #1e1e1e; background: #fff; border: 1px solid var(--th-gray-300); border-radius: 4px; outline: 0; }
 [data-skin="threads"] .sb-color__hex[data-focused] { border-color: var(--th-accent-500); }
 [data-skin="threads"] .sb-color__reset { flex-shrink: 0; padding: 4px 6px; font-size: 12px; line-height: 16px; font-weight: 600; color: var(--th-gray-500); background: none; border: 0; border-radius: 4px; cursor: pointer; outline: 0; }
 [data-skin="threads"] .sb-color__reset[data-hovered] { color: var(--th-gray-800); }

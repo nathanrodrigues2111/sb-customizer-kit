@@ -3,7 +3,8 @@
    the Settings footer. Every Threads control page shows its control in one of these rows. Needs field.css. */
 [data-skin="threads"] .sb-sidebar { display: flex; flex-direction: column; width: 375px; max-width: 100%; background: #fff; box-shadow: 4px 0 14px rgb(0 0 0 / .05), 1px 0 4px rgb(0 0 0 / .1); }
 [data-skin="threads"] .sb-panellist { display: flex; flex-direction: column; }
-[data-skin="threads"] .sb-panellist__group { padding: 20px 20px 8px; font-size: 13px; line-height: 19.5px; color: var(--th-gray-600); }
+/* The group label sits on white under a thin rule (the row above's bottom border; -1px so the two never double). */
+[data-skin="threads"] .sb-panellist__group { margin-top: -1px; border-top: 1px solid var(--th-gray-300); padding: 20px 20px 8px; font-size: 13px; line-height: 19.5px; color: var(--th-gray-600); }
 [data-skin="threads"] .sb-tabrow { display: flex; align-items: center; gap: 10px; height: 52px; padding: 0 20px; border-bottom: 1px solid var(--th-gray-300); transition: all .15s; }
 [data-skin="threads"] .sb-tabrow:hover, [data-skin="threads"] .sb-tabrow[data-force=hover], [data-skin="threads"] [data-force=hover] .sb-tabrow:first-child { background: var(--th-gray-50); }
 [data-skin="threads"] .sb-tabrow__open { display: flex; flex: 1; align-items: center; gap: 12px; min-width: 0; height: 100%; margin: 0; padding: 0; font: inherit; text-align: left; color: var(--th-gray-900); background: none; border: 0; cursor: pointer; }
@@ -42,7 +43,8 @@
 /* The row trigger has no focus look: outline-none in the source (Disclosure AccordionItem). */
 [data-skin="threads"] .sb-row__name { display: flex; align-items: center; gap: 10px; }
 [data-skin="threads"] .sb-row__name > span { font-size: 14px; line-height: 20px; font-weight: 600; color: var(--th-gray-900); }
-[data-skin="threads"] .sb-row__name > .sb-ico { color: var(--th-gray-900); }
+/* Control rows draw no icon in the framework (only the panel list does). */
+[data-skin="threads"] .sb-row__name > .sb-ico, [data-skin="threads"] .sb-prow__start > .sb-ico { display: none; }
 [data-skin="threads"] .sb-row__value { display: flex; align-items: center; gap: 4px; font-size: 14px; line-height: 20px; color: var(--th-gray-500); }
 [data-skin="threads"] .sb-row__value > .sb-ico { color: var(--th-gray-500); transition: transform .2s; }
 [data-skin="threads"] .sb-row[data-expanded] .sb-row__value > .sb-ico { transform: rotate(180deg); }
@@ -56,7 +58,6 @@
 [data-skin="threads"] button.sb-prow[data-hovered], [data-skin="threads"] [data-force=hover] button.sb-prow { background: var(--th-gray-50); }
 [data-skin="threads"] button.sb-prow[data-focus-visible], [data-skin="threads"] [data-force=focus] button.sb-prow { outline: auto 1px -webkit-focus-ring-color; }
 [data-skin="threads"] .sb-prow__start { display: flex; align-items: center; gap: 10px; min-width: 0; }
-[data-skin="threads"] .sb-prow__start > .sb-ico { color: var(--th-gray-900); }
 [data-skin="threads"] .sb-prow__text { min-width: 0; }
 [data-skin="threads"] .sb-prow__label { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; line-height: 20px; font-weight: 600; color: var(--th-gray-900); }
 [data-skin="threads"] .sb-prow--locked .sb-prow__label { color: var(--th-gray-400); }
