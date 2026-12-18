@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toggle · SB HTML Kit</title>
+<link rel="stylesheet" href="../styles/tokens.css">
+<link rel="stylesheet" href="../styles/components.css">
+<link rel="stylesheet" href="../styles/customizer.css">
+<link rel="stylesheet" href="../styles/kit.css">
+</head>
+<body class="sb-root kit">
+
+<main class="kit-page">
+<header class="kit-head"><p class="kit-eyebrow">Facebook v5 customizer</p><h1>Toggle</h1><p>x-control "toggle": a boolean as a switch, the label after it. In the customizer a section's Enable switch has a strong label. Native: a checkbox with role="switch".</p></header>
+<section class="kit-sec" aria-labelledby="s0"><h2 id="s0"><span class="kit-num">00</span>States</h2>
+<div class="kit-board"><div class="kit-grid" style="--kit-min:300px">
+<div class="kit-cell"><div class="kit-show kit-show--block"><div style="max-width:335px"><div class="sb-cz-control sb-cz-control--inline sb-cz-control--switch"><div class="sb-cz-control__main"><input type="checkbox" role="switch" id="t1" class="sb-cz-switch"><label class="sb-cz-control__label" for="t1">Show Comments</label></div></div></div></div><span class="kit-label">off</span></div>
+<div class="kit-cell"><div class="kit-show kit-show--block"><div style="max-width:335px"><div class="sb-cz-control sb-cz-control--inline sb-cz-control--switch"><div class="sb-cz-control__main"><input type="checkbox" role="switch" id="t2" class="sb-cz-switch" checked><label class="sb-cz-control__label" for="t2">Show Comments</label></div></div></div></div><span class="kit-label">on (changed)</span></div>
+<div class="kit-cell"><div class="kit-show kit-show--block"><div style="max-width:335px"><div class="sb-cz-control sb-cz-control--inline sb-cz-control--switch"><div class="sb-cz-control__main"><input type="checkbox" role="switch" id="t3" class="sb-cz-switch is-focus" checked><label class="sb-cz-control__label" for="t3">Show Comments</label></div></div></div></div><span class="kit-label">focus</span></div>
+<div class="kit-cell"><div class="kit-show kit-show--block"><div style="max-width:335px"><div class="sb-cz-control sb-cz-control--inline sb-cz-control--switch"><div class="sb-cz-control__main"><input type="checkbox" role="switch" id="t4" class="sb-cz-switch" checked><label class="sb-cz-control__label sb-cz-control__label--strong" for="t4">Enable</label></div></div></div></div><span class="kit-label">strong label (section Enable)</span></div>
+<div class="kit-cell"><div class="kit-show kit-show--block"><div style="max-width:335px"><div class="sb-cz-control sb-cz-control--inline sb-cz-control--switch"><div class="sb-cz-control__main"><input type="checkbox" role="switch" id="t5" class="sb-cz-switch" checked aria-describedby="t5-help"><label class="sb-cz-control__label" for="t5">Swipe View for Reels</label></div><p class="sb-cz-control__help" id="t5-help">Swipe up and down between reels in the lightbox.</p></div></div></div><span class="kit-label">with help</span></div>
+<div class="kit-cell"><div class="kit-show kit-show--block"><div style="max-width:335px"><div class="sb-cz-control sb-cz-control--inline sb-cz-control--switch"><div class="sb-cz-control__main"><input type="checkbox" role="switch" id="t6" class="sb-cz-switch"><span class="sb-cz-control__head"><label class="sb-cz-control__label" for="t6">Autoplay</label><span class="sb-cz-tip is-open"><span class="sb-cz-tip__icon" role="button" tabindex="0" aria-label="About Autoplay" aria-describedby="t6-tip"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M6.33 5h1.34V3.67H6.33V5ZM7 12.33A5.34 5.34 0 0 1 1.67 7 5.34 5.34 0 0 1 7 1.67 5.34 5.34 0 0 1 12.33 7 5.34 5.34 0 0 1 7 12.33ZM7 .33a6.67 6.67 0 1 0 0 13.34A6.67 6.67 0 0 0 7 .33Zm-.67 10h1.34v-4H6.33v4Z"/></svg></span><span class="sb-cz-tip__bubble" role="tooltip" id="t6-tip">Moves to the next slide on its own.</span></span></span></div></div></div></div><span class="kit-label">info tip open</span></div>
+<div class="kit-cell"><div class="kit-show kit-show--block"><div style="max-width:335px"><div class="sb-cz-control sb-cz-control--inline sb-cz-control--switch"><div class="sb-cz-control__main"><input type="checkbox" role="switch" id="t7" class="sb-cz-switch" checked aria-describedby="t7-error" aria-invalid="true"><label class="sb-cz-control__label" for="t7">Show Comments</label></div><p class="sb-cz-control__error" id="t7-error">Could not save this setting.</p></div></div></div><span class="kit-label">error</span></div>
+<div class="kit-cell"><div class="kit-show kit-show--block"><div style="max-width:335px"><fieldset class="sb-cz-control sb-cz-control--inline sb-cz-control--switch" disabled><div class="sb-cz-control__main"><input type="checkbox" role="switch" id="t8" class="sb-cz-switch" checked disabled aria-describedby="t8-pro"><label class="sb-cz-control__label sb-cz-control__label--strong" for="t8">Enable<span class="sb-cz-pro">PRO</span></label></div><p class="sb-cz-control__help" id="t8-pro"><a href="#upgrade">Available in Pro</a></p></fieldset></div></div><span class="kit-label">Pro-locked (disabled)</span></div>
+</div></div>
+</section>
+<section class="kit-sec" aria-labelledby="s1"><h2 id="s1"><span class="kit-num">01</span>HTML <span class="kit-desc">Copy and paste. Needs tokens.css, components.css and customizer.css.</span></h2>
+<div class="kit-stack"><details class="kit-code" open><summary>Toggle</summary><pre><code>&lt;div class="sb-cz-control sb-cz-control--inline sb-cz-control--switch"&gt;
+&lt;div class="sb-cz-control__main"&gt;
+&lt;input type="checkbox" role="switch" id="lightboxComments" class="sb-cz-switch" checked&gt;
+&lt;label class="sb-cz-control__label" for="lightboxComments"&gt;Show Comments&lt;/label&gt;
+&lt;/div&gt;
+&lt;/div&gt;</code></pre></details><details class="kit-code"><summary>Pro-locked</summary><pre><code>&lt;fieldset class="sb-cz-control sb-cz-control--inline sb-cz-control--switch" disabled&gt;
+&lt;div class="sb-cz-control__main"&gt;
+&lt;input type="checkbox" role="switch" id="lightbox" class="sb-cz-switch" checked disabled aria-describedby="lightbox-pro"&gt;
+&lt;label class="sb-cz-control__label sb-cz-control__label--strong" for="lightbox"&gt;Enable&lt;span class="sb-cz-pro"&gt;PRO&lt;/span&gt;
+&lt;/label&gt;
+&lt;/div&gt;
+&lt;p class="sb-cz-control__help" id="lightbox-pro"&gt;
+&lt;a href="#upgrade"&gt;Available in Pro&lt;/a&gt;
+&lt;/p&gt;
+&lt;/fieldset&gt;</code></pre></details></div>
+</section>
+</main>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Text and textarea · SB HTML Kit</title>
+<link rel="stylesheet" href="../styles/tokens.css">
+<link rel="stylesheet" href="../styles/kit.css">
+<link rel="stylesheet" href="../styles/threads.css">
+</head>
+<body class="sb-root kit">
+
+<main class="kit-page">
+<header class="kit-head"><p class="kit-eyebrow">Threads customizer</p><h1>Text and textarea</h1><p>Schema types text (Header Text, Load More Text, Show posts containing) and textarea (Hidden posts, Hand-picked posts): the kit's TextInput. 40px field or a resizable area, 2px corners, gray placeholder.</p></header>
+<section class="kit-sec" aria-labelledby="h0"><h2 id="h0"><span class="kit-num">00</span>States</h2>
+<div class="kit-board"><div class="kit-grid" style="--kit-min:300px">
+<div class="kit-cell"><div class="kit-show kit-show--block sb-th"><div style="max-width:335px"><div class="sb-th-field"><label class="sb-th-label" for="t22">Header Text</label><div><input id="t22" class="sb-th-input" placeholder="Your feed name" type="text" value=""></div></div></div></div><span class="kit-label">empty</span></div>
+<div class="kit-cell"><div class="kit-show kit-show--block sb-th"><div style="max-width:335px"><div class="sb-th-field"><label class="sb-th-label" for="t23">Header Text</label><div><input id="t23" class="sb-th-input" type="text" value="Latest from Threads"></div></div></div></div><span class="kit-label">filled (changed)</span></div>
+<div class="kit-cell"><div class="kit-show kit-show--block sb-th"><div style="max-width:335px"><div class="sb-th-field"><label class="sb-th-label" for="t24">Header Text</label><div><input id="t24" class="sb-th-input is-hover" type="text" value="Latest from Threads"></div></div></div></div><span class="kit-label">hover</span></div>
+<div class="kit-cell"><div class="kit-show kit-show--block sb-th"><div style="max-width:335px"><div class="sb-th-field"><label class="sb-th-label" for="t25">Header Text</label><div><input id="t25" class="sb-th-input is-focus" type="text" value="Latest from Threads"></div></div></div></div><span class="kit-label">focus</span></div>
+<div class="kit-cell"><div class="kit-show kit-show--block sb-th"><div style="max-width:335px"><div class="sb-th-field"><label class="sb-th-label" for="t26">Show posts containing</label><div><input id="t26" class="sb-th-input" placeholder="summer, sale" aria-describedby="t26-d" type="text" value=""></div><p class="sb-th-hint" id="t26-d">Separate words with commas.</p></div></div></div><span class="kit-label">with help</span></div>
+<div class="kit-cell"><div class="kit-show kit-show--block sb-th"><div style="max-width:335px"><div class="sb-th-field"><label class="sb-th-label" for="t27">Text</label><div><input id="t27" class="sb-th-input" aria-invalid="true" aria-describedby="t27-d" type="text" value=""></div><p class="sb-th-error" id="t27-d">The button needs a label.</p></div></div></div><span class="kit-label">error</span></div>
+<div class="kit-cell"><div class="kit-show kit-show--block sb-th"><div style="max-width:335px"><div class="sb-th-field"><label class="sb-th-label" for="t28">Hide posts containing</label><div><input id="t28" class="sb-th-input" disabled type="text" value="spoiler"></div></div></div></div><span class="kit-label">disabled</span></div>
+<div class="kit-cell"><div class="kit-show kit-show--block sb-th"><div style="max-width:335px"><div class="sb-th-field"><label class="sb-th-label" for="t29">Hidden posts</label><div><textarea id="t29" class="sb-th-input" placeholder="One post ID or link per line" aria-describedby="t29-d" rows="4"></textarea></div><p class="sb-th-hint" id="t29-d">These posts never show in this feed.</p></div></div></div><span class="kit-label">textarea</span></div>
+<div class="kit-cell"><div class="kit-show kit-show--block sb-th"><div style="max-width:335px"><div class="sb-th-field"><label class="sb-th-label" for="t30">Hand-picked posts</label><div><textarea id="t30" class="sb-th-input is-focus" rows="4">3712345678901234567
+3712345678901234568</textarea></div></div></div></div><span class="kit-label">textarea focus</span></div>
+</div></div>
+</section>
+<section class="kit-sec" aria-labelledby="h1"><h2 id="h1"><span class="kit-num">01</span>HTML <span class="kit-desc">Copy and paste inside an element with class="sb-th". Needs threads.css only.</span></h2>
+<div class="kit-stack"><details class="kit-code" open><summary>Text</summary><pre><code>&lt;div class="sb-th-field"&gt;
+&lt;label class="sb-th-label" for="t31"&gt;Header Text&lt;/label&gt;
+&lt;div&gt;
+&lt;input id="t31" class="sb-th-input" placeholder="Your feed name" type="text" value=""&gt;
+&lt;/div&gt;
+&lt;/div&gt;</code></pre></details><details class="kit-code" open><summary>Textarea</summary><pre><code>&lt;div class="sb-th-field"&gt;
+&lt;label class="sb-th-label" for="t32"&gt;Hidden posts&lt;/label&gt;
+&lt;div&gt;
+&lt;textarea id="t32" class="sb-th-input" placeholder="One post ID or link per line" rows="4"&gt;
+&lt;/textarea&gt;
+&lt;/div&gt;
+&lt;/div&gt;</code></pre></details></div>
+</section>
+</main>
+</body>
+</html>

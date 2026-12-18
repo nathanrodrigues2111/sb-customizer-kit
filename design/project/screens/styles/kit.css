@@ -2,7 +2,7 @@
    Not part of the library: plugins ship tokens.css and components.css, never this file. */
 @font-face { font-family: "InterVariable"; src: url("../../../app/assets/fonts/InterVariable.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
 html { color-scheme: light; }
-body.kit { margin: 0; background: var(--sb-color-bg-canvas); }
+body.kit { margin: 0; font: var(--sb-font-size-sm)/var(--sb-line-height-normal) var(--sb-font-sans); color: var(--sb-color-fg-default); background: var(--sb-color-bg-canvas); -webkit-font-smoothing: antialiased; }
 .kit-page { max-width: 1120px; margin: 0 auto; padding: var(--sb-space-10) var(--sb-space-6) var(--sb-space-16); display: grid; gap: var(--sb-space-10); }
 .kit-head h1 { margin: 0; font-size: var(--sb-font-size-2xl); font-weight: var(--sb-font-weight-semibold); letter-spacing: -0.02em; line-height: var(--sb-line-height-tight); }
 .kit-head p { margin: var(--sb-space-2) 0 0; max-width: 640px; color: var(--sb-color-fg-subtle); }
@@ -18,23 +18,10 @@ body.kit { margin: 0; background: var(--sb-color-bg-canvas); }
 .kit-show { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sb-space-3); min-height: 40px; min-width: 0; }
 .kit-show--block { display: block; }
 .kit-label { font-family: var(--sb-font-mono); font-size: var(--sb-font-size-2xs); color: var(--sb-color-fg-subtle); }
-.kit-matrix { border-collapse: collapse; width: 100%; }
-.kit-matrix th { padding: var(--sb-space-3) var(--sb-space-4); font-family: var(--sb-font-mono); font-size: var(--sb-font-size-2xs); font-weight: var(--sb-font-weight-normal); color: var(--sb-color-fg-subtle); text-align: left; white-space: nowrap; border-bottom: 1px solid var(--sb-color-border-subtle); }
-.kit-matrix td { padding: var(--sb-space-4); border-bottom: 1px solid var(--sb-color-border-subtle); vertical-align: middle; }
-.kit-matrix tr:last-child > * { border-bottom: 0; }
-.kit-matrix tbody th { border-right: 1px solid var(--sb-color-border-subtle); }
 .kit-code { border: 1px solid var(--sb-color-border-subtle); border-radius: var(--sb-radius-xl); background: var(--sb-color-bg-surface); }
 .kit-code > summary { padding: var(--sb-space-3) var(--sb-space-4); cursor: pointer; font-weight: var(--sb-font-weight-medium); }
 .kit-code pre { margin: 0; padding: var(--sb-space-4); overflow-x: auto; border-top: 1px solid var(--sb-color-border-subtle); background: var(--sb-color-gray-50); border-radius: 0 0 var(--sb-radius-xl) var(--sb-radius-xl); font: var(--sb-font-size-2xs)/1.6 var(--sb-font-mono); color: var(--sb-color-gray-800); tab-size: 2; }
 .kit-stack { display: grid; gap: var(--sb-space-3); }
-.kit-frame { min-height: 100vh; }
 
-/* Whole-screen states via the URL hash (the viewer adds #empty, #loading ...): no JavaScript. */
-.kit-target { position: absolute; top: 0; }
-body:has(.kit-target:target) [data-when="default"],
-body:not(:has(#empty:target)) [data-when~="empty"],
-body:not(:has(#loading:target)) [data-when~="loading"],
-body:not(:has(#saved:target)) [data-when~="saved"],
-body:not(:has(#expired:target)) [data-when~="expired"] { display: none !important; }
 @media (max-width: 600px) { .kit-page { padding: var(--sb-space-6) var(--sb-space-4) var(--sb-space-10); gap: var(--sb-space-8); } .kit-cell { padding: var(--sb-space-4); } }
 .kit-sec > *, .kit-stack > * { min-width: 0; }
