@@ -6,6 +6,7 @@ Plain HTML and CSS components for Smash Balloon plugin admin screens. No JavaScr
 
 - `design/project/screens/styles/tokens.css`: design tokens (`--sb-*`), from `@smashballoons/tokens`.
 - `design/project/screens/styles/components.css`: every component (`.sb-*` classes).
+- `design/project/screens/styles/customizer.css`: the feed customizer (`.sb-cz-*`: the framework's 11 x-control kinds, top bar, sidebar, preview, template picker, embed and upsell modals; `.sb-fb-*` Facebook sample preview). Only for customizer screens; load it after components.css.
 - `design/project/screens/styles/kit.css`: only for the style guide pages. Do not ship it.
 
 ## Browse the library

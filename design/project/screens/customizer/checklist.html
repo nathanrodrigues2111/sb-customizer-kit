@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checklist · SB HTML Kit</title>
+<link rel="stylesheet" href="../styles/tokens.css">
+<link rel="stylesheet" href="../styles/components.css">
+<link rel="stylesheet" href="../styles/customizer.css">
+<link rel="stylesheet" href="../styles/kit.css">
+</head>
+<body class="sb-root kit">
+
+<main class="kit-page">
+<header class="kit-head"><p class="kit-eyebrow">Customizer</p><h1>Checklist</h1><p>x-control "checklist": boolean options drawn as one list of 40px rows under a heading (x-checklist). A checked label turns dark; the muted variant keeps it grey. Locked rows dim and say Available in Pro.</p></header>
+<section class="kit-sec" aria-labelledby="s0"><h2 id="s0"><span class="kit-num">00</span>States</h2>
+<div class="kit-board"><div class="kit-grid" style="--kit-min:300px">
+<div class="kit-cell"><div class="kit-show kit-show--block"><div style="max-width:335px"><div class="sb-cz-control sb-cz-checklist" role="group" aria-labelledby="k1-h"><p class="sb-cz-checklist__heading" id="k1-h">Elements</p><label class="sb-cz-checklist__row"><input type="checkbox" class="sb-cz-checkbox" checked><span class="sb-cz-checklist__label">Cover Photo</span></label><label class="sb-cz-checklist__row"><input type="checkbox" class="sb-cz-checkbox" checked><span class="sb-cz-checklist__label">Name and Avatar</span></label><label class="sb-cz-checklist__row"><input type="checkbox" class="sb-cz-checkbox" checked><span class="sb-cz-checklist__label">About (Bio and Likes)</span></label></div></div></div><span class="kit-label">default (Header)</span></div>
+<div class="kit-cell"><div class="kit-show kit-show--block"><div style="max-width:335px"><div class="sb-cz-control sb-cz-checklist" role="group" aria-labelledby="k2-h"><p class="sb-cz-checklist__heading" id="k2-h">Elements</p><label class="sb-cz-checklist__row"><input type="checkbox" class="sb-cz-checkbox"><span class="sb-cz-checklist__label">Cover Photo</span></label><label class="sb-cz-checklist__row"><input type="checkbox" class="sb-cz-checkbox" checked><span class="sb-cz-checklist__label">Name and Avatar</span></label><label class="sb-cz-checklist__row"><input type="checkbox" class="sb-cz-checkbox"><span class="sb-cz-checklist__label">About (Bio and Likes)</span></label></div></div></div><span class="kit-label">changed</span></div>
+<div class="kit-cell"><div class="kit-show kit-show--block"><div style="max-width:335px"><div class="sb-cz-control sb-cz-checklist" role="group" aria-labelledby="k3-h"><p class="sb-cz-checklist__heading" id="k3-h">Elements</p><label class="sb-cz-checklist__row is-hover"><input type="checkbox" class="sb-cz-checkbox" checked><span class="sb-cz-checklist__label">Cover Photo</span></label><label class="sb-cz-checklist__row"><input type="checkbox" class="sb-cz-checkbox is-focus" checked><span class="sb-cz-checklist__label">Name and Avatar</span></label><label class="sb-cz-checklist__row"><input type="checkbox" class="sb-cz-checkbox" checked><span class="sb-cz-checklist__label">About (Bio and Likes)</span></label></div></div></div><span class="kit-label">hover row, focus box</span></div>
+<div class="kit-cell"><div class="kit-show kit-show--block"><div style="max-width:335px"><div class="sb-cz-control sb-cz-checklist sb-cz-checklist--muted" role="group" aria-labelledby="k4-h"><p class="sb-cz-checklist__heading" id="k4-h">Elements</p><label class="sb-cz-checklist__row"><input type="checkbox" class="sb-cz-checkbox" checked><span class="sb-cz-checklist__label">Post Author</span></label><label class="sb-cz-checklist__row"><input type="checkbox" class="sb-cz-checkbox" checked><span class="sb-cz-checklist__label">Post Text</span></label><label class="sb-cz-checklist__row"><input type="checkbox" class="sb-cz-checkbox" checked><span class="sb-cz-checklist__label">Date</span></label><label class="sb-cz-checklist__row"><input type="checkbox" class="sb-cz-checkbox"><span class="sb-cz-checklist__label">Event Title</span></label></div></div></div><span class="kit-label">muted (Posts)</span></div>
+<div class="kit-cell"><div class="kit-show kit-show--block"><div style="max-width:335px"><div class="sb-cz-control sb-cz-checklist sb-cz-checklist--muted" role="group" aria-labelledby="k5-h"><p class="sb-cz-checklist__heading" id="k5-h">Elements</p><label class="sb-cz-checklist__row"><input type="checkbox" class="sb-cz-checkbox" checked><span class="sb-cz-checklist__label">Post Author</span></label><label class="sb-cz-checklist__row" data-locked><input type="checkbox" class="sb-cz-checkbox" checked disabled><span class="sb-cz-checklist__label">Likes, Shares and Comments<span class="sb-cz-pro">PRO</span></span></label><label class="sb-cz-checklist__row" data-locked><input type="checkbox" class="sb-cz-checkbox" disabled><span class="sb-cz-checklist__label">Event Details<span class="sb-cz-pro">PRO</span></span></label><p class="sb-cz-control__help"><a href="#upgrade">Available in Pro</a></p></div></div></div><span class="kit-label">Pro-locked rows</span></div>
+</div></div>
+</section>
+<section class="kit-sec" aria-labelledby="s1"><h2 id="s1"><span class="kit-num">01</span>HTML <span class="kit-desc">Copy and paste. Needs tokens.css, components.css and customizer.css.</span></h2>
+<div class="kit-stack"><details class="kit-code" open><summary>Checklist</summary><pre><code>&lt;div class="sb-cz-control sb-cz-checklist" role="group" aria-labelledby="header-h"&gt;
+&lt;p class="sb-cz-checklist__heading" id="header-h"&gt;Elements&lt;/p&gt;
+&lt;label class="sb-cz-checklist__row"&gt;
+&lt;input type="checkbox" class="sb-cz-checkbox" checked&gt;
+&lt;span class="sb-cz-checklist__label"&gt;Cover Photo&lt;/span&gt;
+&lt;/label&gt;
+&lt;label class="sb-cz-checklist__row"&gt;
+&lt;input type="checkbox" class="sb-cz-checkbox" checked&gt;
+&lt;span class="sb-cz-checklist__label"&gt;Name and Avatar&lt;/span&gt;
+&lt;/label&gt;
+&lt;/div&gt;</code></pre></details></div>
+</section>
+</main>
+</body>
+</html>

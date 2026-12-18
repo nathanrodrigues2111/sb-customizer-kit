@@ -37,3 +37,4 @@ body:not(:has(#loading:target)) [data-when~="loading"],
 body:not(:has(#saved:target)) [data-when~="saved"],
 body:not(:has(#expired:target)) [data-when~="expired"] { display: none !important; }
 @media (max-width: 600px) { .kit-page { padding: var(--sb-space-6) var(--sb-space-4) var(--sb-space-10); gap: var(--sb-space-8); } .kit-cell { padding: var(--sb-space-4); } }
+.kit-sec > *, .kit-stack > * { min-width: 0; }

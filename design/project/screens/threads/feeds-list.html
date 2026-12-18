@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Threads feeds list · SB HTML Kit</title>
+<link rel="stylesheet" href="../styles/tokens.css">
+<link rel="stylesheet" href="../styles/components.css">
+<link rel="stylesheet" href="../styles/kit.css">
+</head>
+<body class="sb-root kit">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></symbol>
+<symbol id="i-palette" viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r="1"/><circle cx="17.5" cy="10.5" r="1"/><circle cx="8.5" cy="7.5" r="1"/><circle cx="6.5" cy="12.5" r="1"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.93 0 1.65-.75 1.65-1.69 0-.44-.18-.84-.44-1.13-.29-.29-.44-.65-.44-1.13a1.64 1.64 0 0 1 1.67-1.67h2c3.05 0 5.55-2.5 5.55-5.55C21.97 6.01 17.46 2 12 2z"/></symbol>
+<symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.4 2.6a1 1 0 0 1 3 3l-9 9a2 2 0 0 1-.85.5l-2.87.84a.5.5 0 0 1-.62-.62l.84-2.87a2 2 0 0 1 .5-.85z"/></symbol>
+<symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+<symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></symbol>
+<symbol id="i-plug" viewBox="0 0 24 24"><path d="M12 22v-5M9 8V2M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/></symbol>
+<symbol id="i-sort" viewBox="0 0 24 24"><path d="m21 16-4 4-4-4M17 20V4M3 8l4-4 4 4M7 4v16"/></symbol>
+<symbol id="i-filter" viewBox="0 0 24 24"><path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3z"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24M10.73 5.08A10.4 10.4 0 0 1 12 5c7 0 10 7 10 7a13.2 13.2 0 0 1-1.67 2.68M6.61 6.61A13.5 13.5 0 0 0 2 12s3 7 10 7a9.7 9.7 0 0 0 5.39-1.61M2 2l20 20"/></symbol>
+<symbol id="i-chev-r" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+<symbol id="i-chev-l" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+<symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3M12 17h.01"/></symbol>
+<symbol id="i-code" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+<symbol id="i-pencil" viewBox="0 0 24 24"><path d="M21.17 6.81a1 1 0 0 0-3.99-3.99L3.84 16.17a2 2 0 0 0-.5.83l-1.32 4.35a.5.5 0 0 0 .62.62l4.35-1.32a2 2 0 0 0 .83-.5z"/></symbol>
+<symbol id="i-settings" viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+<symbol id="i-tablet" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M12 18h.01"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.29 1.5 4.04 3 5.5l7 7Z"/></symbol>
+<symbol id="i-reply" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+<symbol id="i-repost" viewBox="0 0 24 24"><path d="m2 9 3-3 3 3M13 18H7a2 2 0 0 1-2-2V6M22 15l-3 3-3-3M11 6h6a2 2 0 0 1 2 2v10"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="14" height="14" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+</svg>
+<span class="kit-target" id="empty"></span>
+<span class="kit-target" id="loading"></span>
+<div class="kit-frame">
+<header class="sb-th-shell"><div class="sb-th-shell__crumb"><span class="sb-th-logo" style="color:var(--sb-color-gray-900)">Smash Balloon</span><span>/</span>Feeds</div><a class="sb-btn" href="#"><svg class="sb-th-icon" aria-hidden="true"><use href="#i-help"/></svg>Help</a></header>
+<main class="sb-th-page">
+  <div style="display:flex;flex-wrap:wrap;align-items:center;gap:20px"><h1>All Feeds</h1><button type="button" class="sb-btn sb-th-btn-cta"><svg class="sb-th-icon" aria-hidden="true"><use href="#i-plus"/></svg>Add New</button></div>
+  <div data-when="default" style="display:grid;gap:8px">
+    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px">
+      <div style="display:flex;gap:8px"><label class="sb-sr-only" for="bulk">Bulk Actions</label><select id="bulk" class="sb-select" style="width:176px"><option>Bulk Actions</option><option>Delete</option></select><button type="button" class="sb-btn">Apply</button></div>
+      <div style="display:flex;align-items:center;gap:10px;flex:1 1 auto;justify-content:flex-end"><label class="sb-sr-only" for="fs">Search feeds</label><input id="fs" class="sb-input" type="search" placeholder="Search feeds&hellip;" style="width:min(208px,100%)"><span style="font-size:13px;color:var(--sb-color-gray-700);white-space:nowrap">3 Items</span></div>
+    </div>
+    <div class="sb-table-wrap"><table class="sb-table"><thead><tr><th class="sb-table__check"><label class="sb-check"><input type="checkbox"><span class="sb-sr-only">Select all</span></label></th><th scope="col" style="width:32%">Name</th><th scope="col" class="th-sc" style="width:33%">Shortcode</th><th scope="col" class="th-in">Instances</th><th scope="col" class="sb-table__actions">Actions</th></tr></thead><tbody>
+<tr><td class="sb-table__check"><label class="sb-check"><input type="checkbox"><span class="sb-sr-only">Select My Threads Feed</span></label></td><td><a href="customizer.html" style="font-weight:600;text-decoration:none">My Threads Feed</a><span class="sb-table__sub th-m-sc">[threads-feed feed=1]</span><span class="sb-table__sub th-m-in">Used in 2 places</span></td><td><span style="display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--sb-color-gray-600)">[threads-feed feed=1]<button type="button" class="sb-btn sb-btn--ghost sb-btn--icon sb-btn--sm" aria-label="Copy shortcode" title="Copy shortcode" style="color:var(--sb-color-gray-400)"><svg class="sb-th-icon" aria-hidden="true"><use href="#i-copy"/></svg></button></span></td><td style="font-size:13px;color:var(--sb-color-gray-600)">Used in 2 places</td><td class="sb-table__actions"><span style="display:inline-flex;gap:4px"><a class="sb-btn sb-btn--icon sb-btn--sm" href="customizer.html" aria-label="Customize feed" title="Customize feed"><svg class="sb-th-icon" aria-hidden="true"><use href="#i-pencil"/></svg></a><button type="button" class="sb-btn sb-btn--icon sb-btn--sm" aria-label="Duplicate feed" title="Duplicate feed"><svg class="sb-th-icon" aria-hidden="true"><use href="#i-copy"/></svg></button><button type="button" class="sb-btn sb-btn--icon sb-btn--sm" aria-label="Delete feed" title="Delete feed" popovertarget="del" style="color:var(--sb-color-red-700)"><svg class="sb-th-icon" aria-hidden="true"><use href="#i-trash"/></svg></button></span></td></tr>
+<tr><td class="sb-table__check"><label class="sb-check"><input type="checkbox"><span class="sb-sr-only">Select Homepage updates</span></label></td><td><a href="customizer.html" style="font-weight:600;text-decoration:none">Homepage updates</a><span class="sb-table__sub th-m-sc">[threads-feed feed=2]</span><span class="sb-table__sub th-m-in">Used in 1 place</span></td><td><span style="display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--sb-color-gray-600)">[threads-feed feed=2]<button type="button" class="sb-btn sb-btn--ghost sb-btn--icon sb-btn--sm" aria-label="Copy shortcode" title="Copy shortcode" style="color:var(--sb-color-gray-400)"><svg class="sb-th-icon" aria-hidden="true"><use href="#i-copy"/></svg></button></span></td><td style="font-size:13px;color:var(--sb-color-gray-600)">Used in 1 place</td><td class="sb-table__actions"><span style="display:inline-flex;gap:4px"><a class="sb-btn sb-btn--icon sb-btn--sm" href="customizer.html" aria-label="Customize feed" title="Customize feed"><svg class="sb-th-icon" aria-hidden="true"><use href="#i-pencil"/></svg></a><button type="button" class="sb-btn sb-btn--icon sb-btn--sm" aria-label="Duplicate feed" title="Duplicate feed"><svg class="sb-th-icon" aria-hidden="true"><use href="#i-copy"/></svg></button><button type="button" class="sb-btn sb-btn--icon sb-btn--sm" aria-label="Delete feed" title="Delete feed" popovertarget="del" style="color:var(--sb-color-red-700)"><svg class="sb-th-icon" aria-hidden="true"><use href="#i-trash"/></svg></button></span></td></tr>
+<tr><td class="sb-table__check"><label class="sb-check"><input type="checkbox"><span class="sb-sr-only">Select Footer feed</span></label></td><td><a href="customizer.html" style="font-weight:600;text-decoration:none">Footer feed</a><span class="sb-table__sub th-m-sc">[threads-feed feed=3]</span><span class="sb-table__sub th-m-in">Used in 0 places</span></td><td><span style="display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--sb-color-gray-600)">[threads-feed feed=3]<button type="button" class="sb-btn sb-btn--ghost sb-btn--icon sb-btn--sm" aria-label="Copy shortcode" title="Copy shortcode" style="color:var(--sb-color-gray-400)"><svg class="sb-th-icon" aria-hidden="true"><use href="#i-copy"/></svg></button></span></td><td style="font-size:13px;color:var(--sb-color-gray-600)">Used in 0 places</td><td class="sb-table__actions"><span style="display:inline-flex;gap:4px"><a class="sb-btn sb-btn--icon sb-btn--sm" href="customizer.html" aria-label="Customize feed" title="Customize feed"><svg class="sb-th-icon" aria-hidden="true"><use href="#i-pencil"/></svg></a><button type="button" class="sb-btn sb-btn--icon sb-btn--sm" aria-label="Duplicate feed" title="Duplicate feed"><svg class="sb-th-icon" aria-hidden="true"><use href="#i-copy"/></svg></button><button type="button" class="sb-btn sb-btn--icon sb-btn--sm" aria-label="Delete feed" title="Delete feed" popovertarget="del" style="color:var(--sb-color-red-700)"><svg class="sb-th-icon" aria-hidden="true"><use href="#i-trash"/></svg></button></span></td></tr>
+</tbody></table></div>
+  </div>
+  <div class="sb-card" data-when="empty"><div class="sb-empty"><div class="sb-empty__icon" aria-hidden="true"><svg class="sb-th-icon" aria-hidden="true"><use href="#i-reply"/></svg></div><h3 class="sb-empty__title">No feeds yet</h3><p class="sb-empty__text">Create your first feed, connect your Threads account, and drop the shortcode on any page.</p></div></div>
+  <div data-when="loading" aria-busy="true" aria-label="Loading feeds" style="display:flex;height:192px;align-items:center;justify-content:center"><span class="sb-th-spinner"></span></div>
+</main>
+<dialog class="sb-modal" id="del" popover aria-labelledby="del-t"><div class="sb-modal__header"><h2 class="sb-modal__title" id="del-t">Delete feed?</h2><button type="button" class="sb-close" popovertarget="del" popovertargetaction="hide" aria-label="Close">&times;</button></div><div class="sb-modal__body"><p>My Threads Feed will be removed permanently. Pages using its shortcode will stop rendering the feed.</p></div><div class="sb-modal__footer"><button type="button" class="sb-btn" popovertarget="del" popovertargetaction="hide">Cancel</button><button type="button" class="sb-btn sb-btn--danger" popovertarget="del" popovertargetaction="hide">Delete feed</button></div></dialog>
+</div>
+<style>
+.th-m-sc, .th-m-in { display: none; }
+@media (max-width: 1024px) { .sb-table th.th-in, .sb-table tr > td:nth-child(4) { display: none; } .th-m-in { display: block; } }
+@media (max-width: 768px) { .sb-table th.th-sc, .sb-table tr > td:nth-child(3) { display: none; } .th-m-sc { display: block; } }
+</style>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Threads feed editor · SB HTML Kit</title>
+<link rel="stylesheet" href="../styles/tokens.css">
+<link rel="stylesheet" href="../styles/components.css">
+<link rel="stylesheet" href="../styles/kit.css">
+</head>
+<body class="sb-root kit">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></symbol>
+<symbol id="i-palette" viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r="1"/><circle cx="17.5" cy="10.5" r="1"/><circle cx="8.5" cy="7.5" r="1"/><circle cx="6.5" cy="12.5" r="1"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.93 0 1.65-.75 1.65-1.69 0-.44-.18-.84-.44-1.13-.29-.29-.44-.65-.44-1.13a1.64 1.64 0 0 1 1.67-1.67h2c3.05 0 5.55-2.5 5.55-5.55C21.97 6.01 17.46 2 12 2z"/></symbol>
+<symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.4 2.6a1 1 0 0 1 3 3l-9 9a2 2 0 0 1-.85.5l-2.87.84a.5.5 0 0 1-.62-.62l.84-2.87a2 2 0 0 1 .5-.85z"/></symbol>
+<symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+<symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></symbol>
+<symbol id="i-plug" viewBox="0 0 24 24"><path d="M12 22v-5M9 8V2M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/></symbol>
+<symbol id="i-sort" viewBox="0 0 24 24"><path d="m21 16-4 4-4-4M17 20V4M3 8l4-4 4 4M7 4v16"/></symbol>
+<symbol id="i-filter" viewBox="0 0 24 24"><path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3z"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24M10.73 5.08A10.4 10.4 0 0 1 12 5c7 0 10 7 10 7a13.2 13.2 0 0 1-1.67 2.68M6.61 6.61A13.5 13.5 0 0 0 2 12s3 7 10 7a9.7 9.7 0 0 0 5.39-1.61M2 2l20 20"/></symbol>
+<symbol id="i-chev-r" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+<symbol id="i-chev-l" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+<symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3M12 17h.01"/></symbol>
+<symbol id="i-code" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+<symbol id="i-pencil" viewBox="0 0 24 24"><path d="M21.17 6.81a1 1 0 0 0-3.99-3.99L3.84 16.17a2 2 0 0 0-.5.83l-1.32 4.35a.5.5 0 0 0 .62.62l4.35-1.32a2 2 0 0 0 .83-.5z"/></symbol>
+<symbol id="i-settings" viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+<symbol id="i-tablet" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M12 18h.01"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.29 1.5 4.04 3 5.5l7 7Z"/></symbol>
+<symbol id="i-reply" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+<symbol id="i-repost" viewBox="0 0 24 24"><path d="m2 9 3-3 3 3M13 18H7a2 2 0 0 1-2-2V6M22 15l-3 3-3-3M11 6h6a2 2 0 0 1 2 2v10"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="14" height="14" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+</svg>
+<span class="kit-target" id="saved"></span>
+<span class="kit-target" id="loading"></span>
+<span class="kit-target" id="updating"></span>
+<span class="kit-target" id="layout"></span>
+<div class="sb-th-editor kit-frame">
+<input type="checkbox" id="th-preview" hidden>
+<header class="sb-th-bar">
+  <div class="sb-th-bar__side">
+    <label for="th-preview" class="sb-btn sb-btn--icon sb-th-toggle" aria-label="Options"><svg class="sb-th-icon sb-th-eye__on" aria-hidden="true"><use href="#i-eye"/></svg><svg class="sb-th-icon sb-th-eye__off" aria-hidden="true"><use href="#i-settings"/></svg></label>
+    <a class="sb-btn" href="feeds-list.html"><svg class="sb-th-icon" aria-hidden="true"><use href="#i-chev-l"/></svg><span class="sb-th-bar__label">Back to all feeds</span></a>
+  </div>
+  <div class="sb-th-bar__name"><strong>My Threads Feed</strong><button type="button" class="sb-btn sb-btn--ghost sb-btn--icon sb-btn--sm" aria-label="Rename feed" title="Rename feed" style="color:var(--sb-color-gray-400)"><svg class="sb-th-icon" aria-hidden="true"><use href="#i-pencil"/></svg></button></div>
+  <div class="sb-th-bar__side">
+    <a class="sb-btn sb-th-help" href="#"><svg class="sb-th-icon" aria-hidden="true"><use href="#i-help"/></svg><span class="sb-th-bar__label">Help</span></a>
+    <button type="button" class="sb-btn sb-th-btn-dark" popovertarget="embed"><svg class="sb-th-icon" aria-hidden="true"><use href="#i-code"/></svg><span class="sb-th-bar__label">Embed</span></button>
+    <button type="button" class="sb-btn sb-th-btn-cta"><svg class="sb-th-icon" aria-hidden="true"><use href="#i-check"/></svg>Save</button>
+  </div>
+</header>
+<div class="sb-th-body">
+  <aside class="sb-th-side" aria-label="Options">
+    <div class="sb-tabs"><div class="sb-tabs__list" role="radiogroup" aria-label="Panel"><label class="sb-tab"><input type="radio" name="panel" checked>Customize</label><label class="sb-tab"><input type="radio" name="panel">Settings</label></div>
+      <div class="sb-tabs__panel">
+        <div class="sb-th-list">
+          <div class="sb-th-row"><a class="sb-th-row__open" href="#layout"><svg class="sb-th-icon" aria-hidden="true"><use href="#i-grid"/></svg><span>Feed Layout</span><svg class="sb-th-icon" aria-hidden="true"><use href="#i-chev-r"/></svg></a></div>
+          <div class="sb-th-row"><button type="button" class="sb-th-row__open"><svg class="sb-th-icon" aria-hidden="true"><use href="#i-palette"/></svg><span>Color Scheme</span><svg class="sb-th-icon" aria-hidden="true"><use href="#i-chev-r"/></svg></button></div>
+          <div class="sb-th-row"><button type="button" class="sb-th-row__open"><svg class="sb-th-icon" aria-hidden="true"><use href="#i-edit"/></svg><span>Posts</span><svg class="sb-th-icon" aria-hidden="true"><use href="#i-chev-r"/></svg></button></div>
+          <div class="sb-th-row"><button type="button" class="sb-th-row__open"><svg class="sb-th-icon" aria-hidden="true"><use href="#i-refresh"/></svg><span>Feed Refresh</span><svg class="sb-th-icon" aria-hidden="true"><use href="#i-chev-r"/></svg></button></div>
+          <div class="sb-th-group">Sections</div>
+          <div class="sb-th-row"><label class="sb-th-eye"><input type="checkbox" id="eye-header" checked aria-label="Show Header"><svg class="sb-th-icon sb-th-eye__on" aria-hidden="true"><use href="#i-eye"/></svg><svg class="sb-th-icon sb-th-eye__off" aria-hidden="true"><use href="#i-eye-off"/></svg></label><button type="button" class="sb-th-row__open"><svg class="sb-th-icon" aria-hidden="true"><use href="#i-menu"/></svg><span>Header</span><svg class="sb-th-icon" aria-hidden="true"><use href="#i-chev-r"/></svg></button></div>
+          <div class="sb-th-row"><label class="sb-th-eye"><input type="checkbox" id="eye-loadmore" checked aria-label="Show Load More Button"><svg class="sb-th-icon sb-th-eye__on" aria-hidden="true"><use href="#i-eye"/></svg><svg class="sb-th-icon sb-th-eye__off" aria-hidden="true"><use href="#i-eye-off"/></svg></label><button type="button" class="sb-th-row__open"><svg class="sb-th-icon" aria-hidden="true"><use href="#i-more"/></svg><span>Load More Button</span><svg class="sb-th-icon" aria-hidden="true"><use href="#i-chev-r"/></svg></button></div>
+        </div>
+        <div class="sb-th-drill" data-when="layout">
+          <div class="sb-th-drill__head"><a class="sb-th-drill__back" href="#"><svg class="sb-th-icon" aria-hidden="true"><use href="#i-chev-l"/></svg>Customize</a><h3>Feed Layout</h3></div>
+          <section class="sb-th-drill__sec"><h4>Layout</h4>
+            <fieldset class="sb-check-group"><legend class="sb-sr-only">Feed Layout</legend><label class="sb-th-choice"><input type="radio" name="layout" id="lay-list" checked><svg class="sb-th-icon" aria-hidden="true"><use href="#i-menu"/></svg><span>List</span></label><label class="sb-th-choice"><input type="radio" name="layout" id="lay-grid"><svg class="sb-th-icon" aria-hidden="true"><use href="#i-grid"/></svg><span>Grid</span></label><label class="sb-th-choice"><input type="radio" name="layout" id="lay-masonry"><svg class="sb-th-icon" aria-hidden="true"><use href="#i-grid"/></svg><span>Masonry</span><span class="sb-badge"><svg class="sb-th-icon" aria-hidden="true"><use href="#i-lock"/></svg>Basic</span></label><label class="sb-th-choice"><input type="radio" name="layout" id="lay-carousel"><svg class="sb-th-icon" aria-hidden="true"><use href="#i-grid"/></svg><span>Carousel</span><span class="sb-badge"><svg class="sb-th-icon" aria-hidden="true"><use href="#i-lock"/></svg>Basic</span></label></fieldset>
+            <div class="sb-th-cols" style="display:grid;gap:16px"><h4 style="font-size:var(--sb-font-size-sm)">Columns</h4><div class="sb-field"><label class="sb-label" for="c-d">Desktop</label><div style="display:flex;align-items:center;gap:12px"><input id="c-d" type="range" min="1" max="6" value="2" style="flex:1;accent-color:var(--sb-color-wp-blue-500)"><output for="c-d" style="min-width:40px;text-align:right">2</output></div></div><div class="sb-field"><label class="sb-label" for="c-t">Tablet</label><div style="display:flex;align-items:center;gap:12px"><input id="c-t" type="range" min="1" max="4" value="1" style="flex:1;accent-color:var(--sb-color-wp-blue-500)"><output for="c-t" style="min-width:40px;text-align:right">1</output></div></div><div class="sb-field"><label class="sb-label" for="c-m">Mobile</label><div style="display:flex;align-items:center;gap:12px"><input id="c-m" type="range" min="1" max="2" value="1" style="flex:1;accent-color:var(--sb-color-wp-blue-500)"><output for="c-m" style="min-width:40px;text-align:right">1</output></div></div></div>
+            <div class="sb-field sb-field--row"><label class="sb-label" for="num">Number of Posts</label><input id="num" class="sb-input" type="number" min="1" max="100" value="12"></div>
+          </section>
+          <section class="sb-th-drill__sec"><h4>Spacing</h4><div class="sb-field"><label class="sb-label" for="vs">Vertical</label><div style="display:flex;align-items:center;gap:12px"><input id="vs" type="range" min="0" max="48" value="16" style="flex:1;accent-color:var(--sb-color-wp-blue-500)"><output for="vs" style="min-width:40px;text-align:right">16px</output></div></div></section>
+        </div>
+      </div>
+      <div class="sb-tabs__panel sb-th-panel--foot">
+        <div>
+          <div class="sb-th-row"><button type="button" class="sb-th-row__open"><svg class="sb-th-icon" aria-hidden="true"><use href="#i-plug"/></svg><span>Sources</span><svg class="sb-th-icon" aria-hidden="true"><use href="#i-chev-r"/></svg></button></div>
+          <div class="sb-th-row"><button type="button" class="sb-th-row__open"><svg class="sb-th-icon" aria-hidden="true"><use href="#i-sort"/></svg><span>Sort</span><svg class="sb-th-icon" aria-hidden="true"><use href="#i-chev-r"/></svg></button></div>
+          <div class="sb-th-row"><button type="button" class="sb-th-row__open"><svg class="sb-th-icon" aria-hidden="true"><use href="#i-filter"/></svg><span>Filters</span><svg class="sb-th-icon" aria-hidden="true"><use href="#i-chev-r"/></svg></button></div>
+        </div>
+        <div class="sb-th-side__foot"><button type="button" class="sb-btn"><svg class="sb-th-icon" aria-hidden="true"><use href="#i-refresh"/></svg>Clear Feed Cache</button></div>
+      </div>
+    </div>
+  </aside>
+  <section class="sb-th-canvas" aria-label="Preview">
+    <div class="sb-th-canvas__bar"><span>Preview</span>
+      <div class="sb-th-devices" role="radiogroup" aria-label="Preview device">
+        <label title="Desktop preview"><input type="radio" name="dev" id="dev-desktop" checked aria-label="Desktop preview"><svg class="sb-th-icon" aria-hidden="true"><use href="#i-monitor"/></svg></label>
+        <label title="Tablet preview"><input type="radio" name="dev" id="dev-tablet" aria-label="Tablet preview"><svg class="sb-th-icon" aria-hidden="true"><use href="#i-tablet"/></svg></label>
+        <label title="Mobile preview"><input type="radio" name="dev" id="dev-mobile" aria-label="Mobile preview"><svg class="sb-th-icon" aria-hidden="true"><use href="#i-phone"/></svg></label>
+      </div>
+    </div>
+    <div class="sb-th-frame">
+      <div class="sb-th-feed sb-th-posts">
+        <div class="sb-th-feed__head"><span class="sb-th-avatar" aria-hidden="true">S</span>@sample.studio</div>
+        <article class="sb-th-post"><header class="sb-th-post__head"><span class="sb-th-avatar" aria-hidden="true">S</span><div class="sb-th-post__meta"><div class="sb-th-post__author"><a class="sb-th-post__name" href="#" style="color:inherit;text-decoration:none">Sample Studio</a><span class="sb-th-post__handle">@sample.studio</span></div><time class="sb-th-post__date" datetime="2026-12-12">December 12, 2026</time></div></header><p class="sb-th-post__text">Fresh prints just landed in the shop. Which colour should we restock first?</p><div class="sb-th-post__media" role="img" aria-label="Sample photo"></div><div class="sb-th-stats" aria-label="Post engagement"><span class="sb-th-stat" aria-label="1.2K likes"><svg class="sb-th-icon" aria-hidden="true"><use href="#i-heart"/></svg>1.2K</span><span class="sb-th-stat" aria-label="48 replies"><svg class="sb-th-icon" aria-hidden="true"><use href="#i-reply"/></svg>48</span><span class="sb-th-stat" aria-label="16 reposts"><svg class="sb-th-icon" aria-hidden="true"><use href="#i-repost"/></svg>16</span><span class="sb-th-stat" aria-label="9.8K views"><svg class="sb-th-icon" aria-hidden="true"><use href="#i-eye"/></svg>9.8K</span></div><a class="sb-th-permalink" href="#">View on Threads</a></article><article class="sb-th-post"><header class="sb-th-post__head"><span class="sb-th-avatar" aria-hidden="true">S</span><div class="sb-th-post__meta"><div class="sb-th-post__author"><a class="sb-th-post__name" href="#" style="color:inherit;text-decoration:none">Sample Studio</a><span class="sb-th-post__handle">@sample.studio</span></div><time class="sb-th-post__date" datetime="2026-12-10">December 10, 2026</time></div></header><p class="sb-th-repost-badge"><svg class="sb-th-icon" aria-hidden="true"><use href="#i-repost"/></svg>Reposted</p><div class="sb-th-repost"><div class="sb-th-repost__head"><span class="sb-th-avatar" aria-hidden="true">S</span>@sample.makers</div><p class="sb-th-post__text">Behind the scenes of our weekend market stall. Thanks to everyone who stopped by!</p></div><div class="sb-th-stats" aria-label="Post engagement"><span class="sb-th-stat" aria-label="342 likes"><svg class="sb-th-icon" aria-hidden="true"><use href="#i-heart"/></svg>342</span><span class="sb-th-stat" aria-label="12 replies"><svg class="sb-th-icon" aria-hidden="true"><use href="#i-reply"/></svg>12</span><span class="sb-th-stat" aria-label="5 reposts"><svg class="sb-th-icon" aria-hidden="true"><use href="#i-repost"/></svg>5</span><span class="sb-th-stat" aria-label="2.4K views"><svg class="sb-th-icon" aria-hidden="true"><use href="#i-eye"/></svg>2.4K</span></div><a class="sb-th-permalink" href="#">View on Threads</a></article><article class="sb-th-post"><header class="sb-th-post__head"><span class="sb-th-avatar" aria-hidden="true">S</span><div class="sb-th-post__meta"><div class="sb-th-post__author"><a class="sb-th-post__name" href="#" style="color:inherit;text-decoration:none">Sample Studio</a><span class="sb-th-post__handle">@sample.studio</span></div><time class="sb-th-post__date" datetime="2026-12-08">December 8, 2026</time></div></header><p class="sb-th-post__text">Studio hours this week: Tuesday to Saturday, 10 to 6. Come say hi.</p><div class="sb-th-stats" aria-label="Post engagement"><span class="sb-th-stat" aria-label="87 likes"><svg class="sb-th-icon" aria-hidden="true"><use href="#i-heart"/></svg>87</span><span class="sb-th-stat" aria-label="3 replies"><svg class="sb-th-icon" aria-hidden="true"><use href="#i-reply"/></svg>3</span><span class="sb-th-stat" aria-label="1 reposts"><svg class="sb-th-icon" aria-hidden="true"><use href="#i-repost"/></svg>1</span><span class="sb-th-stat" aria-label="910 views"><svg class="sb-th-icon" aria-hidden="true"><use href="#i-eye"/></svg>910</span></div><a class="sb-th-permalink" href="#">View on Threads</a></article>
+        <button type="button" class="sb-th-loadmore"><svg class="sb-th-icon" aria-hidden="true"><use href="#i-refresh"/></svg>Load more</button>
+      </div>
+      <div class="sb-th-feed" data-when="loading" aria-busy="true" aria-label="Loading preview"><div class="sb-th-post" aria-hidden="true"><div class="sb-th-post__head"><span class="sb-skeleton sb-skeleton--circle"></span><div style="flex:1;display:grid;gap:6px"><span class="sb-skeleton" style="width:96px"></span><span class="sb-skeleton" style="width:64px"></span></div></div><span class="sb-skeleton" style="width:92%"></span><span class="sb-skeleton" style="width:75%"></span><span class="sb-skeleton sb-skeleton--block" style="aspect-ratio:16/10;height:auto"></span></div><div class="sb-th-post" aria-hidden="true"><div class="sb-th-post__head"><span class="sb-skeleton sb-skeleton--circle"></span><div style="flex:1;display:grid;gap:6px"><span class="sb-skeleton" style="width:96px"></span><span class="sb-skeleton" style="width:64px"></span></div></div><span class="sb-skeleton" style="width:92%"></span><span class="sb-skeleton" style="width:75%"></span><span class="sb-skeleton sb-skeleton--block" style="aspect-ratio:16/10;height:auto"></span></div><div class="sb-th-post" aria-hidden="true"><div class="sb-th-post__head"><span class="sb-skeleton sb-skeleton--circle"></span><div style="flex:1;display:grid;gap:6px"><span class="sb-skeleton" style="width:96px"></span><span class="sb-skeleton" style="width:64px"></span></div></div><span class="sb-skeleton" style="width:92%"></span><span class="sb-skeleton" style="width:75%"></span><span class="sb-skeleton sb-skeleton--block" style="aspect-ratio:16/10;height:auto"></span></div></div>
+      <div class="sb-th-updating" data-when="updating" role="status">Updating...</div>
+    </div>
+  </section>
+</div>
+<div class="sb-toast sb-toast--success" data-when="saved" role="status" style="position:fixed;right:16px;bottom:16px;z-index:5"><div class="sb-toast__body"><strong class="sb-toast__title">Feed saved</strong></div><button type="button" class="sb-close" aria-label="Dismiss">&times;</button></div>
+<dialog class="sb-modal" id="embed" popover aria-labelledby="embed-t"><div class="sb-modal__header"><h2 class="sb-modal__title" id="embed-t">Embed Feed</h2><button type="button" class="sb-close" popovertarget="embed" popovertargetaction="hide" aria-label="Close">&times;</button></div><div class="sb-modal__body" style="display:grid;gap:16px"><div class="sb-field"><span class="sb-label">Post or a Page</span><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="sb-btn sb-btn--primary">Create Page and Go</button><button type="button" class="sb-btn">Add and Go to Page</button></div><p class="sb-help">Saved as a draft, so nothing is public until you publish it.</p></div><div class="sb-field sb-field--row"><div><span class="sb-label">Add to a Widget</span><p class="sb-help">Drop it into a sidebar or footer area.</p></div><button type="button" class="sb-btn">Open Widgets</button></div><div class="sb-field"><label class="sb-label" for="sc">Use a shortcode</label><div style="display:flex;gap:8px"><input id="sc" class="sb-input" value="[threads-feed feed=1]" readonly><button type="button" class="sb-btn">Copy</button></div></div></div></dialog>
+</div>
+<style>
+body:not(:has(#layout:target)) [data-when~="layout"], body:not(:has(#updating:target)) [data-when~="updating"] { display: none !important; }
+body:has(#layout:target) .sb-th-list, body:has(#loading:target) .sb-th-posts { display: none; }
+.sb-th-editor:has(#lay-list:checked) .sb-th-cols, .sb-th-editor:has(#eye-header:not(:checked)) .sb-th-feed__head, .sb-th-editor:has(#eye-loadmore:not(:checked)) .sb-th-loadmore { display: none !important; }
+</style>
+</body>
+</html>
