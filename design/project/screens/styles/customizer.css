@@ -52,22 +52,27 @@
 .sb-cz-tip { position: relative; display: inline-flex; margin-inline-start: 10px; }
 .sb-cz-tip__icon { display: inline-flex; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
 .sb-cz-tip__icon svg { width: 14px; height: 14px; fill: currentColor; }
-.sb-cz-tip__bubble { position: absolute; top: 24px; left: 50%; z-index: 100; width: max-content; max-width: 300px; padding: 8px 11px; font-size: 13px; font-weight: 400; line-height: 1.5em; color: var(--sb-cz-muted); text-align: center; background: #fff; box-shadow: 0 5px 10px rgba(0, 0, 0, .3); transform: translateX(-50%); visibility: hidden; opacity: 0; }
-.sb-cz-tip:hover .sb-cz-tip__bubble, .sb-cz-tip:focus-within .sb-cz-tip__bubble, .sb-cz-tip.is-open .sb-cz-tip__bubble { visibility: visible; opacity: 1; }
+.sb-cz-tip__icon[data-focus-visible] { outline: 2px solid var(--sb-cz-accent); outline-offset: 2px; }
+/* the bubble is a react-aria Tooltip: it places itself under the icon (top 24px, centred) */
+.sb-cz-tip__bubble { z-index: 100; width: max-content; max-width: 300px; padding: 8px 11px; font-size: 13px; font-weight: 400; line-height: 1.5em; color: var(--sb-cz-muted); text-align: center; background: #fff; box-shadow: 0 5px 10px rgba(0, 0, 0, .3); outline: 0; }
 
-/* ---------- toggle (sbf-switch): a checkbox with role="switch" ---------- */
-.sb-cz-switch { appearance: none; position: relative; flex: none; width: 36px; height: 18px; margin: 0; padding: 0; border: 0; border-radius: 25px; background: var(--sb-cz-border); cursor: pointer; transition: background-color .2s ease-in-out; }
+/* ---------- toggle (sbf-switch): a react-aria Switch, the track a span inside its label ---------- */
+.sb-cz-switch-row { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; }
+.sb-cz-switch { position: relative; flex: none; box-sizing: border-box; width: 36px; height: 18px; border-radius: 25px; background: var(--sb-cz-border); transition: background-color .2s ease-in-out; }
 .sb-cz-switch::before { content: ""; position: absolute; top: 2px; inset-inline-start: 3px; width: 14px; height: 14px; border-radius: 25px; background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, .25); transition: transform .2s ease-in-out; }
-.sb-cz-switch:checked { background: var(--sb-cz-accent); }
-.sb-cz-switch:checked::before { transform: translateX(16px); }
-.sb-cz-control[disabled] .sb-cz-switch:checked { background: var(--sb-cz-border); }
-.sb-root .sb-cz-switch:focus-visible, .sb-cz-switch.is-focus { outline: 2px solid var(--sb-cz-accent); outline-offset: 2px; }
+[data-selected] > .sb-cz-switch { background: var(--sb-cz-accent); }
+[data-selected] > .sb-cz-switch::before { transform: translateX(16px); }
+[dir=rtl] [data-selected] > .sb-cz-switch::before { transform: translateX(-16px); }
+[data-disabled][data-selected] > .sb-cz-switch { background: var(--sb-cz-border); }
+[data-disabled].sb-cz-switch-row { cursor: not-allowed; }
+.sb-cz-control[data-locked] .sb-cz-switch { opacity: .5; }
+[data-focus-visible] > .sb-cz-switch, [data-force=focus] .sb-cz-switch { outline: 2px solid var(--sb-cz-accent); outline-offset: 2px; }
 
 /* ---------- number, text, select (sbf-input, sbf-select) ---------- */
 .sb-cz-input, .sb-cz-select { box-sizing: border-box; width: 100%; height: var(--sb-cz-input-h); margin: 0; padding: 0 10px; font: inherit; font-size: 14px; line-height: 28px; color: #2c3338; background-color: #fff; border: 1px solid var(--sb-cz-border); border-radius: var(--sb-cz-input-radius); outline: none; box-shadow: none; }
-.sb-root .sb-cz-input:focus-visible, .sb-root .sb-cz-select:focus-visible, .sb-cz-input.is-focus, .sb-cz-select.is-focus, .sb-cz-select[data-focused], [data-force=focus] .sb-cz-select { border-color: #8c8f9a; outline: none; box-shadow: none; }
-.sb-cz-input:disabled, .sb-cz-select:disabled, .sb-cz-select[data-disabled] { background-color: var(--sb-cz-field-bg); border-color: var(--sb-cz-pale); }
-.sb-cz-input[aria-invalid="true"], .sb-cz-select[aria-invalid="true"], [data-invalid] .sb-cz-select { border-color: var(--sb-color-feedback-error-fg); }
+.sb-root .sb-cz-input:focus, .sb-root .sb-cz-select:focus-visible, .sb-cz-input[data-focused], .sb-cz-select[data-focused], [data-force=focus] :is(.sb-cz-select, .sb-cz-input) { border-color: #8c8f9a; outline: none; box-shadow: none; }
+.sb-cz-input:disabled, .sb-cz-input[data-disabled], .sb-cz-select:disabled, .sb-cz-select[data-disabled] { background-color: var(--sb-cz-field-bg); border-color: var(--sb-cz-pale); }
+.sb-cz-input[aria-invalid="true"], .sb-cz-input[data-invalid], .sb-cz-select[aria-invalid="true"], [data-invalid] .sb-cz-select { border-color: var(--sb-color-feedback-error-fg); }
 .sb-cz-input--compact { --sb-cz-input-h: 36px; --sb-cz-input-radius: 1px 0 0 1px; }
 .sb-cz-select { appearance: none; padding-inline-end: 20px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; border-radius: 0; cursor: pointer; background: #fff url("data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23434960' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 10px center / 10px 6px; }
 /* react-aria Select: the trigger is a button drawn as the native select (hover keeps the border, only the text colour

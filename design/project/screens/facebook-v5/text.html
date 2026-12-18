@@ -8,28 +8,28 @@
 <link rel="stylesheet" href="../styles/components.css">
 <link rel="stylesheet" href="../styles/customizer.css">
 <link rel="stylesheet" href="../styles/kit.css">
+<script type="module" src="../lib/facebook-v5/text.js"></script>
 </head>
 <body class="sb-root kit">
 
 <main class="kit-page">
-<header class="kit-head"><p class="kit-eyebrow">Facebook v5 customizer</p><h1>Text</h1><p>x-control "text": a one-line string, with maxLength from the schema. Used in Settings (Report email addresses) and in app components.</p></header>
-<section class="kit-sec" aria-labelledby="s0"><h2 id="s0"><span class="kit-num">00</span>States</h2>
-<div class="kit-board"><div class="kit-grid" style="--kit-min:300px">
-<div class="kit-cell"><div class="kit-show kit-show--block"><div style="max-width:335px"><div class="sb-cz-control"><div class="sb-cz-control__main"><label class="sb-cz-control__label" for="x1">Report email addresses</label><input type="text" id="x1" class="sb-cz-input" value="" placeholder="name@example.com"></div></div></div></div><span class="kit-label">empty</span></div>
-<div class="kit-cell"><div class="kit-show kit-show--block"><div style="max-width:335px"><div class="sb-cz-control"><div class="sb-cz-control__main"><label class="sb-cz-control__label" for="x2">Report email addresses</label><input type="text" id="x2" class="sb-cz-input" value="team@example.com"></div></div></div></div><span class="kit-label">filled (changed)</span></div>
-<div class="kit-cell"><div class="kit-show kit-show--block"><div style="max-width:335px"><div class="sb-cz-control"><div class="sb-cz-control__main"><label class="sb-cz-control__label" for="x3">Report email addresses</label><input type="text" id="x3" class="sb-cz-input is-focus" value="team@example.com"></div></div></div></div><span class="kit-label">focus</span></div>
-<div class="kit-cell"><div class="kit-show kit-show--block"><div style="max-width:335px"><div class="sb-cz-control"><div class="sb-cz-control__main"><label class="sb-cz-control__label" for="x4">Report email addresses</label><input type="text" id="x4" class="sb-cz-input" value="team@example.com" aria-describedby="x4-help"></div><p class="sb-cz-control__help" id="x4-help">Separate several with commas.</p></div></div></div><span class="kit-label">with help</span></div>
-<div class="kit-cell"><div class="kit-show kit-show--block"><div style="max-width:335px"><div class="sb-cz-control"><div class="sb-cz-control__main"><label class="sb-cz-control__label" for="x5">Report email addresses</label><input type="text" id="x5" class="sb-cz-input" value="team@" aria-describedby="x5-error" aria-invalid="true"></div><p class="sb-cz-control__error" id="x5-error">Enter a valid email address.</p></div></div></div><span class="kit-label">error</span></div>
-<div class="kit-cell"><div class="kit-show kit-show--block"><div style="max-width:335px"><fieldset class="sb-cz-control" disabled><div class="sb-cz-control__main"><label class="sb-cz-control__label" for="x6">Report email addresses<span class="sb-cz-pro">PRO</span></label><input type="text" id="x6" class="sb-cz-input" value="team@example.com" disabled aria-describedby="x6-pro"></div><p class="sb-cz-control__help" id="x6-pro"><a href="#upgrade">Available in Pro</a></p></fieldset></div></div><span class="kit-label">Pro-locked (disabled)</span></div>
-</div></div>
+<header class="kit-head"><p class="kit-eyebrow">Facebook v5 customizer</p><h1>Text</h1><p>x-control "text": a single-line string, held to maxLength, on a react-aria TextField. 40px field, 1px radius, the placeholder when empty.</p><p class="kit-twin">Same as in Threads: <a href="../threads/text.html">text.html</a></p></header>
+<section class="kit-sec" aria-labelledby="h0"><h2 id="h0"><span class="kit-num">00</span>States</h2>
+<div class="kit-board"><div class="kit-grid" id="states" style="--kit-min:375px"></div></div>
 </section>
-<section class="kit-sec" aria-labelledby="s1"><h2 id="s1"><span class="kit-num">01</span>HTML <span class="kit-desc">Copy and paste. Needs tokens.css, components.css and customizer.css.</span></h2>
-<div class="kit-stack"><details class="kit-code" open><summary>Text</summary><pre><code>&lt;div class="sb-cz-control"&gt;
-&lt;div class="sb-cz-control__main"&gt;
-&lt;label class="sb-cz-control__label" for="reportEmails"&gt;Report email addresses&lt;/label&gt;
-&lt;input type="text" id="reportEmails" class="sb-cz-input" value="team@example.com"&gt;
-&lt;/div&gt;
-&lt;/div&gt;</code></pre></details></div>
+<section class="kit-sec" aria-labelledby="h1"><h2 id="h1"><span class="kit-num">01</span>TSX <span class="kit-desc">react-aria-components TextField, Input, Label, Text. Needs tokens.css, components.css and customizer.css.</span></h2>
+<div class="kit-stack"><details class="kit-code" open><summary>Text</summary><pre><code>import { Text } from &quot;src/facebook-v5/Text&quot;;
+
+&lt;Text
+  label=&quot;Button Text&quot;
+  placeholder=&quot;Load more&quot;
+  maxLength={100}
+  value={buttonText}
+  onChange={setButtonText}
+  help=&quot;Optional help line.&quot;
+  error={buttonTextError}
+  locked={!isPro}
+/&gt;</code></pre></details></div>
 </section>
 </main>
 </body>
