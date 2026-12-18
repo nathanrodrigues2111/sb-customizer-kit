@@ -1,0 +1,18 @@
+/* Facebook v5 skin: preview chrome (custom-facebook-feed-pro 7c63c53d5 components/Editor.css .sbfb-editor__preview,
+   .sb-preview-top-chooser, .sb-preview-chooser, .sbfb-editor__frame; customizer/PreviewSkeleton.css over the kernel's
+   skeleton.css). Needs field.css first. */
+[data-skin="facebook-v5"] .sb-previewbar { display: flex; align-items: center; padding: 18px 0 4px; color: var(--sb-cz-muted); }
+[data-skin="facebook-v5"] .sb-previewbar__title { font-size: 12px; font-weight: 700; line-height: 160%; letter-spacing: .05em; text-transform: uppercase; color: var(--sb-cz-muted); }
+[data-skin="facebook-v5"] .sb-previewbar__devices { display: flex; align-items: center; justify-content: center; height: 36px; margin-left: auto; padding: 0 2px; background: var(--sb-cz-pale); border-radius: 1px; }
+[data-skin="facebook-v5"] .sb-previewbar__device { display: flex; align-items: center; justify-content: center; width: 40px; height: 32px; padding: 0; color: var(--sb-cz-ink); background: unset; border: 0; cursor: pointer; }
+[data-skin="facebook-v5"] .sb-previewbar__icon { display: flex; }
+[data-skin="facebook-v5"] .sb-previewbar__device svg { fill: currentColor; }
+[data-skin="facebook-v5"] .sb-previewbar__device:is([data-selected], [data-hovered], [data-force=hover]) { background: #fff; border-radius: 1px; box-shadow: 0 1px 1px rgba(0, 0, 0, .25); }
+[data-skin="facebook-v5"] .sb-previewbar__device:is([data-focus-visible], [data-force=focus]) { outline: 2px solid var(--sb-color-focus-ring); outline-offset: -2px; }
+[data-skin="facebook-v5"] .sb-preview { display: flex; flex-direction: column; }
+[data-skin="facebook-v5"] .sb-preview__frame { box-sizing: border-box; width: 100%; margin: 0 auto; background: #fff; border-radius: var(--sb-radius-md); box-shadow: 0 0 0 1px var(--sb-color-border-subtle); }
+[data-skin="facebook-v5"] .sb-preview__updating { display: none; }
+[data-skin="facebook-v5"] .sb-pskel { display: flex; flex-direction: column; gap: 16px; width: 100%; max-width: 600px; margin: 0 auto; }
+[data-skin="facebook-v5"] .sb-pskel__card { display: flex; flex-direction: column; gap: 12px; padding: 16px; background: #fff; border-radius: var(--sb-radius-md, 4px); box-shadow: 0 0 0 1px var(--sb-color-border-subtle, #e7e9ec); }
+[data-skin="facebook-v5"] .sb-pskel__block, [data-skin="facebook-v5"] .sb-pskel__line { display: block; border-radius: 2px; background: #e7e9ec; }
+[data-skin="facebook-v5"] .sb-pskel__line { height: 12px; }

@@ -62,13 +62,13 @@ export const FB_SKELETON_CARD: SkeletonPart[] = [{ block: 160 }, { line: "100%" 
 
 export function PreviewSkeleton({ cards = 3, columns = 1, card = FB_SKELETON_CARD }: { cards?: number; columns?: number; card?: SkeletonPart[] }) {
   return (
-    <div className="sb-skeleton" style={{ "--cols": columns } as CSSProperties} aria-hidden="true">
+    <div className="sb-pskel" style={{ "--cols": columns } as CSSProperties} aria-hidden="true">
       {Array.from({ length: cards }, (_, i) => (
-        <div key={i} className="sb-skeleton__card">
+        <div key={i} className="sb-pskel__card">
           {card.map((p, j) => "head" in p
-            ? <div key={j} className="sb-skeleton__head"><span className="sb-skeleton__avatar" /><span className="sb-skeleton__lines"><span className="sb-skeleton__line" style={{ width: p.head[0] }} /><span className="sb-skeleton__line sb-skeleton__line--sm" style={{ width: p.head[1] }} /></span></div>
-            : "line" in p ? <span key={j} className={p.tone ? `sb-skeleton__line sb-skeleton__line--${p.tone}` : "sb-skeleton__line"} style={{ width: p.line }} />
-            : <span key={j} className="sb-skeleton__block" style={typeof p.block === "number" ? { height: p.block } : { aspectRatio: p.block }} />)}
+            ? <div key={j} className="sb-pskel__head"><span className="sb-pskel__avatar" /><span className="sb-pskel__lines"><span className="sb-pskel__line" style={{ width: p.head[0] }} /><span className="sb-pskel__line sb-pskel__line--sm" style={{ width: p.head[1] }} /></span></div>
+            : "line" in p ? <span key={j} className={p.tone ? `sb-pskel__line sb-pskel__line--${p.tone}` : "sb-pskel__line"} style={{ width: p.line }} />
+            : <span key={j} className="sb-pskel__block" style={typeof p.block === "number" ? { height: p.block } : { aspectRatio: p.block }} />)}
         </div>
       ))}
     </div>

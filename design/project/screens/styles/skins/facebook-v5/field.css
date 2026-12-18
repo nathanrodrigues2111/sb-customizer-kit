@@ -29,11 +29,11 @@
 /* the PRO pill (sb-breadcrumb-pro-label) */
 [data-skin="facebook-v5"] .sb-pill { position: relative; top: -1px; display: inline-flex; flex: none; align-items: center; height: 16px; margin: 0 0 0 6px; padding: 0 5px; font-size: 10px; font-weight: 700; line-height: 1; letter-spacing: .06em; vertical-align: middle; color: #fff; background: var(--sb-cz-red); border-radius: 3px; text-transform: uppercase; }
 /* the info tip (sbf-infotip): a react-aria Tooltip under the icon */
-[data-skin="facebook-v5"] .sb-tip { position: relative; display: inline-flex; margin-inline-start: 10px; }
-[data-skin="facebook-v5"] .sb-tip__icon { display: inline-flex; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
-[data-skin="facebook-v5"] .sb-tip__icon svg { width: 14px; height: 14px; fill: currentColor; }
-[data-skin="facebook-v5"] .sb-tip__icon[data-focus-visible] { outline: 2px solid var(--sb-cz-accent); outline-offset: 2px; }
-[data-skin="facebook-v5"] .sb-tip__bubble { z-index: 100; width: max-content; max-width: 300px; padding: 8px 11px; font-size: 13px; font-weight: 400; line-height: 1.5em; color: var(--sb-cz-muted); text-align: center; background: #fff; box-shadow: 0 5px 10px rgba(0, 0, 0, .3); outline: 0; }
+[data-skin="facebook-v5"] .sb-infotip { position: relative; display: inline-flex; margin-inline-start: 10px; }
+[data-skin="facebook-v5"] .sb-infotip__icon { display: inline-flex; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
+[data-skin="facebook-v5"] .sb-infotip__icon svg { width: 14px; height: 14px; fill: currentColor; }
+[data-skin="facebook-v5"] .sb-infotip__icon[data-focus-visible] { outline: 2px solid var(--sb-cz-accent); outline-offset: 2px; }
+[data-skin="facebook-v5"] .sb-infotip__bubble { z-index: 100; width: max-content; max-width: 300px; padding: 8px 11px; font-size: 13px; font-weight: 400; line-height: 1.5em; color: var(--sb-cz-muted); text-align: center; background: #fff; box-shadow: 0 5px 10px rgba(0, 0, 0, .3); outline: 0; }
 /* a locked or disabled control: the field dims, the label and its pill do not (controls.css:581-596) */
 [data-skin="facebook-v5"] .sb-field:is([data-locked], [data-disabled]) .sb-field__main > :not(label, .sb-field__label, .sb-field__head) { opacity: .5; }
 [data-skin="facebook-v5"] .sb-field[data-locked] :is(button, label, input) { cursor: not-allowed; }
