@@ -3,15 +3,16 @@
 // Switch, then From and To, each a Specific or Relative RadioGroup and a date or relative field). They keep the
 // kernel's sbf-* and the plugin's sbfb-* classes, styled by the Facebook v5 skin (editor.css).
 import { useState } from "react";
-import { Button, Input, Label, Radio, RadioGroup, Switch, TextArea, TextField, Tooltip, TooltipTrigger } from "react-aria-components";
+import { Button, ButtonContext, Input, Label, Radio, RadioGroup, Switch, TextArea, TextField, Tooltip, TooltipTrigger } from "react-aria-components";
 import { UI_ICONS } from "./fbArt";
 
-const InfoTip = ({ label, text, isOpen }: { label: string; text: string; isOpen?: boolean }) => (
+export const InfoTip = ({ label, text, isOpen }: { label: string; text: string; isOpen?: boolean }) => (
   <span className="sbf-infotip">
-    <TooltipTrigger delay={0} closeDelay={0} {...(isOpen && { isOpen: true })}>
+    {/* inside a Select or a field, the tip is its own button, not the field's trigger */}
+    <ButtonContext.Provider value={null}><TooltipTrigger delay={0} closeDelay={0} {...(isOpen && { isOpen: true })}>
       <Button className="sbf-infotip__icon" aria-label={`About ${label}`}><span aria-hidden="true" style={{ display: "contents" }} dangerouslySetInnerHTML={{ __html: UI_ICONS.info }} /></Button>
       <Tooltip className="sbf-infotip__tip sbf-infotip__tip--rac" placement="bottom" offset={10}>{text}</Tooltip>
-    </TooltipTrigger>
+    </TooltipTrigger></ButtonContext.Provider>
   </span>
 );
 

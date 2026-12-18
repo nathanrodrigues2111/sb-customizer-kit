@@ -2,7 +2,7 @@
 // optional info tip, and the lines under the field: the plan line, help, error. Classes are neutral (sb-field*);
 // each plugin's look is its skin (styles/skins/<plugin>/field.css, scoped by [data-skin]).
 import type { ReactNode } from "react";
-import { Button, Label, Text, Tooltip, TooltipTrigger } from "react-aria-components";
+import { Button, ButtonContext, Label, Text, Tooltip, TooltipTrigger } from "react-aria-components";
 
 export interface FieldProps {
   label: string;
@@ -31,12 +31,13 @@ export const Pill = ({ plan = "PRO" }: { plan?: string }) => <span className="sb
 export function Tip({ text, label, isOpen }: { text: string; label: string; isOpen?: boolean }) {
   return (
     <span className="sb-infotip">
-      <TooltipTrigger delay={0} closeDelay={0} {...(isOpen && { isOpen: true })}>
+      {/* inside a Select or a field, the tip is its own button, not the field's trigger */}
+      <ButtonContext.Provider value={null}><TooltipTrigger delay={0} closeDelay={0} {...(isOpen && { isOpen: true })}>
         <Button className="sb-infotip__icon" aria-label={`About ${label}`}>
           <svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M6.33 5h1.34V3.67H6.33V5ZM7 12.33A5.34 5.34 0 0 1 1.67 7 5.34 5.34 0 0 1 7 1.67 5.34 5.34 0 0 1 12.33 7 5.34 5.34 0 0 1 7 12.33ZM7 .33a6.67 6.67 0 1 0 0 13.34A6.67 6.67 0 0 0 7 .33Zm-.67 10h1.34v-4H6.33v4Z" /></svg>
         </Button>
         <Tooltip className="sb-infotip__bubble" placement="bottom" offset={10}>{text}</Tooltip>
-      </TooltipTrigger>
+      </TooltipTrigger></ButtonContext.Provider>
     </span>
   );
 }

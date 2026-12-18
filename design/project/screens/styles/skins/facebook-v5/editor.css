@@ -1136,3 +1136,13 @@
 [data-skin="facebook-v5"] .sbfb-date-range__side .sbf-segmented__item[data-selected] { background: #fff; color: #2a65db; border: 0; border-radius: 4px; }
 [data-skin="facebook-v5"] .sbf-infotip__tip--rac, [data-skin="facebook-v5"] .sbfb-tip__content--rac { position: absolute; transform: none; }
 [data-skin="facebook-v5"] .sbf-input[data-force=focus] { border: 1px solid var(--sbf-control-input-focus-border); }
+/* a react-aria Select drawn as the kernel's native select; its list has no design source (the browser paints the native
+   one): a plain WordPress-style list at the trigger width */
+[data-skin="facebook-v5"] .sbf-select--rac { display: block; text-align: start; cursor: pointer; }
+[data-skin="facebook-v5"] .sbf-select--rac:is([data-focused], [data-force=focus]) { border: 1px solid var(--sbf-control-input-focus-border); }
+[data-skin="facebook-v5"] .sbf-select__popover { width: var(--trigger-width); margin-top: -1px; background: #fff; border: 1px solid #8c8f9a; box-shadow: 0 2px 6px rgb(0 0 0 / .12); outline: 0; }
+[data-skin="facebook-v5"] .sbf-select__list { padding: 4px 0; outline: 0; }
+[data-skin="facebook-v5"] .sbf-select__item { padding: 6px 10px; font-size: 14px; line-height: 20px; color: #2c3338; cursor: pointer; outline: 0; }
+[data-skin="facebook-v5"] .sbf-select__item:is([data-hovered], [data-focused]) { background: #f3f4f5; }
+[data-skin="facebook-v5"] .sbf-select__item[data-selected] { font-weight: 600; color: #141b38; }
+[data-skin="facebook-v5"] .sbf-input[data-invalid] { border-color: var(--sb-color-feedback-error-fg, #d72c2c); }
