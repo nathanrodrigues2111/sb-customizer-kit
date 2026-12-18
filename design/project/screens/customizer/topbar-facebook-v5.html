@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Top bar · SB HTML Kit</title>
+<link rel="stylesheet" href="../styles/tokens.css">
+<link rel="stylesheet" href="../styles/components.css">
+<link rel="stylesheet" href="../styles/skins/facebook-v5/field.css">
+<link rel="stylesheet" href="../styles/skins/facebook-v5/topbar.css">
+<link rel="stylesheet" href="../styles/kit.css">
+<script type="module" src="../lib/customizer/topbar.js"></script>
+</head>
+<body class="sb-root kit" data-skin="facebook-v5">
+
+<main class="kit-page">
+<header class="kit-head"><p class="kit-eyebrow">Facebook v5 customizer</p><h1>Top bar</h1><p>The customizer top bar: All Feeds, the feed name with its rename button (a react-aria TextField while editing), Help, Embed and Save. While saving the bar runs along the bottom and Save waits; a blocked Save shows its reason beside it.</p></header>
+<section class="kit-sec" aria-labelledby="h0"><h2 id="h0"><span class="kit-num">00</span>States</h2>
+<div class="kit-board"><div class="kit-grid" id="states" style="--kit-min:100%"></div></div>
+</section>
+<section class="kit-sec" aria-labelledby="h1"><h2 id="h1"><span class="kit-num">01</span>TSX <span class="kit-desc">react-aria-components Link, Button, TextField, Input. Facebook v5 skin: tokens.css, components.css, skins/facebook-v5/field.css and the component skin.</span></h2>
+<div class="kit-stack"><details class="kit-code" open><summary>Top bar</summary><pre><code>import { Topbar } from &quot;src/base/Topbar&quot;;
+
+&lt;Topbar
+  name={feed.name}
+  nameError={renameError}
+  onRename={rename}
+  onBack={goToFeeds}
+  onEmbed={openEmbed}
+  onSave={save}
+  saving={saving}
+  blocked={saveBlockedReason}
+/&gt;</code></pre></details></div>
+</section>
+</main>
+</body>
+</html>

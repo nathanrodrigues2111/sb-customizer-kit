@@ -1,0 +1,6 @@
+/* Facebook v5 skin: a locked control (kernel Field, locked: a Pro option in Free). The field is disabled and dimmed but
+   its label, which carries the PRO pill, and the "Available in Pro" link under it. No hit area: that is the Threads look. Needs field.css. */
+[data-skin="facebook-v5"] .sb-locked__hit { display: none; }
+[data-skin="facebook-v5"] .sb-field[data-locked] .sb-field__main > :not(label, .sb-field__label, .sb-field__head), [data-skin="facebook-v5"] .sb-field[data-locked] .sb-field__options { opacity: .5; }
+[data-skin="facebook-v5"] .sb-field[data-locked] :is(button, label, input) { cursor: not-allowed; }
+[data-skin="facebook-v5"] .sb-pill > .sb-ico { display: none; }

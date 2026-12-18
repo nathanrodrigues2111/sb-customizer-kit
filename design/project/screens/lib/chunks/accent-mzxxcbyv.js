@@ -1,0 +1,2 @@
+import{e,t}from"./accent-rzrf1shk.js";import{x}from"./accent-xav84ygb.js";import{Ht}from"./accent-3f7xmph4.js";var Sa=({plan:o="PRO"})=>t("span",{className:"sb-pill",children:[e(Ht,{size:12}),o]});function n({plan:o="PRO",label:a,onUpgrade:l,children:s}){return t("div",{className:"sb-locked","data-locked":!0,children:[e("div",{className:"sb-locked__body",children:s}),e(x,{className:"sb-locked__hit","aria-label":`${a}, requires ${o}. Opens the upgrade dialog.`,onPress:l,children:e(Sa,{plan:o})})]})}var te=(o,a,l)=>a?e(n,{...l,children:o}):o;
+export{Sa,te};
