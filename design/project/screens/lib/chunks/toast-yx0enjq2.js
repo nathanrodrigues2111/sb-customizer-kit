@@ -1,0 +1,2 @@
+import{e,t}from"./toast-5hbgkpcm.js";import{te,Ye,ua,ia,Wt,fa}from"./toast-rjhncrc9.js";function M({panel:n="Feed Layout",section:i="Layout",label:o,value:d,icon:l,open:s,plan:r,toggle:a,children:c}){return t(te,{children:[e(Ye,{back:"Customize",title:n}),e(ua,{title:i,children:e(ia,{defaultExpandedKeys:s?["row"]:[],children:r||a?e(fa,{label:o,icon:l,plan:r,borderless:!0,children:a}):e(Wt,{id:"row",icon:l,label:o,value:d,borderless:!0,children:c})})})]})}
+export{M};

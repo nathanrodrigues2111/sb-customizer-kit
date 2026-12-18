@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Embed modal · SB HTML Kit</title>
+<link rel="stylesheet" href="../styles/tokens.css">
+<link rel="stylesheet" href="../styles/skins/threads/field.css">
+<link rel="stylesheet" href="../styles/skins/threads/embed-modal.css">
+<link rel="stylesheet" href="../styles/kit.css">
+<script type="module" src="../lib/customizer/embed-modal.js"></script>
+</head>
+<body class="sb-root kit" data-skin="threads">
+
+<main class="kit-page">
+<header class="kit-head"><p class="kit-eyebrow">Threads customizer</p><h1>Embed modal</h1><p>Embed Feed: add to a post or page (search, then Add and Go to Page), show on every page through the Site Editor, or copy the shortcode. Unsaved, the notice shows and every action waits. The framework's own modal, so it is the same in both plugins.</p></header>
+<section class="kit-sec" aria-labelledby="h0"><h2 id="h0"><span class="kit-num">00</span>States</h2>
+<div class="kit-board"><div class="kit-grid" id="states" style="--kit-min:720px"></div></div>
+</section>
+<section class="kit-sec" aria-labelledby="h1"><h2 id="h1"><span class="kit-num">01</span>TSX <span class="kit-desc">react-aria-components Modal, Dialog, Autocomplete, SearchField, ListBox, ListBoxSection, Button. Threads skin: tokens.css, skins/threads/field.css and the component skin, inside an element with data-skin=&quot;threads&quot;.</span></h2>
+<div class="kit-stack"><details class="kit-code" open><summary>Embed modal</summary><pre><code>import { EmbedModal } from &quot;src/base/EmbedModal&quot;;
+
+&lt;EmbedModal
+  isOpen={embedOpen}
+  onClose={() =&gt; setEmbedOpen(false)}
+  saved={!!feed.id}
+  shortcode={`[sbtf-feed feed=&quot;${feed.id}&quot;]`}
+  targets={pagesAndPosts}
+  blockTitle=&quot;Threads Feed&quot;
+  siteEditorURL={siteEditorUrl}
+/&gt;</code></pre></details></div>
+</section>
+</main>
+</body>
+</html>

@@ -1,2 +1,0 @@
-import{e,t}from"./toast-1r1apm8s.js";import{C}from"./toast-s0pghnn4.js";import{tl}from"./toast-tgfmxn05.js";var xe=({plan:o="PRO"})=>t("span",{className:"sb-pill",children:[e(tl,{size:12}),o]});function n({plan:o="PRO",label:a,onUpgrade:l,children:s}){return t("div",{className:"sb-locked","data-locked":!0,children:[e("div",{className:"sb-locked__body",children:s}),e(C,{className:"sb-locked__hit","aria-label":`${a}, requires ${o}. Opens the upgrade dialog.`,onPress:l,children:e(xe,{plan:o})})]})}var le=(o,a,l)=>a?e(n,{...l,children:o}):o;
-export{xe,le};
