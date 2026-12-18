@@ -1,0 +1,39 @@
+/* Threads skin: top bar (sb-framework 4eab05e customizer/CustomizerLayout.jsx header and FeedName, components/Button
+   md secondary / dark / primary, styles/theme.css .sbf-editor-header). Needs field.css first. */
+[data-skin="threads"] .sb-topbar { position: relative; height: 64px; background: #fff; box-shadow: 0 4px 6px -1px rgb(0 0 0 / .05), 0 2px 4px -2px rgb(0 0 0 / .05); }
+[data-skin="threads"] .sb-topbar__in { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 100%; padding: 0 20px; }
+[data-skin="threads"] .sb-topbar__start { display: flex; flex-shrink: 0; align-items: center; gap: 8px; width: 192px; }
+[data-skin="threads"] .sb-topbar__end { display: flex; flex-shrink: 0; align-items: center; justify-content: flex-end; gap: 8px; }
+[data-skin="threads"] .sb-topbar__name { display: flex; flex: 1; align-items: center; justify-content: center; gap: 6px; min-width: 0; }
+[data-skin="threads"] .sb-topbar__title { margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 16px; line-height: 24px; font-weight: 600; color: var(--th-gray-900); }
+[data-skin="threads"] .sb-topbar__edit { display: flex; flex-shrink: 0; align-items: center; justify-content: center; width: 28px; height: 28px; margin: 0; padding: 0; color: var(--th-gray-400); background: none; border: 0; border-radius: 6px; cursor: pointer; outline: 0; transition: all .15s; }
+[data-skin="threads"] .sb-topbar__edit:is([data-hovered], [data-force=hover]) { color: var(--th-gray-700); background: var(--th-gray-100); }
+[data-skin="threads"] .sb-topbar__edit:is([data-focus-visible], [data-force=focus]) { outline: auto 1px -webkit-focus-ring-color; }
+[data-skin="threads"] .sb-topbar__input { box-sizing: border-box; width: 268px; height: 32px; margin: 0; padding: 0 10px; font: inherit; font-size: 16px; line-height: 24px; font-weight: 600; color: var(--th-gray-900); background: var(--th-brand-50); border: 0; border-radius: 6px; box-shadow: inset 0 0 0 1px var(--th-brand-300); outline: 0; }
+/* focused, the field keeps no ring: its focus:ring-2 loses to the framework's .sbf-app :focus { box-shadow: none } */
+[data-skin="threads"] .sb-topbar__input[data-focused] { box-shadow: none; }
+[data-skin="threads"] .sb-topbar__name-error { font-size: 12px; color: var(--th-red-600); }
+/* Button md: 36px, 6px corners, a soft shadow, scale on hover and press */
+[data-skin="threads"] .sb-topbar__btn { --sh: rgb(0 0 0 / .05); box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 36px; margin: 0; padding: 0 14px; font: inherit; font-size: 14px; line-height: 20px; font-weight: 600; white-space: nowrap; text-decoration: none; border: 1px solid; border-radius: 6px; box-shadow: 0 1px 3px 0 var(--sh), 0 1px 2px -1px var(--sh); cursor: pointer; outline: 0 solid rgb(0 150 204 / .3); outline-offset: 0; transition: all .15s; will-change: transform; }
+[data-skin="threads"] .sb-topbar__btn:is([data-hovered], [data-force=hover]) { transform: scale(1.02); }
+[data-skin="threads"] .sb-topbar__btn[data-pressed] { transform: scale(.98); box-shadow: none; }
+[data-skin="threads"] .sb-topbar__btn:is([data-focus-visible], [data-force=focus]) { outline-width: 4px; }
+/* .sbf-app :focus { box-shadow: none } drops the shadow while focused */
+[data-skin="threads"] .sb-topbar__btn:is([data-focused], [data-force=focus]) { box-shadow: none; }
+[data-skin="threads"] .sb-topbar__btn[data-disabled] { cursor: not-allowed; opacity: .5; transform: none; }
+[data-skin="threads"] :is(.sb-topbar__btn--back, .sb-topbar__btn--options) { color: var(--th-gray-900); background: var(--th-gray-50); border-color: rgb(0 0 0 / .1); }
+[data-skin="threads"] :is(.sb-topbar__btn--back, .sb-topbar__btn--options):is([data-hovered], [data-force=hover]) { background: var(--th-gray-100); }
+[data-skin="threads"] .sb-topbar__btn--embed { --sh: rgb(0 0 0 / .2); color: #fff; background: var(--th-ink); border-color: var(--th-ink); }
+[data-skin="threads"] .sb-topbar__btn--embed:is([data-hovered], [data-force=hover]) { background: rgb(20 27 56 / .9); border-color: rgb(20 27 56 / .9); }
+[data-skin="threads"] .sb-topbar__btn--save { --sh: rgb(135 36 34 / .3); color: #fff; background: var(--th-cta-500); border-color: var(--th-cta-500); }
+[data-skin="threads"] .sb-topbar__btn--save:is([data-hovered], [data-force=hover]) { background: var(--th-cta-600); border-color: var(--th-cta-600); }
+/* Help is a plain link drawn as a white button (sbf-editor-help), no scale */
+[data-skin="threads"] .sb-topbar__btn--help { gap: 6px; height: auto; padding: 8px 14px; color: var(--th-gray-800); background: #fff; border-color: var(--th-gray-300); box-shadow: 0 1px 2px 0 rgb(0 0 0 / .05); transform: none; }
+[data-skin="threads"] .sb-topbar__btn--help:is([data-hovered], [data-force=hover]) { background: var(--th-gray-100); transform: none; }
+[data-skin="threads"] .sb-topbar__btn--help:is([data-focus-visible], [data-force=focus]) { outline: auto 1px -webkit-focus-ring-color; }
+[data-skin="threads"] .sb-topbar__loadbar, [data-skin="threads"] .sb-topbar__reason { display: none; }
+[data-skin="threads"] .sb-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+/* phone (782px and under): 12px sides, 8px gaps, the start column hugs its buttons */
+[data-skin="threads"] .sb-topbar--phone .sb-topbar__in { gap: 8px; padding: 0 12px; }
+[data-skin="threads"] .sb-topbar--phone .sb-topbar__start { width: auto; }
+[data-skin="threads"] .sb-topbar--phone .sb-topbar__btn:not(.sb-topbar__btn--help) { padding: 0 9px; }

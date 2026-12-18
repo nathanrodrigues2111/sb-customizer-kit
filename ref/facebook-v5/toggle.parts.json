@@ -1,1 +1,1 @@
-{ "label": ":is(.sbf-control__label, .sb-cz-control__label)", "trigger": ":is(.sbf-switch, .sb-cz-switch)", "_trigger": ":is(.sbf-switch, .sb-cz-switch-row)", "value": "", "icon": "", "tip": ":is(.sbf-infotip__icon, .sb-cz-tip__icon)", "text": "p" }
+{"label": ":is(.sbf-control__label, .sb-switch__label)", "trigger": ":is(.sbf-switch, .sb-switch__track)", "_trigger": ":is(.sbf-switch, .sb-switch)", "value": "", "icon": "", "tip": ":is(.sbf-infotip__icon, .sb-tip__icon)", "text": "p"}

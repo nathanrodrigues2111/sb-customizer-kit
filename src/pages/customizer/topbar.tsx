@@ -8,7 +8,7 @@ const base: TopbarProps = threads
       icons: { back: <ChevronLeft size={16} />, edit: <Pencil />, help: <Help />, embed: <Code />, save: <Check />, saving: <Spinner size={16} />, options: <Eye /> } }
   : { name: "My Facebook Feed", onRename: () => {} };
 const T = (p: Partial<TopbarProps>) => <Topbar {...base} {...p} />;
-const Cell = (p: Parameters<typeof StateCell>[0]) => <StateCell {...p}><div style={{ maxWidth: 1053 }}>{p.children}</div></StateCell>;
+const Cell = (p: Parameters<typeof StateCell>[0]) => <StateCell {...p}><div className="sb-skin" style={{ maxWidth: 1053 }}>{p.children}</div></StateCell>;
 
 mount("states", <>
   <Cell label="default"><T /></Cell>

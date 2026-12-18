@@ -1,1 +1,1 @@
-{ "label": ":is(legend, .sb-cz-control__label)", "trigger": ":is(.sbf-check, .sb-cz-check)", "_trigger": ":is(.sbf-check, .sb-cz-check)", "value": "", "icon": "", "option": "", "popover": "", "selected": "", "text": "p" }
+{"label": ":is(legend, .sb-field__label)", "trigger": ":is(.sbf-check, .sb-check)", "_trigger": ":is(.sbf-check, .sb-check)", "value": "", "icon": "", "option": "", "popover": "", "selected": "", "text": "p"}
