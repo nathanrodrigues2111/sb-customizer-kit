@@ -1,0 +1,1 @@
+{ "label": "", "trigger": "[role=status], .sb-notify", "_trigger": "[role=status] button, .sb-notify__x", "chip": "[role=status] > span, .sb-notify__icon", "title": "[role=status] p, .sb-notify__title", "msg": "[role=status] p + p, .sb-notify__msg", "x": "[role=status] button, .sb-notify__x", "value": "", "icon": "", "text": "", "option": "", "popover": "", "selected": "" }

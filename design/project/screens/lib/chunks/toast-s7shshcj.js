@@ -1,0 +1,2 @@
+import{e,t}from"./toast-zqn0zq6v.js";import{x}from"./toast-f1n5asjw.js";import{Be}from"./toast-560q03j1.js";function j({plan:o,label:a,onPress:r,children:d}){return t("div",{className:"sb-th-locked",children:[e("div",{className:"sb-th-locked__body","aria-hidden":"true",inert:!0,children:d}),e(x,{className:"sb-th-locked__hit","aria-label":`${a} (${o} plan)`,onPress:r,children:e(Be,{plan:o})})]})}
+export{j};

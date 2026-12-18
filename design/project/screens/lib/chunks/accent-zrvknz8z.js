@@ -1,2 +1,0 @@
-import{e,t}from"./accent-rzrf1shk.js";import{x}from"./accent-xav84ygb.js";import{Be}from"./accent-9n43zt5p.js";function G({plan:o,label:a,onPress:r,children:d}){return t("div",{className:"sb-th-locked",children:[e("div",{className:"sb-th-locked__body","aria-hidden":"true",inert:!0,children:d}),e(x,{className:"sb-th-locked__hit","aria-label":`${a} (${o} plan)`,onPress:r,children:e(Be,{plan:o})})]})}
-export{G};

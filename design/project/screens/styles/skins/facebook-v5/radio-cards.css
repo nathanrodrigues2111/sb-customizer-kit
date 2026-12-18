@@ -1,18 +1,18 @@
 /* Facebook v5 skin: radio cards (kernel RadioCardsControl: sbf-segmented rows with the option icon). Needs field.css. */
 [data-skin="facebook-v5"] .sb-cards__list { display: flex; flex-direction: column; margin: 0; padding: 0; border: 0; min-width: 0; }
-[data-skin="facebook-v5"] .sb-card { position: relative; display: flex; align-items: center; gap: 13px; box-sizing: border-box; height: 46px; padding: 0 15px; font-size: 13px; line-height: 1.4; color: var(--sb-cz-ink); background: transparent; border: 1px solid var(--sb-cz-pale); border-top-width: 0; cursor: pointer; }
-[data-skin="facebook-v5"] .sb-card:first-child { border-top-width: 1px; }
-[data-skin="facebook-v5"] .sb-card[data-selected] { background: #f7fdff; border: 1px solid var(--sb-cz-accent); }
-[data-skin="facebook-v5"] .sb-card:is([data-focus-visible], [data-force=focus]) { outline: 2px solid var(--sb-cz-accent); outline-offset: -2px; z-index: 1; }
-[data-skin="facebook-v5"] .sb-card__dot { flex: none; box-sizing: border-box; width: 16px; height: 16px; border: 2px solid var(--sb-cz-border); border-radius: 50%; }
-[data-skin="facebook-v5"] .sb-card:is([data-hovered], [data-force=hover]) .sb-card__dot { border: 4px solid var(--sb-cz-accent); background: #fff; }
-[data-skin="facebook-v5"] .sb-card[data-selected] .sb-card__dot { border: 6px solid var(--sb-cz-accent); background: #fff; }
-[data-skin="facebook-v5"] .sb-card__icon { display: flex; flex: none; align-items: center; justify-content: center; width: 16px; }
-[data-skin="facebook-v5"] .sb-card__icon svg { width: 16px; fill: var(--sb-cz-ink); }
-[data-skin="facebook-v5"] .sb-card__text { display: contents; }
-[data-skin="facebook-v5"] .sb-card[data-locked] { gap: 13px; }
-[data-skin="facebook-v5"] .sb-card[data-locked] :is(.sb-card__dot, .sb-card__icon svg) { opacity: .5; }
-[data-skin="facebook-v5"] .sb-card[data-locked] .sb-card__label { color: var(--sb-cz-subtle); }
-[data-skin="facebook-v5"] .sb-card[data-locked] .sb-pill { margin-inline-start: -9px; }
-[data-skin="facebook-v5"] .sb-card[data-disabled] { cursor: not-allowed; }
+[data-skin="facebook-v5"] .sb-radiocard { position: relative; display: flex; align-items: center; gap: 13px; box-sizing: border-box; height: 46px; padding: 0 15px; font-size: 13px; line-height: 1.4; color: var(--sb-cz-ink); background: transparent; border: 1px solid var(--sb-cz-pale); border-top-width: 0; cursor: pointer; }
+[data-skin="facebook-v5"] .sb-radiocard:first-child { border-top-width: 1px; }
+[data-skin="facebook-v5"] .sb-radiocard[data-selected] { background: #f7fdff; border: 1px solid var(--sb-cz-accent); }
+[data-skin="facebook-v5"] .sb-radiocard:is([data-focus-visible], [data-force=focus]) { outline: 2px solid var(--sb-cz-accent); outline-offset: -2px; z-index: 1; }
+[data-skin="facebook-v5"] .sb-radiocard__dot { flex: none; box-sizing: border-box; width: 16px; height: 16px; border: 2px solid var(--sb-cz-border); border-radius: 50%; }
+[data-skin="facebook-v5"] .sb-radiocard:is([data-hovered], [data-force=hover]) .sb-radiocard__dot { border: 4px solid var(--sb-cz-accent); background: #fff; }
+[data-skin="facebook-v5"] .sb-radiocard[data-selected] .sb-radiocard__dot { border: 6px solid var(--sb-cz-accent); background: #fff; }
+[data-skin="facebook-v5"] .sb-radiocard__icon { display: flex; flex: none; align-items: center; justify-content: center; width: 16px; }
+[data-skin="facebook-v5"] .sb-radiocard__icon svg { width: 16px; fill: var(--sb-cz-ink); }
+[data-skin="facebook-v5"] .sb-radiocard__text { display: contents; }
+[data-skin="facebook-v5"] .sb-radiocard[data-locked] { gap: 13px; }
+[data-skin="facebook-v5"] .sb-radiocard[data-locked] :is(.sb-radiocard__dot, .sb-radiocard__icon svg) { opacity: .5; }
+[data-skin="facebook-v5"] .sb-radiocard[data-locked] .sb-radiocard__label { color: var(--sb-cz-subtle); }
+[data-skin="facebook-v5"] .sb-radiocard[data-locked] .sb-pill { margin-inline-start: -9px; }
+[data-skin="facebook-v5"] .sb-radiocard[data-disabled] { cursor: not-allowed; }
 [data-skin="facebook-v5"] .sb-field[data-disabled] .sb-cards__list { opacity: .5; }

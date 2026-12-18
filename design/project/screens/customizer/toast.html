@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toast · SB HTML Kit</title>
+<link rel="stylesheet" href="../styles/tokens.css">
+<link rel="stylesheet" href="../styles/skins/threads/field.css">
+<link rel="stylesheet" href="../styles/skins/threads/toast.css">
+<link rel="stylesheet" href="../styles/kit.css">
+<script type="module" src="../lib/customizer/toast.js"></script>
+</head>
+<body class="sb-root kit" data-skin="threads">
+
+<main class="kit-page">
+<header class="kit-head"><p class="kit-eyebrow">Threads customizer</p><h1>Toast</h1><p>The notice after Save, a cache clear or a rename, on react-aria's toast queue: a white card with a tinted icon chip, the title, an optional message and Dismiss.</p></header>
+<section class="kit-sec" aria-labelledby="h0"><h2 id="h0"><span class="kit-num">00</span>States</h2>
+<div class="kit-board"><div class="kit-grid" id="states" style="--kit-min:375px"></div></div>
+</section>
+<section class="kit-sec" aria-labelledby="h1"><h2 id="h1"><span class="kit-num">01</span>TSX <span class="kit-desc">react-aria-components ToastRegion, Toast, ToastContent, ToastQueue, Button. Threads skin: tokens.css, skins/threads/field.css and the component skin, inside an element with data-skin=&quot;threads&quot;.</span></h2>
+<div class="kit-stack"><details class="kit-code" open><summary>Toast</summary><pre><code>import { createToastQueue, Toaster } from &quot;src/base/Toast&quot;;
+
+const toasts = createToastQueue();
+
+&lt;Toaster queue={toasts} /&gt;
+
+toasts.add({ type: &quot;success&quot;, title: &quot;Feed saved&quot; }, { timeout: 5000 });</code></pre></details></div>
+</section>
+</main>
+</body>
+</html>

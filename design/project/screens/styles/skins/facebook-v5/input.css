@@ -1,6 +1,6 @@
 /* Facebook v5 skin: number and text inputs (kernel NumberControl, TextControl: sbf-input). Needs field.css. */
-[data-skin="facebook-v5"] .sb-input { box-sizing: border-box; width: 100%; height: 40px; margin: 0; padding: 0 10px; font: inherit; font-size: 14px; line-height: 28px; color: #2c3338; background-color: #fff; border: 1px solid var(--sb-cz-border); border-radius: 1px; outline: none; box-shadow: none; }
-[data-skin="facebook-v5"] .sb-input[data-focused], [data-skin="facebook-v5"] [data-force=focus] .sb-input { border-color: #8c8f9a; outline: none; box-shadow: none; }
-[data-skin="facebook-v5"] .sb-input[data-disabled] { background-color: var(--sb-cz-field-bg); border-color: var(--sb-cz-pale); }
-[data-skin="facebook-v5"] .sb-input[data-invalid] { border-color: var(--sb-color-feedback-error-fg); }
-[data-skin="facebook-v5"] .sb-input--compact { height: 36px; border-radius: 1px 0 0 1px; }
+[data-skin="facebook-v5"] .sb-field__input { box-sizing: border-box; width: 100%; height: 40px; margin: 0; padding: 0 10px; font: inherit; font-size: 14px; line-height: 28px; color: #2c3338; background-color: #fff; border: 1px solid var(--sb-cz-border); border-radius: 1px; outline: none; box-shadow: none; }
+[data-skin="facebook-v5"] .sb-field__input[data-focused], [data-skin="facebook-v5"] [data-force=focus] .sb-field__input { border-color: #8c8f9a; outline: none; box-shadow: none; }
+[data-skin="facebook-v5"] .sb-field__input[data-disabled] { background-color: var(--sb-cz-field-bg); border-color: var(--sb-cz-pale); }
+[data-skin="facebook-v5"] .sb-field__input[data-invalid] { border-color: var(--sb-color-feedback-error-fg); }
+[data-skin="facebook-v5"] .sb-field__input--compact { height: 36px; border-radius: 1px 0 0 1px; }

@@ -1,0 +1,14 @@
+/* Threads skin: toast (sb-framework 4eab05e components/Toast.jsx ToastItem and Toaster). Needs field.css first. */
+[data-skin="threads"] .sb-notify-region { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; outline: 0; }
+[data-skin="threads"] .sb-notify { display: flex; align-items: center; gap: 12px; max-width: 384px; padding: 12px 10px 12px 12px; background: #fff; border-radius: 8px; box-shadow: 0 12px 32px -8px rgba(16, 24, 40, .2), 0 4px 12px -4px rgba(16, 24, 40, .1), 0 0 0 1px rgb(0 0 0 / .05); outline: 0; }
+[data-skin="threads"] .sb-notify__icon { display: flex; flex-shrink: 0; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 9999px; }
+[data-skin="threads"] .sb-notify[data-type="success"] .sb-notify__icon { color: #16a34a; background: rgba(22, 163, 74, .12); }
+[data-skin="threads"] .sb-notify[data-type="error"] .sb-notify__icon { color: #dc2626; background: rgba(220, 38, 38, .12); }
+[data-skin="threads"] .sb-notify[data-type="warning"] .sb-notify__icon { color: #d97706; background: rgba(217, 119, 6, .12); }
+[data-skin="threads"] .sb-notify[data-type="info"] .sb-notify__icon { color: #2563eb; background: rgba(37, 99, 235, .12); }
+[data-skin="threads"] .sb-notify__body { flex: 1; min-width: 0; }
+[data-skin="threads"] .sb-notify__title { margin: 0; font-size: 13px; line-height: 1.25; font-weight: 600; color: var(--th-ink); }
+[data-skin="threads"] .sb-notify__msg { margin: 0; /* m-0 wins over mt-0.5 in the compiled order */ font-size: 12px; line-height: 1.375; color: var(--th-gray-500); }
+[data-skin="threads"] .sb-notify__x { display: flex; flex-shrink: 0; align-items: center; justify-content: center; width: 24px; height: 24px; margin: 0 -2px 0 0; padding: 0; color: var(--th-gray-400); background: none; border: 0; border-radius: 6px; cursor: pointer; transition: color .15s, background-color .15s; }
+[data-skin="threads"] :is(.sb-notify__x[data-hovered], [data-force=hover] .sb-notify__x) { color: var(--th-gray-600); background: var(--th-gray-100); }
+[data-skin="threads"] :is(.sb-notify__x[data-focus-visible], [data-force=focus] .sb-notify__x) { outline: auto 1px -webkit-focus-ring-color; }
