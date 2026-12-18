@@ -33,9 +33,11 @@
 [data-skin="threads"] .sb-topbar__btn--help:is([data-focus-visible], [data-force=focus]) { outline: auto 1px -webkit-focus-ring-color; }
 [data-skin="threads"] .sb-topbar__loadbar, [data-skin="threads"] .sb-topbar__reason { display: none; }
 [data-skin="threads"] .sb-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-/* phone (782px and under): 12px sides, 8px gaps, the start column hugs its buttons */
-[data-skin="threads"] .sb-topbar--phone .sb-topbar__in { gap: 8px; padding: 0 12px; }
-[data-skin="threads"] .sb-topbar--phone .sb-topbar__start { width: auto; }
-[data-skin="threads"] .sb-topbar--phone .sb-topbar__btn:not(.sb-topbar__btn--help) { padding: 0 9px; }
+/* phone mode starts at 782px, but the header's spacing is Tailwind md (768px): 12px sides, 8px gaps and a start column
+   that hugs its buttons only under 768px. The icon-only buttons keep their 14px sides. */
+@media (max-width: 767.98px) {
+  [data-skin="threads"] .sb-topbar--phone .sb-topbar__in { gap: 8px; padding: 0 12px; }
+  [data-skin="threads"] .sb-topbar--phone .sb-topbar__start { width: auto; }
+}
 /* small phones (480px and under): Help leaves the header so the name stays readable (theme.css .sbf-editor-help) */
 @media screen and (max-width: 480px) { [data-skin="threads"] .sb-topbar__btn--help { display: none !important; } }

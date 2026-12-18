@@ -27,5 +27,4 @@ mount("states", <>
   <Cell label="back hover"><T forced={["back", "hover"]} /></Cell>
   <Cell label="help hover"><T forced={["help", "hover"]} /></Cell>
   <Cell label="embed hover"><T forced={["embed", "hover"]} /></Cell>
-  {threads && <Cell label="phone"><div style={{ maxWidth: 390 }}><T phone /></div></Cell>}
 </>);

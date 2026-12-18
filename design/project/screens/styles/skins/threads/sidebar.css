@@ -84,6 +84,8 @@
 [data-skin="threads"] .sb-row__body { transition: opacity .25s cubic-bezier(.4, 0, .2, 1), scale .25s cubic-bezier(.4, 0, .2, 1), filter .25s cubic-bezier(.4, 0, .2, 1); }
 [data-skin="threads"] .sb-row:not([data-expanded]) .sb-row__body { opacity: 0; scale: .95; filter: blur(4px); }
 @media (prefers-reduced-motion: reduce) { [data-skin="threads"] .sb-row__body, [data-skin="threads"] .sb-row__panel { transition: none; } }
+/* 1280px and under the sidebar narrows to 320px (theme.css .sbf-editor-sidebar) */
+@media screen and (max-width: 1280px) { [data-skin="threads"] .sb-sidebar { width: 320px; } }
 /* 782px and under the options panel spans the screen (theme.css .sbf-editor-sidebar width: auto): fill the cell */
 @media screen and (max-width: 782px) { [data-skin="threads"] .sb-sidebar { width: 100%; } }
 /* Drilldown slide (SchemaForm.jsx drillVariants): in from 100% at opacity .5 on a spring (bounce .15 over .5s, sampled
